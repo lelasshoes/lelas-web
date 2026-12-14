@@ -60,8 +60,9 @@
     });
     [].forEach.call(document.querySelectorAll('span[test-id=cart-total-price]'), function (s) {
       var row = s.closest('tr'); if (!row) return;
-      var a = row.previousElementSibling;
+      var b0 = row.previousElementSibling, a = b0 && b0.classList.contains('lx-ck-card') ? b0.previousElementSibling : null;
       if (!a || !a.classList.contains('lx-ck-total')) {
+        [].forEach.call(row.parentNode.querySelectorAll('.lx-ck-total, .lx-ck-card'), function (e) { e.parentNode.removeChild(e); });
         a = document.createElement('tr'); a.className = 'lx-ck-total';
         a.innerHTML = '<td class="p-top-half table-price">Total con transferencia</td><td class="text-right p-top-half text-semi-bold"><span></span></td>';
         row.parentNode.insertBefore(a, row);
