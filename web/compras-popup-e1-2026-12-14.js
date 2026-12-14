@@ -1,4 +1,4 @@
-// Lelas - Cartel de compras E1 (14/12): verde clarito, «Compra verificada · ahora», pedido del dueño.
+// Lelas - Cartel de compras E1 (14/12): fondo blanco (dueño 14/12: «no me gusta con fondo verde»), «Compra verificada · ahora», pedido del dueño.
 // Reemplaza el código de «Compras popup verificadas» (tag 5). Mantiene el id #lelasSocialProof
 // para que «No tapar botones de compra» y «Ficha nueva» lo sigan manejando.
 (function(){
@@ -15,8 +15,8 @@
 
   var css =
     '#lelasSocialProof{position:fixed;left:12px;bottom:16px;z-index:99998;display:flex;align-items:center;gap:8px;'+
-    'padding:5px 30px 5px 5px;border-radius:999px;background:#ecfdf3;border:1px solid #bbf7d0;'+
-    'box-shadow:0 4px 14px rgba(22,101,52,.16);font:12px/1.25 Montserrat,Arial,sans-serif;color:#14532d;white-space:nowrap;'+
+    'padding:5px 30px 5px 5px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.07);'+
+    'box-shadow:0 4px 16px rgba(0,0,0,.14);font:12px/1.25 Montserrat,Arial,sans-serif;color:#222;white-space:nowrap;'+
     'box-sizing:border-box;opacity:0;transform:translate(-8px,22px) scale(.92);pointer-events:none;'+
     'transition:opacity .45s ease,transform .55s cubic-bezier(.18,1.35,.4,1)}'+
     '#lelasSocialProof.show{opacity:1;transform:none;pointer-events:auto}'+
@@ -29,8 +29,8 @@
     '#lelasSocialProof .tm{display:inline-flex;align-items:center;gap:4px;color:#15803d;font-weight:600}'+
     '#lelasSocialProof .dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:lxdot 1.6s infinite}'+
     '@keyframes lxdot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 6px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}'+
-    '#lelasSocialProof .l1 b{color:#14532d}'+
-    '#lelasSocialProof button{position:absolute;right:9px;top:50%;margin-top:-9px;width:18px;height:18px;padding:0;border:0;background:none;color:#6b9a7c;font-size:15px;line-height:18px;cursor:pointer}'+
+    '#lelasSocialProof .l1 b{color:#000}'+
+    '#lelasSocialProof button{position:absolute;right:9px;top:50%;margin-top:-9px;width:18px;height:18px;padding:0;border:0;background:none;color:#aaa;font-size:15px;line-height:18px;cursor:pointer}'+
     '@media (prefers-reduced-motion:reduce){#lelasSocialProof,#lelasSocialProof .v svg,#lelasSocialProof .dot{transition:none;animation:none;transform:none}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
