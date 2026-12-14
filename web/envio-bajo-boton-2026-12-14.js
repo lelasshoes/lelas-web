@@ -41,8 +41,22 @@
     var b = document.querySelector('.lx-envb .js-calculate-shipping');
     if (b) b.click();
   }, true);
+  // 14/12 (sí del dueño): sin plazo de despacho en la ficha. La etiqueta 21 escribe
+  // «El despacho puede demorar hasta 3 días hábiles…»; acá se cambia por el seguimiento.
+  var PLAZO = /El despacho puede demorar hasta 3 d[ií]as h[aá]biles[^.]*\./;
+  var SIN_PLAZO = 'Cuando sale tu pedido te llega el código de seguimiento por mail.';
+  function sinPlazo() {
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false), tn;
+    while ((tn = tw.nextNode())) {
+      if (PLAZO.test(tn.textContent)) tn.textContent = tn.textContent.replace(PLAZO, SIN_PLAZO);
+    }
+  }
   var n = 0, iv = setInterval(function () {
+    sinPlazo();
     acomodar();
     if (++n > 40) clearInterval(iv); // 10 s: otros scripts de la ficha se acomodan en ese rato
   }, 250);
+  // Las preguntas se arman al abrirlas o más tarde: seguir mirando sin gastar
+  document.addEventListener('toggle', function () { setTimeout(sinPlazo, 50); }, true);
+  setTimeout(sinPlazo, 15000);
 })();
