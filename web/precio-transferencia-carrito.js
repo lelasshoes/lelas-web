@@ -1,0 +1,86 @@
+
+/* 14/12 (dueño): carrito y checkout muestran PRIMERO el total por transferencia, mismo diseño y lugar de Tiendanube. */
+(function () {
+  if (window.__lxTransf) return; window.__lxTransf = 1;
+  var css = document.createElement('style'); css.id = 'lx-transf-css';
+  css.textContent = '.lx-tf-hide{display:none!important}' +
+    'html.lx-ck-on .summary-container .summary-total:not(.lx-ck-b){display:none!important}' +
+    'html.lx-ck-on tr:has(> td > span[test-id=cart-total-price]){display:none!important}' +
+    'tr.lx-ck-card td{font-size:13px!important;font-weight:400!important;padding-top:2px!important;color:#666!important}';
+  (document.head || document.documentElement).appendChild(css);
+  var num = function (t) { return +String(t || '').replace(/[^\d,]/g, '').replace(',', '.'); };
+  var fmt = function (n) { return '$' + n.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+
+  function carrito() {
+    [].forEach.call(document.querySelectorAll('.js-cart-total-container'), function (c) {
+      var row = c.querySelector('.cart-totals-total:not(.lx-sw-row)'), info = c.querySelector('.js-payment-discount-price-cart-container'),
+          tr = c.querySelector('.js-payment-discount-price-cart'), tt = c.querySelector('.js-cart-total'),
+          r2 = c.querySelector('.lx-sw-row'), i2 = c.querySelector('.lx-sw-info');
+      var tv = tr ? tr.textContent.replace(/\s+/g, ' ').replace('$ ', '$').trim() : '', cv = tt ? tt.textContent.trim() : '';
+      if (!row || !info || !/\d/.test(tv) || !/\d/.test(cv) || num(tv) >= num(cv)) {
+        if (r2) { r2.parentNode.removeChild(r2); } if (i2) { i2.parentNode.removeChild(i2); }
+        if (row) row.classList.remove('lx-tf-hide'); if (info) info.classList.remove('lx-tf-hide'); return;
+      }
+      if (!r2) {
+        r2 = document.createElement('div'); r2.className = 'cart-totals-row cart-totals-total lx-sw-row';
+        i2 = document.createElement('div'); i2.className = 'payment-discount-price-cart-container cart-totals-payment-info lx-sw-info';
+        row.parentNode.insertBefore(r2, row); row.parentNode.insertBefore(i2, row);
+      }
+      row.classList.add('lx-tf-hide'); info.classList.add('lx-tf-hide');
+      var h1 = '<span>Transferencia:</span><span>' + tv + '</span>', h2 = '<span>O ' + cv + ' con tarjeta</span>';
+      if (r2.innerHTML !== h1) r2.innerHTML = h1; if (i2.innerHTML !== h2) i2.innerHTML = h2;
+    });
+  }
+
+  function limpiarCheckout() {
+    document.documentElement.classList.remove('lx-ck-on');
+    [].forEach.call(document.querySelectorAll('.lx-ck-b, .lx-ck-total, .lx-ck-card'), function (e) { e.parentNode && e.parentNode.removeChild(e); });
+  }
+  function checkout() {
+    if (!/\/checkout\/v3\/start\//.test(location.pathname)) { limpiarCheckout(); return; }
+    var tot = document.querySelector('span[test-id=cart-total-price]'); if (!tot) { limpiarCheckout(); return; }
+    var tabla = tot.closest('.summary-details') || tot.closest('.summary') || tot.closest('table'); if (!tabla) return;
+    var sub = 0, desc = 0, pago = 0;
+    [].forEach.call(tabla.querySelectorAll('tr'), function (r) {
+      if (r.classList.contains('lx-ck-total') || r.classList.contains('lx-ck-card')) return;
+      var t = r.textContent.replace(/\s+/g, ' ');
+      if (/transferencia|medio de pago|descuento por pago/i.test(t)) { pago = 1; return; }
+      if (/^\s*Subtotal/i.test(t)) sub = num(t.replace(/^[^$]*/, ''));
+      else if (/-\s*\$/.test(t) && !/Total/.test(t)) desc += num(t.replace(/^[^$]*/, ''));
+    });
+    var v = num(tot.textContent), prod = sub - desc;
+    if (pago) { limpiarCheckout(); return; }
+    if (!(v > 0 && prod > 0 && prod <= v + 1)) { limpiarCheckout(); return; }
+    var tv = fmt(Math.round((v - prod * 0.1) * 100) / 100), cv = fmt(v);
+    document.documentElement.classList.add('lx-ck-on');
+    [].forEach.call(document.querySelectorAll('.summary-container .summary-total:not(.lx-ck-b)'), function (b) {
+      var n = b.nextElementSibling;
+      if (!n || !n.classList.contains('lx-ck-b')) { n = document.createElement('span'); n.className = 'summary-total lx-ck-b'; b.parentNode.insertBefore(n, b.nextSibling); }
+      if (n.textContent !== tv) n.textContent = tv;
+    });
+    [].forEach.call(document.querySelectorAll('span[test-id=cart-total-price]'), function (s) {
+      var row = s.closest('tr'); if (!row) return;
+      var a = row.previousElementSibling;
+      if (!a || !a.classList.contains('lx-ck-total')) {
+        a = document.createElement('tr'); a.className = 'lx-ck-total';
+        a.innerHTML = '<td class="p-top-half table-price">Total con transferencia</td><td class="text-right p-top-half text-semi-bold"><span></span></td>';
+        row.parentNode.insertBefore(a, row);
+        var b = document.createElement('tr'); b.className = 'lx-ck-card';
+        b.innerHTML = '<td class="table-price">O con tarjeta</td><td class="text-right"></td>';
+        row.parentNode.insertBefore(b, row);
+      }
+      var sp = a.querySelector('span'); if (sp.textContent !== tv) sp.textContent = tv;
+      var cd = a.nextElementSibling.children[1]; if (cd.textContent !== cv) cd.textContent = cv;
+    });
+  }
+
+  var t = null;
+  function correr() { try { carrito(); } catch (e) {} try { checkout(); } catch (e) {} }
+  function arrancar() {
+    correr();
+    new MutationObserver(function (m) {
+      for (var i = 0; i < m.length; i++) { var n = m[i].target; if (n && n.closest && n.closest('.lx-sw-row,.lx-sw-info,.lx-ck-b,.lx-ck-total,.lx-ck-card')) continue; clearTimeout(t); t = setTimeout(correr, 80); return; }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-component-value', 'data-priceraw-without-shipping'] });
+  }
+  if (document.body) arrancar(); else document.addEventListener('DOMContentLoaded', arrancar);
+})();
