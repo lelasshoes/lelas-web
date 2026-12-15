@@ -74,13 +74,8 @@
     '.lx2-how.lx-dx:not(.lx2-c) .lx2-steps{margin-top:12px}' +
     // cartel del mail chico: sin la foto grande ni sus letras de encima, abajo en el celu, fondo menos oscuro
     '#nube-modal.lx-mc::backdrop{background:rgba(20,10,6,.25)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}' +
-    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type,#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div::before{display:none!important}' +
-    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div::before{display:none!important}' +
-    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div{margin-top:8px!important}' +
-    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div{padding-top:18px!important;box-shadow:0 10px 40px rgba(20,10,6,.3)}' +
-    '#nube-modal.lx-mc .nube-modal-close{top:10px!important;right:10px!important;background:rgba(43,26,16,.08)!important;color:#2B1A10!important}' +
-    '#nube-modal.lx-mc .nube-modal-close svg path{stroke:#2B1A10!important}' +
-    '@media (max-width:767px){#nube-modal.lx-mc #nube-sdk-slot-modal_content{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-height:100%!important;padding:0 0 14px!important;box-sizing:border-box}' +
+    // en compu queda como siempre (con la foto, al medio); en el celu, chico y abajo
+    '@media (max-width:767px){#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type,#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div::before{display:none!important}#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div::before{display:none!important}#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div{margin-top:8px!important}#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div{padding-top:18px!important;box-shadow:0 10px 40px rgba(20,10,6,.3)}#nube-modal.lx-mc .nube-modal-close{top:10px!important;right:10px!important;background:rgba(43,26,16,.08)!important;color:#2B1A10!important}#nube-modal.lx-mc .nube-modal-close svg path{stroke:#2B1A10!important}#nube-modal.lx-mc #nube-sdk-slot-modal_content{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-height:100%!important;padding:0 0 14px!important;box-sizing:border-box}' +
     '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div{height:auto!important;min-height:0!important;flex:0 0 auto!important}}' +
     // y Mercado Libre + Instagram como 2 tarjetas limpias con la letra y los colores de la tienda
     // (Poppins / Golos Text, marrón #522C1F, rojo #951019, borde dorado #EBCB7A); cada tarjeta es un link real
