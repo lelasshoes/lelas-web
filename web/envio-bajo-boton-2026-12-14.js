@@ -17,7 +17,12 @@
     function soltar() {
       if (listo) return;
       listo = true;
-      if (pend && !pend.open && pend.isConnected && esMail(pend)) { try { orig.call(pend); } catch (e) {} }
+      if (pend && !pend.open && pend.isConnected && esMail(pend)) {
+        try { orig.call(pend); } catch (e) {}
+        // el campo del correo es un marco de Wigy que se dibujó con el cartel escondido y queda en blanco: se recarga
+        var fs = pend.querySelectorAll('iframe');
+        for (var i = 0; i < fs.length; i++) fs[i].src = fs[i].src;
+      }
       pend = null;
     }
     D.showModal = function () {
