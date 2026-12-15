@@ -24,7 +24,7 @@
     // (Poppins / Golos Text, marrón #522C1F, rojo #951019, borde dorado #EBCB7A); cada tarjeta es un link real
     '.p-trust .p-tr-ig,.p-trust .p-tr-mlimg{display:none!important}' +
     // dueño 15/12: sin el fondo crema y sin el resumen de reseñas de arriba (las reseñas ya están en el bloque de Revie)
-    '.p-trust{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}' +
+    'html body .lelas-ficha .p-trust.p-trust,html body .p-trust.p-trust{background:none!important;border:0!important;padding:0!important;box-shadow:none!important;border-radius:0!important}' +
     '.p-trust::before,.p-trust::after{display:none!important}' +
     '.p-trust .p-tr-h,.p-trust .p-tr-score,.p-trust .p-tr-dist{display:none!important}' +
     '.p-trust .lx-q{margin-top:0!important}' +
