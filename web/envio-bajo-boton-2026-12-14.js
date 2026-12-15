@@ -257,7 +257,7 @@
     if (!slot || slot.previousElementSibling && slot.previousElementSibling.classList.contains('lx-rv-b')) return;
     if (!document.getElementById('lx-rv-css')) {
       var st = document.createElement('style'); st.id = 'lx-rv-css';
-      st.textContent = '.lx-rv-cerr{display:none!important}.lx-rv-b{display:block;width:calc(100% - 32px);max-width:420px;margin:8px auto 28px!important;height:48px;cursor:pointer}' +
+      st.textContent = '.lx-rv-cerr{display:none!important}.lx-rv-b{display:block!important;width:calc(100% - 32px)!important;max-width:420px!important;margin:8px auto 4px!important;height:48px;cursor:pointer}' +
         '.lx-rv-b:after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}' +
         '.lx-rv-b.ab:after{transform:rotate(-135deg);margin-bottom:-1px}';
       document.head.appendChild(st);
