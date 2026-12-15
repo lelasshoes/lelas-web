@@ -18,8 +18,9 @@
     + '@media(min-width:768px){#product_form .lx-dd.lx-cb .lx-dd-l button img{width:58px!important;height:58px!important}}';
 
   function armar() {
+    /* el select de color es el del grupo de color (en Ceci es variation[1], en Meli variation[0]) */
     var dd = document.querySelector('#product_form .js-color-variants-container .lx-dd');
-    var sel = document.querySelector('#product_form select[name="variation[1]"]');
+    var sel = dd && dd.closest('.js-color-variants-container').querySelector('select');
     if (!dd || !sel) return false;
     if (!document.getElementById('lx-cb-css')) {
       var st = document.createElement('style'); st.id = 'lx-cb-css'; st.textContent = css; document.head.appendChild(st);
