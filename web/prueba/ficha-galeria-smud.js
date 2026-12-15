@@ -2,7 +2,7 @@
    - Celular: foto de borde a borde (sin márgenes ni esquinas).
    - Miniaturas cuadradas con esquinas redondeadas, juntas, rayita oscura abajo en la que estás; play blanco en los videos.
    - Al tocar una miniatura la foto se desliza suave.
-   - Foto limpia: sin sticker ni lupa; «+100.000 vendidas» y las etiquetas pasan abajo de las miniaturas (15/12, el dueño: que nada tape el producto).
+   - Foto limpia: sin sticker ni lupa; «+100.000 vendidas» se saca (ya está bajo el título) y las etiquetas pasan abajo de las miniaturas (15/12, el dueño: que nada tape el producto).
    - Se saca el contador «1 / 10».
    No toca fotos ni productos de Tiendanube: solo cómo se ven. */
 (function () {
@@ -73,8 +73,7 @@
     var wrap = th.closest('.js-product-images-thumbs') || th;
     if (!document.querySelector('.lx-gal-chips')) {
       var row = document.createElement('div'); row.className = 'lx-gal-chips';
-      var best = document.querySelector('.js-product-slider .p-hero-best');
-      if (best && best.textContent.trim()) { var b = document.createElement('span'); b.className = 'b'; b.textContent = best.textContent.trim(); row.appendChild(b); }
+      /* «+100.000 vendidas» no se repite: ya está abajo del título */
       var tags = document.querySelector('.js-product-slider .p-hero-tags');
       if (tags) [].forEach.call(tags.children, function (c) { var t = c.textContent.trim(); if (t) { var x = document.createElement('span'); x.textContent = t; row.appendChild(x); } });
       if (row.children.length) wrap.parentNode.insertBefore(row, wrap.nextSibling);
