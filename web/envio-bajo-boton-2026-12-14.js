@@ -45,7 +45,13 @@
     '.lx-q .k{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:12px;text-align:center}' +
     '.lx-q .k span{font-size:11.5px;color:#7a5a48;line-height:1.3}.lx-q .k span+span{border-left:1px solid #F3E6C4}' +
     '.lx-q .k b{display:block;font:700 15px Poppins,sans-serif;color:#522C1F;margin-bottom:1px}' +
-    '.lx-q a.lx-mlof{padding:0;overflow:hidden;border-color:#e6e6e6}.lx-q a.lx-mlof img{display:block;width:100%;height:auto}';
+    '.lx-q a.lx-mlof{padding:0;overflow:hidden;border-color:#e6e6e6}.lx-q a.lx-mlof img{display:block;width:100%;height:auto}' +
+    // dueño 15/12: la tarjeta de Instagram con la letra y los colores de la app de Instagram (como la de ML es la oficial)
+    '.lx-q a.lx-igof,.lx-q a.lx-igof *{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important}' +
+    '.lx-q a.lx-igof{border-radius:8px;padding:14px 16px}' +
+    '.lx-q a.lx-igof .n{font-weight:600!important;font-size:15px!important;color:#000!important;letter-spacing:0}' +
+    '.lx-q a.lx-igof .s{font-size:13px!important;color:#737373!important}.lx-q a.lx-igof .s b{font-weight:600!important;font-size:13px!important;color:#000!important}' +
+    '.lx-q a.lx-igof .b{background:#0095F6!important;border-radius:8px!important;font-weight:600!important;font-size:14px!important;padding:8px 18px!important}';
   document.head.appendChild(st);
   var listo = false;
   function acomodar() {
@@ -167,9 +173,9 @@
     var d = document.createElement('div');
     d.className = 'lx-q';
     d.innerHTML = ml +
-      '<a href="https://instagram.com/lelasshoesok" target="_blank" rel="noopener">' +
+      '<a class="lx-igof" href="https://instagram.com/lelasshoesok" target="_blank" rel="noopener">' +
       '<div class="r"><span class="av ig"><i' + fondo + '></i></span><span class="t"><span class="n">@lelasshoesok ' + IG_TILDE + '</span>' +
-      '<span class="s"><b>170 mil</b> seguidores</span></span><span class="b">Seguir</span></div></a>';
+      '<span class="s"><b>170 mil</b> seguidores · Instagram</span></span><span class="b">Seguir</span></div></a>';
     t.appendChild(d);
   }
   var n = 0, iv = setInterval(function () {
