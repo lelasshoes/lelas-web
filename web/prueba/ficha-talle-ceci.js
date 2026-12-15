@@ -31,8 +31,7 @@
   /* ventana con la guía */
   var gt = document.createElement('div'); gt.id = 'lx-gt';
   gt.innerHTML = '<div class="bx"><button class="x" aria-label="Cerrar">×</button><h4>¿Qué talle soy?</h4>'
-    + '<div class="hm">Ceci tiene horma grande: te recomendamos un talle menos del que sos usualmente.</div>'
-    + '<table><tr><th>Talle</th><th>Largo</th><th>Ancho</th></tr>'
+        + '<table><tr><th>Talle</th><th>Largo</th><th>Ancho</th></tr>'
     + '<tr><td>35/36</td><td>23,5 cm</td><td>8 cm</td></tr>'
     + '<tr><td>37/38</td><td>24,5 cm</td><td>9 cm</td></tr>'
     + '<tr><td>39/40</td><td>25,5 cm</td><td>10 cm</td></tr></table>'
