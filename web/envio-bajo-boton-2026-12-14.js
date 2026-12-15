@@ -23,11 +23,15 @@
     D.showModal = function () {
       var d = this, a = arguments;
       if (listo || d.id !== 'nube-modal') return orig.apply(d, a);
-      // el contenido puede llegar un instante después de abrir: se mira en el próximo cuadro
-      requestAnimationFrame(function () {
-        if (!listo && esMail(d)) { pend = d; return; }
-        orig.apply(d, a);
-      });
+      // el contenido puede llegar un rato después de abrir: se mira cada 50 ms hasta 2 s
+      var k = 0;
+      (function ver() {
+        if (listo || d.open) return;
+        if (esMail(d)) { pend = d; return; }
+        var hay = (d.textContent || '').replace(/\s/g, '').length > 20;
+        if (hay || ++k > 40) return orig.apply(d, a);
+        setTimeout(ver, 50);
+      })();
     };
     function mirar() {
       if (listo) return;
