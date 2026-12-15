@@ -1,4 +1,4 @@
-/* Ficha Ceci y Birken Meli: el color pasa de desplegable a botones con foto (vista previa 15/12, sin publicar).
+/* Ficha Ceci y Birken Meli: el color pasa de desplegable a círculos con la foto (v2: sin cajas ni texto) (vista previa 15/12, sin publicar).
    Usa el desplegable propio de la etiqueta 33 (.lx-dd): deja la lista siempre abierta como grilla
    y esconde el botón del desplegable. La elección la sigue haciendo el código de la etiqueta 33. */
 (function () {
@@ -7,15 +7,16 @@
 
   var css = ''
     + '#product_form .lx-dd.lx-cb .lx-dd-b{display:none!important}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l{display:grid!important;position:static!important;grid-template-columns:repeat(4,1fr);gap:8px;'
+    + '#product_form .lx-dd.lx-cb .lx-dd-l{display:flex!important;position:static!important;flex-wrap:wrap;gap:12px;padding:4px 2px 2px!important;'
     + 'background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;min-width:0!important}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l button{display:flex!important;flex-direction:column;align-items:center;gap:4px;width:auto!important;'
-    + 'padding:6px 2px 7px!important;background:#fff!important;border:2px solid rgb(234,217,192)!important;border-radius:12px!important;'
-    + 'font:500 13px Poppins,sans-serif!important;color:rgb(43,26,16)!important;text-align:center!important;transition:border-color .15s,background .15s}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l button img{width:52px!important;height:52px!important;border-radius:9px!important}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l button.on{background:rgb(251,234,236)!important;border-color:rgb(175,8,30)!important;color:rgb(175,8,30)!important;font-weight:600!important}'
-    + '#product_form .lx-cb-n{font-weight:600;color:rgb(175,8,30)}'
-    + '@media(min-width:768px){#product_form .lx-dd.lx-cb .lx-dd-l button img{width:58px!important;height:58px!important}}';
+    + '#product_form .lx-dd.lx-cb .lx-dd-l button{position:relative;display:block!important;width:58px!important;height:58px!important;padding:0!important;'
+    + 'border:0!important;border-radius:50%!important;background:#F4F1EC!important;box-shadow:0 0 0 1px rgba(43,26,16,.12);cursor:pointer;'
+    + 'transition:box-shadow .15s,transform .15s}'
+    + '#product_form .lx-dd.lx-cb .lx-dd-l button span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
+    + '#product_form .lx-dd.lx-cb .lx-dd-l button img{width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover;background:none!important}'
+    + '#product_form .lx-dd.lx-cb .lx-dd-l button:hover{transform:translateY(-1px)}'
+    + '#product_form .lx-dd.lx-cb .lx-dd-l button.on{background:#fff!important;box-shadow:0 0 0 2px #fff,0 0 0 4px rgb(175,8,30)}'
+    + '#product_form .lx-cb-n{font-weight:600;color:rgb(43,26,16)}';
 
   function armar() {
     /* el select de color es el del grupo de color (en Ceci es variation[1], en Meli variation[0]) */
