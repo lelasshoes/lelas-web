@@ -91,7 +91,7 @@
   // «Productos similares» (dueño 14/12: «aunque sea 2»): mostraba 8 modelos en carrusel, varios casi
   // sin talles (Coco 1/12, Coco con plataforma 2/12). Quedan 2 tarjetas originales de Tiendanube:
   // el otro modelo foco (Meli en Ceci, Ceci en Meli) + el modelo con más talles disponibles (50% o más).
-  // Sin 2 buenos, no se toca nada. No cambia nada en Tiendanube.
+  // Si Tiendanube no trae el otro modelo foco, van los 2 con más talles. Sin 2 buenos, no se toca nada. No cambia nada en Tiendanube.
   var OTRO = /\/productos\/ceci\/?$/.test(location.pathname) ? 'birken-meli' : 'ceci';
   function slugDe(it) {
     var l = it.querySelector('a.product-item-link') || it.querySelector('a[href*="/productos/"]');
@@ -109,9 +109,13 @@
     var wr = sw.querySelector('.swiper-wrapper');
     var items = [].slice.call(sw.querySelectorAll('.js-product-item-private:not(.swiper-slide-duplicate)'));
     if (!wr || !items.length) return;
-    var a = items.filter(function (it) { return slugDe(it) === OTRO; })[0];
-    var b = items.filter(function (it) { var s = slugDe(it); return s && s !== OTRO && talles(it) >= 0.5; })
-      .sort(function (x, y) { return talles(y) - talles(x); })[0];
+    var vistos = {}, buenos = items.filter(function (it) {
+      var s = slugDe(it);
+      if (!s || vistos[s] || s === OTRO || talles(it) < 0.5) return false;
+      vistos[s] = 1; return true;
+    }).sort(function (x, y) { return talles(y) - talles(x); });
+    var a = items.filter(function (it) { return slugDe(it) === OTRO; })[0] || buenos.shift();
+    var b = buenos[0];
     if (!a || !b) return;
     if (sw.swiper) { try { sw.swiper.destroy(true, true); } catch (e) {} }
     sw.querySelectorAll('.js-product-item-private').forEach(function (it) { if (it !== a && it !== b) it.remove(); });
