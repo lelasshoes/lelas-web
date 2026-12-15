@@ -1,8 +1,7 @@
 /* Lelas · ficha de Ceci (prueba 15/12)
    1) Talle sin marcar: el 35/36 ya no aparece elegido; si tocan «Agregar al carrito» sin elegir,
       no agrega y pide «Elegí tu talle» (Baymard: no preseleccionar talle).
-   2) «¿Qué talle soy?» al lado de «Talle»: abre la tabla en cm de la guía oficial de Ceci.
-   3) Saca «Nuevo |» de «Nuevo | +100.000 pares vendidos».
+   2) «¿Qué talle soy?» al lado de «Talle»: abre la imagen oficial de la guía de talles de Ceci (la del widget de Wigy).
    4) Tabla «¿Por qué Ceci?»: «2 pares por $66.656» → «2 pares por $59.990» (precio grande de arriba). */
 (function () {
   if (window.__lxTalleCeci) return; window.__lxTalleCeci = 1;
@@ -25,17 +24,20 @@
     + '#lx-gt th{background:' + R + ';color:#fff;font-weight:600;padding:10px 4px}'
     + '#lx-gt td{padding:10px 4px;border-top:1px solid #eee;background:#F7F7F7}#lx-gt td:first-child{font-weight:700}'
     + '#lx-gt .tp{font-size:13px;color:#444;margin:12px 0 0}'
+    + '#lx-gt .gi{display:block;width:100%;max-height:72vh;object-fit:contain;border-radius:12px;margin-top:10px}'
     + '#lx-gt .x{position:absolute;top:12px;right:14px;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:#555}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   /* ventana con la guía */
   var gt = document.createElement('div'); gt.id = 'lx-gt';
+  var GUIA = 'https://wigy.nyc3.digitaloceanspaces.com/images/widgets/store_747_4xQIQdydEogRTbGYTrK0_1788556271.png';
   gt.innerHTML = '<div class="bx"><button class="x" aria-label="Cerrar">×</button><h4>¿Qué talle soy?</h4>'
-        + '<table><tr><th>Talle</th><th>Largo</th><th>Ancho</th></tr>'
-    + '<tr><td>35/36</td><td>23,5 cm</td><td>8 cm</td></tr>'
-    + '<tr><td>37/38</td><td>24,5 cm</td><td>9 cm</td></tr>'
-    + '<tr><td>39/40</td><td>25,5 cm</td><td>10 cm</td></tr></table>'
-    + '<p class="tp">Medí tu pie del talón a la punta del dedo más largo y compará con el largo. Las tiras son regulables.</p></div>';
+    + '<img class="gi" alt="Guía de talles de Ceci" src="' + GUIA + '"></div>';
+  function guiaDeLaFicha() {
+    var im = document.querySelector('img[alt="Guía de talles"]');
+    var u = im && (im.currentSrc || im.src);
+    if (u && /^https?:/.test(u)) gt.querySelector('.gi').src = u;
+  }
   function cerrar() { gt.classList.remove('on'); }
   gt.addEventListener('click', function (e) { if (e.target === gt || e.target.classList.contains('x')) cerrar(); });
 
@@ -52,7 +54,7 @@
     var lab = f.querySelector('label[for="variation_1"]');
     if (lab && !lab.querySelector('.lx-qt')) {
       var q = document.createElement('button'); q.type = 'button'; q.className = 'lx-qt'; q.textContent = '¿Qué talle soy?';
-      q.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); gt.classList.add('on'); });
+      q.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); guiaDeLaFicha(); gt.classList.add('on'); });
       lab.style.display = 'block'; lab.appendChild(q);
     }
     if (!tl.nextElementSibling || !tl.nextElementSibling.classList.contains('lx-tmsg')) {
@@ -85,8 +87,6 @@
   document.addEventListener('submit', frenar, true);
 
   function textos() {
-    var s = document.querySelector('.lx-sold');
-    if (s && /Nuevo/.test(s.innerHTML)) s.innerHTML = s.innerHTML.replace(/Nuevo\s*(&nbsp;)?\s*\|\s*(&nbsp;)?\s*/, '');
     [].forEach.call(document.querySelectorAll('td'), function (td) {
       if (/2 pares por \$66\.656/.test(td.textContent)) td.textContent = '2 pares por $59.990';
     });
