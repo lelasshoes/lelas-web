@@ -19,6 +19,8 @@
     /* todas las fotos y videos del mismo alto: sin hueco blanco abajo */
     + B + '.js-product-slider .swiper-wrapper{height:auto!important;align-items:flex-start}'
     + B + '.js-product-slider .swiper-slide{height:auto!important}'
+    + B + '.js-product-slider .js-product-slide-link{padding-bottom:125%!important}'
+    + B + '.js-product-slider .js-product-slide-link img{left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;object-fit:cover!important;max-width:none!important}'
     /* deslizar: la foto no se arrastra como imagen, movimiento suave */
     + B + '.js-product-slider img{-webkit-user-drag:none;user-select:none;pointer-events:none}'
     + B + '.js-product-slider{touch-action:pan-y;cursor:grab}'
