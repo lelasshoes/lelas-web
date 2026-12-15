@@ -29,7 +29,7 @@
     '.p-trust .p-tr-h,.p-trust .p-tr-score,.p-trust .p-tr-dist{display:none!important}' +
     '.p-trust .lx-q{margin-top:0!important}' +
     '.lx-q{margin-top:14px;display:flex;flex-direction:column;gap:10px}' +
-    '.lx-q a{display:block;background:#fff;border:1px solid #e6e6e6!important;border-radius:16px;padding:14px;text-decoration:none!important;color:#522C1F!important;font-family:"Golos Text",sans-serif}' +
+    '.lx-q a{display:block;background:#fff;border:1px solid #e6e6e6!important;border-radius:12px;padding:14px;text-decoration:none!important;color:#522C1F!important;font-family:"Golos Text",sans-serif}' +
     '.lx-q .r{display:flex;align-items:center;gap:10px}' +
     '.lx-q .av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;padding:2px;display:flex}' +
     '.lx-q .av i{flex:1;border-radius:50%;background:#fff center/76% no-repeat;border:2px solid #fff}' +
@@ -48,7 +48,8 @@
     '.lx-q a.lx-mlof{padding:0;overflow:hidden;border-color:#e6e6e6}.lx-q a.lx-mlof img{display:block;width:100%;height:auto}' +
     // dueño 15/12: la tarjeta de Instagram con la letra y los colores de la app de Instagram (como la de ML es la oficial)
     '.lx-q a.lx-igof,.lx-q a.lx-igof *{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important}' +
-    '.lx-q a.lx-igof{border-radius:8px;padding:14px 16px}' +
+    '.lx-q a.lx-igof{padding:14px 16px}' +
+    '.lx-q a.lx-igof .p{display:flex;align-items:center;gap:4px;font-size:12px;color:#737373;margin-top:2px}' +
     '.lx-q a.lx-igof .n{font-weight:600!important;font-size:15px!important;color:#000!important;letter-spacing:0}' +
     '.lx-q a.lx-igof .s{font-size:13px!important;color:#737373!important}.lx-q a.lx-igof .s b{font-weight:600!important;font-size:13px!important;color:#000!important}' +
     '.lx-q a.lx-igof .b{background:#0095F6!important;border-radius:8px!important;font-weight:600!important;font-size:14px!important;padding:8px 18px!important}';
@@ -158,6 +159,7 @@
   var IG_TILDE = '<svg width="14" height="14" viewBox="0 0 40 40"><path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg>';
   var ML_TILDE = '<svg width="13" height="13" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3483FA"/><path d="M7 12.3l3.2 3.2L17 8.7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var MEDALLA = '<svg width="14" height="16" viewBox="0 0 14 16"><circle cx="7" cy="10" r="4.6" fill="none" stroke="#00A650" stroke-width="1.6"/><path d="M3.5 1h2.5l1 3.5M10.5 1H8L7 4.5" stroke="#00A650" stroke-width="1.6" fill="none"/></svg>';
+  var IG_ICONO = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#737373" stroke="none"/></svg>';
   function redes() {
     var t = document.querySelector('.p-trust');
     if (!t || t.querySelector('.lx-q')) return;
@@ -175,7 +177,7 @@
     d.innerHTML = ml +
       '<a class="lx-igof" href="https://instagram.com/lelasshoesok" target="_blank" rel="noopener">' +
       '<div class="r"><span class="av ig"><i' + fondo + '></i></span><span class="t"><span class="n">@lelasshoesok ' + IG_TILDE + '</span>' +
-      '<span class="s"><b>170 mil</b> seguidores · Instagram</span></span><span class="b">Seguir</span></div></a>';
+      '<span class="s"><b>170 mil</b> seguidores</span><span class="p">' + IG_ICONO + 'Instagram</span></span><span class="b">Seguir</span></div></a>';
     t.appendChild(d);
   }
   var n = 0, iv = setInterval(function () {
