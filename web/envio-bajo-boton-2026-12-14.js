@@ -20,34 +20,26 @@
     '#ns-section-alternative_products.lx-sim .js-product-item-private{width:auto!important;margin:0!important}' +
     '#ns-section-alternative_products.lx-sim .swiper-button-prev,#ns-section-alternative_products.lx-sim .swiper-button-next,#ns-section-alternative_products.lx-sim .swiper-pagination{display:none!important}' +
     '#ns-block-alternative_heading,#ns-block-alternative_heading *{font-size:22px!important;line-height:1.3!important;font-weight:700!important}' +
-    // y Mercado Libre como la tarjeta de reputación de la tienda en ML + Instagram como perfil
+    // y Mercado Libre + Instagram como 2 tarjetas limpias con la letra y los colores de la tienda
+    // (Poppins / Golos Text, marrón #522C1F, rojo #951019, borde dorado #EBCB7A); cada tarjeta es un link real
     '.p-trust .p-tr-ig,.p-trust .p-tr-mlimg{display:none!important}' +
-    '.lx-r{margin-top:14px;display:flex;flex-direction:column;gap:12px}' +
-    '.lx-r .c{background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.12);overflow:hidden;text-decoration:none!important;display:block;font-family:"Proxima Nova",-apple-system,"Helvetica Neue",Helvetica,Roboto,Arial,sans-serif;color:rgba(0,0,0,.9)!important}' +
-    '.lx-ml .bn{height:64px;background:#F7EFE6;display:flex;align-items:center;overflow:hidden;white-space:nowrap;font:700 22px/1 Georgia,serif;letter-spacing:6px;color:#951019;opacity:.9}' +
-    '.lx-ml .hd{display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px;margin-top:-26px}' +
-    '.lx-ml .lg{width:52px;height:52px;border-radius:50%;background:#fff center/80% no-repeat;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}' +
-    '.lx-ml .sg{font-size:12px;font-weight:600;color:#3483FA;background:rgba(65,137,230,.1);border-radius:6px;padding:6px 12px}' +
-    '.lx-ml .bd{padding:8px 14px 0}' +
-    '.lx-ml h4{margin:0;font-size:15px;font-weight:600;letter-spacing:.1px;text-transform:uppercase;color:rgba(0,0,0,.9)}' +
-    '.lx-ml .of{font-size:12px;color:rgba(0,0,0,.55);display:flex;align-items:center;gap:4px;margin-top:2px}' +
-    '.lx-ml .st{font-size:12px;color:rgba(0,0,0,.55);margin-top:4px}.lx-ml .st b{color:rgba(0,0,0,.9);font-weight:600}' +
-    '.lx-ml .lid{margin-top:12px;display:flex;gap:6px;align-items:flex-start}' +
-    '.lx-ml .lid p{margin:0;font-size:13px;color:#00A650;font-weight:600;line-height:1.2}.lx-ml .lid small{display:block;color:rgba(0,0,0,.55);font-weight:400;font-size:12px}' +
-    '.lx-ml .th{display:flex;gap:2px;margin:10px 0 0}.lx-ml .th i{flex:1;height:6px;border-radius:1px}' +
-    '.lx-ml .mt{display:flex;margin-top:12px;border-top:1px solid rgba(0,0,0,.08)}' +
-    '.lx-ml .mt span{flex:1;text-align:center;padding:10px 4px 12px;font-size:11px;color:rgba(0,0,0,.55);line-height:1.3}' +
-    '.lx-ml .mt span+span{border-left:1px solid rgba(0,0,0,.08)}.lx-ml .mt b{display:block;font-size:15px;color:rgba(0,0,0,.9);font-weight:600}.lx-ml .mt svg{display:block;margin:0 auto 3px}' +
-    '.lx-ig{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif!important;color:#000!important;padding:14px 14px 0}' +
-    '.lx-ig .top{display:flex;align-items:center;gap:16px}' +
-    '.lx-ig .av{width:66px;height:66px;border-radius:50%;padding:2.5px;background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 55%,#962fbf 80%,#4f5bd5);flex:0 0 auto}' +
-    '.lx-ig .av i{display:block;width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;background:#fff center/76% no-repeat}' +
-    '.lx-ig .us{font-size:16px;font-weight:600;display:flex;align-items:center;gap:5px;color:#000}' +
-    '.lx-ig .nm{font-size:13px;color:#737373;margin-top:1px}' +
-    '.lx-ig .fl{font-size:14px;margin-top:6px;color:#000}.lx-ig .fl b{font-weight:600}' +
-    '.lx-ig .bt{display:block;margin:12px 0;background:#0095F6;color:#fff;text-align:center;font-weight:600;font-size:14px;border-radius:8px;padding:8px 0}' +
-    '.lx-ig .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:0 -14px}' +
-    '.lx-ig .gr i{aspect-ratio:3/4;background:#eee center/cover no-repeat}';
+    '.lx-q{margin-top:14px;display:flex;flex-direction:column;gap:10px}' +
+    '.lx-q a{display:block;background:#fff;border:1px solid #EBCB7A;border-radius:16px;padding:14px;text-decoration:none!important;color:#522C1F!important;font-family:"Golos Text",sans-serif}' +
+    '.lx-q .r{display:flex;align-items:center;gap:10px}' +
+    '.lx-q .av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;padding:2px;display:flex}' +
+    '.lx-q .av i{flex:1;border-radius:50%;background:#fff center/76% no-repeat;border:2px solid #fff}' +
+    '.lx-q .av.ig{background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 55%,#962fbf 80%,#4f5bd5)}.lx-q .av.ml{background:#FFE600}' +
+    '.lx-q .t{flex:1;min-width:0}' +
+    '.lx-q .n{font:700 15px/1.2 Poppins,sans-serif;display:flex;align-items:center;gap:5px;white-space:nowrap;color:#522C1F}' +
+    '.lx-q .s{font-size:12px;color:#7a5a48;margin-top:3px;white-space:nowrap}.lx-q .s b{font:700 13px Poppins,sans-serif;color:#522C1F}' +
+    '.lx-q .mlb{display:inline-flex;align-items:center;height:16px;padding:0 5px;border-radius:4px;background:#FFE600;vertical-align:-3px;margin-right:4px}.lx-q .mlb img{height:10px;width:auto}' +
+    '.lx-q .b{flex:0 0 auto;font:700 12.5px/1 Poppins,sans-serif;color:#fff;background:#951019;border-radius:999px;padding:9px 12px}' +
+    '.lx-q .ml-x{margin-top:12px;padding-top:12px;border-top:1px solid #F3E6C4}' +
+    '.lx-q .lid{display:flex;align-items:center;gap:8px;font:600 13px Poppins,sans-serif;color:#00A650}' +
+    '.lx-q .th{display:flex;gap:3px;margin-top:8px}.lx-q .th i{flex:1;height:5px;border-radius:3px;background:#F1ECE4}.lx-q .th i:last-child{background:#00A650}' +
+    '.lx-q .k{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:12px;text-align:center}' +
+    '.lx-q .k span{font-size:11.5px;color:#7a5a48;line-height:1.3}.lx-q .k span+span{border-left:1px solid #F3E6C4}' +
+    '.lx-q .k b{display:block;font:700 15px Poppins,sans-serif;color:#522C1F;margin-bottom:1px}';
   document.head.appendChild(st);
   var listo = false;
   function acomodar() {
@@ -149,40 +141,30 @@
   // esa fecha la medalla y el termómetro se esconden solos para no mostrar algo que ya no sea cierto.
   // Instagram: 170 mil seguidores (dato del dueño, 14/12).
   var ML_HASTA = Date.parse('2026-12-22T20:00:00-04:00');
-  var FOTOS = 'https://acdn-us.mitiendanube.com/stores/005/617/986/products/';
-  var IG_FOTOS = [FOTOS + 'imagen-de-codex-4-sept-2026-13_38_23-41feee09fa199c0d7e17885399164717-480-0.webp',
-    FOTOS + 'img_0218-d426e09b6841ec762b17902124626413-480-0.webp',
-    FOTOS + '66-c405c0978d81c8008f17644369651410-480-0.webp'];
-  var IG_TILDE = '<svg width="15" height="15" viewBox="0 0 40 40"><path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg>';
-  var ML_TILDE = '<svg width="12" height="12" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3483FA"/><path d="M7 12.3l3.2 3.2L17 8.7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ML_LOGO = 'https://http2.mlstatic.com/ui/navigation/4.5.0/mercadolibre/logo__large_plus@2x.png';
+  var IG_TILDE = '<svg width="14" height="14" viewBox="0 0 40 40"><path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg>';
+  var ML_TILDE = '<svg width="13" height="13" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3483FA"/><path d="M7 12.3l3.2 3.2L17 8.7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var MEDALLA = '<svg width="14" height="16" viewBox="0 0 14 16"><circle cx="7" cy="10" r="4.6" fill="none" stroke="#00A650" stroke-width="1.6"/><path d="M3.5 1h2.5l1 3.5M10.5 1H8L7 4.5" stroke="#00A650" stroke-width="1.6" fill="none"/></svg>';
-  function icono(p) { return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="1.6">' + p + '</svg>'; }
   function redes() {
     var t = document.querySelector('.p-trust');
-    if (!t || t.querySelector('.lx-r')) return;
+    if (!t || t.querySelector('.lx-q')) return;
     var img = t.querySelector('.p-tr-ig .p-ig-av img');
     var logo = img ? img.getAttribute('src') : '';
     var fondo = logo ? ' style="background-image:url(\'' + logo + '\')"' : '';
     var lider = Date.now() < ML_HASTA ?
-      '<div class="lid">' + MEDALLA + '<p>MercadoLíder Platinum<small>¡Es uno de los mejores del sitio!</small></p></div>' +
-      '<div class="th"><i style="background:#FFEEEE"></i><i style="background:#FFF5E8"></i><i style="background:#FFFFE0"></i>' +
-      '<i style="background:#F1FDD7"></i><i style="background:#00A650"></i></div>' : '';
+      '<div class="lid">' + MEDALLA + 'MercadoLíder Platinum</div><div class="th"><i></i><i></i><i></i><i></i><i></i></div>' : '';
     var d = document.createElement('div');
-    d.className = 'lx-r';
+    d.className = 'lx-q';
     d.innerHTML =
-      '<a class="c lx-ml" href="https://www.mercadolibre.com.ar/tienda/lelas-shoes-bags-clothes" target="_blank" rel="noopener">' +
-      '<div class="bn">&nbsp;LELAS&nbsp;&nbsp;LELAS&nbsp;&nbsp;LELAS&nbsp;&nbsp;LELAS</div>' +
-      '<div class="hd"><span class="lg"' + fondo + '></span><span class="sg">Seguir</span></div>' +
-      '<div class="bd"><h4>Lelas Shoes, Bags, Clothes</h4><div class="of">Tienda oficial de Mercado Libre ' + ML_TILDE + '</div>' +
-      '<div class="st"><b>+51 mil</b> Seguidores &nbsp; <b>+200</b> Productos</div>' + lider + '</div>' +
-      '<div class="mt"><span><b>+5mil</b>Ventas</span>' +
-      '<span>' + icono('<path d="M4 5h16v11H9l-5 4z"/><path d="m9 10 2 2 4-4"/>') + 'Brinda buena atención</span>' +
-      '<span>' + icono('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>') + 'Despacha sus productos a tiempo</span></div></a>' +
-      '<a class="c lx-ig" href="https://instagram.com/lelasshoesok" target="_blank" rel="noopener">' +
-      '<div class="top"><span class="av"><i' + fondo + '></i></span><div><div class="us">lelasshoesok ' + IG_TILDE + '</div>' +
-      '<div class="nm">Lelas Shoes</div><div class="fl"><b>170 mil</b> seguidores</div></div></div>' +
-      '<span class="bt">Seguir</span><div class="gr">' +
-      IG_FOTOS.map(function (u) { return '<i style="background-image:url(\'' + u + '\')"></i>'; }).join('') + '</div></a>';
+      '<a href="https://www.mercadolibre.com.ar/tienda/lelas-shoes-bags-clothes" target="_blank" rel="noopener">' +
+      '<div class="r"><span class="av ml"><i' + fondo + '></i></span><span class="t"><span class="n">Lelas Shoes ' + ML_TILDE + '</span>' +
+      '<span class="s"><span class="mlb"><img src="' + ML_LOGO + '" alt="Mercado Libre"></span>Tienda oficial</span></span>' +
+      '<span class="b">Ver tienda</span></div>' +
+      '<div class="ml-x">' + lider + '<div class="k"><span><b>+51 mil</b>seguidores</span><span><b>+5 mil</b>ventas</span>' +
+      '<span><b>+200</b>productos</span></div></div></a>' +
+      '<a href="https://instagram.com/lelasshoesok" target="_blank" rel="noopener">' +
+      '<div class="r"><span class="av ig"><i' + fondo + '></i></span><span class="t"><span class="n">@lelasshoesok ' + IG_TILDE + '</span>' +
+      '<span class="s"><b>170 mil</b> seguidores</span></span><span class="b">Seguir</span></div></a>';
     t.appendChild(d);
   }
   var n = 0, iv = setInterval(function () {
