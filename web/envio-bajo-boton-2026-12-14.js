@@ -6,8 +6,8 @@
 (function () {
   if (!/^\/productos\/(ceci|birken-meli)\/?$/.test(location.pathname) || window.__lxEnvB) return;
   window.__lxEnvB = 1;
-  // Mejoras 4 (15/12, «las tres»): el cartel del mail (Wigy, ventana #nube-modal) no tapa la ficha al entrar.
-  // Se guarda y aparece recién cuando la clienta baja más allá de la compra o a los 30 s.
+  // Mejoras 4 (15/12): el cartel del mail (Wigy, ventana #nube-modal) no tapa la ficha al entrar.
+  // El dueño: «que tarde 10 s y sea menos molesto». Se guarda hasta los 10 s y sale chico, abajo y sin la foto grande.
   (function () {
     var D = window.HTMLDialogElement && HTMLDialogElement.prototype;
     if (!D || D.__lxMail) return;
@@ -18,6 +18,7 @@
       if (listo) return;
       listo = true;
       if (pend && !pend.open && pend.isConnected && esMail(pend)) {
+        pend.classList.add('lx-mc');
         try { orig.call(pend); } catch (e) {}
         // el campo del correo es un marco de Wigy que se dibujó con el cartel escondido y queda en blanco: se recarga
         var fs = pend.querySelectorAll('iframe');
@@ -38,15 +39,7 @@
         setTimeout(ver, 50);
       })();
     };
-    function mirar() {
-      if (listo) return;
-      var f = document.querySelector('.js-addtocart');
-      // recién cuando el botón de comprar ya quedó arriba, fuera de la pantalla (pasó la compra)
-      var fin = f ? f.getBoundingClientRect().bottom + scrollY + 200 : 2000;
-      if (scrollY > fin) soltar();
-    }
-    window.addEventListener('scroll', mirar, { passive: true });
-    setTimeout(soltar, Math.max(0, 30000 - (Date.now() - t0)));
+    setTimeout(soltar, Math.max(0, 10000 - (Date.now() - t0)));
   })();
   var st = document.createElement('style');
   st.textContent = '.lx-envb{margin:12px 0 18px}' +
@@ -64,18 +57,29 @@
     '@media (min-width:768px){#ns-section-alternative_products.lx-sim .swiper-wrapper{grid-template-columns:repeat(2,minmax(0,290px));gap:24px;justify-content:start}}' +
     '#ns-section-alternative_products.lx-sim .swiper-button-prev,#ns-section-alternative_products.lx-sim .swiper-button-next,#ns-section-alternative_products.lx-sim .swiper-pagination{display:none!important}' +
     '#ns-block-alternative_heading,#ns-block-alternative_heading *{font-size:22px!important;line-height:1.3!important;font-weight:700!important}' +
-    // Mejoras 4 (15/12): color con fotitos a la vista, como los talles (sin desplegable)
-    '.lx-sw2 .lx-dd-b{display:none!important}' +
-    '.lx-sw2 .lx-dd-l{display:grid!important;position:static!important;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}' +
-    '.lx-sw2 .lx-dd-l button{flex-direction:column;justify-content:center;gap:4px;padding:7px 4px 8px!important;border:2px solid #EAD9C0!important;border-radius:12px;text-align:center!important;font-size:13px!important;background:#fff!important;line-height:1.2}' +
-    '.lx-sw2 .lx-dd-l button:last-child{border-bottom:2px solid #EAD9C0!important}' +
-    '.lx-sw2 .lx-dd-l button.on{border-color:#AF081E!important;background:#FBEAEC!important;color:#AF081E!important;box-shadow:inset 0 0 0 1px #AF081E;font-weight:600!important}' +
-    '.lx-sw2 .lx-dd-l img{width:46px!important;height:46px!important}' +
-    '.lx-sw2-v{font-weight:600;color:#AF081E;margin-left:4px}' +
-    // y el 2x1 en dos líneas; los 3 pasos se abren con «¿Cómo funciona?»
+    // Mejoras 4 (15/12): el 2x1 en una tarjeta limpia (dueño: «más estético»): sello rojo 2x1 + título y una línea;
+    // los 3 pasos se abren con «¿Cómo funciona?»
+    '.lx2-how.lx2-n{background:#fff!important;border:1.5px solid #EAD9C0!important;border-radius:14px!important;box-shadow:0 3px 12px rgba(43,26,16,.07)!important;padding:14px!important;margin:6px 0 16px!important}' +
+    '.lx2-how.lx2-n .lx2-how-h{display:none!important}' +
+    '.lx2-r{display:flex;align-items:center;gap:12px;text-align:left}' +
+    '.lx2-sello{flex:0 0 54px;height:54px;border-radius:12px;background:linear-gradient(160deg,#C0142A,#951019);color:#fff;display:flex;align-items:center;justify-content:center;font:800 21px/1 Poppins,sans-serif;letter-spacing:-.5px;box-shadow:0 3px 8px rgba(149,16,25,.25)}' +
+    '.lx2-tx{flex:1;min-width:0}' +
+    '.lx2-t1{font:700 16px/1.2 Poppins,sans-serif;color:#2B1A10}' +
+    '.lx2-t2{font:400 13px/1.35 Poppins,sans-serif;color:#6b5547;margin-top:3px}' +
+    '.lx2-how .lx2-cf{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0 66px;padding:0;background:none;border:0;font:600 13px Poppins,sans-serif;color:#AF081E;cursor:pointer}' +
+    '.lx2-how .lx2-cf i{width:7px;height:7px;border-right:2px solid #AF081E;border-bottom:2px solid #AF081E;transform:rotate(45deg) translateY(-2px);transition:transform .2s}' +
+    '.lx2-how:not(.lx2-c) .lx2-cf i{transform:rotate(-135deg) translateY(-1px)}' +
     '.lx2-how.lx2-c .lx2-steps,.lx2-how.lx2-c .lx2-warn{display:none!important}' +
-    '.lx2-how .lx2-cf{display:block;margin:8px auto 2px;padding:6px 10px;background:none;border:0;font:600 13.5px Poppins,sans-serif;color:#AF081E;text-decoration:underline;text-underline-offset:3px;cursor:pointer}' +
-    '.lx2-how:not(.lx2-c) .lx2-cf{margin-bottom:10px}' +
+    '.lx2-how.lx2-n:not(.lx2-c) .lx2-steps{margin-top:12px}' +
+    // cartel del mail chico: sin la foto grande ni sus letras de encima, abajo en el celu, fondo menos oscuro
+    '#nube-modal.lx-mc::backdrop{background:rgba(20,10,6,.25)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}' +
+    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type,#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div::before{display:none!important}' +
+    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div::before{display:none!important}' +
+    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div{margin-top:8px!important}' +
+    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div{padding-top:18px!important;box-shadow:0 10px 40px rgba(20,10,6,.3)}' +
+    '#nube-modal.lx-mc .nube-modal-close{top:10px!important;right:10px!important;background:rgba(43,26,16,.08)!important;color:#2B1A10!important}' +
+    '@media (max-width:767px){#nube-modal.lx-mc #nube-sdk-slot-modal_content{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-height:100%!important;padding:0 0 14px!important;box-sizing:border-box}' +
+    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div{height:auto!important;min-height:0!important;flex:0 0 auto!important}}' +
     // y Mercado Libre + Instagram como 2 tarjetas limpias con la letra y los colores de la tienda
     // (Poppins / Golos Text, marrón #522C1F, rojo #951019, borde dorado #EBCB7A); cada tarjeta es un link real
     '.p-trust .p-tr-ig,.p-trust .p-tr-mlimg{display:none!important}' +
@@ -365,40 +369,26 @@
     if (pi) pi.style.setProperty('display', 'none', 'important');
     acc.insertAdjacentHTML('beforeend', html);
   }
-  // Mejoras 4 (15/12): color a la vista con sus fotitos. Usa el selector de la ficha nueva (.lx-dd):
-  // sus botones ya eligen el color; acá solo se dejan siempre visibles y se suma el nombre al título.
-  function colorVista() {
-    var dd = document.querySelector('.lx-dd');
-    if (!dd || dd.closest('.lx-sw2')) return;
-    var g = dd.closest('.form-group') || dd.parentElement;
-    g.classList.add('lx-sw2');
-    var lab = g.querySelector('label');
-    var v = document.createElement('span');
-    v.className = 'lx-sw2-v';
-    if (lab) lab.appendChild(v);
-    function nombre() { var o = dd.querySelector('.lx-dd-l button.on span'); v.textContent = o ? o.textContent : ''; dd.classList.remove('open'); }
-    nombre();
-    dd.addEventListener('click', function () { setTimeout(nombre, 30); });
-  }
   function dosPorUno() {
     var b = document.querySelector('.lx2-how');
-    if (!b || b.querySelector('.lx2-cf')) return;
-    var s = b.querySelector('.lx2-how-s');
-    if (s) s.textContent = 'Agregá 2 pares al carrito (pueden ser modelos distintos) y pagás solo el más caro.';
-    b.classList.add('lx2-c');
+    if (!b || b.querySelector('.lx2-r')) return;
+    b.classList.add('lx2-n', 'lx2-c');
+    var r = document.createElement('div');
+    r.className = 'lx2-r';
+    r.innerHTML = '<div class="lx2-sello">2x1</div><div class="lx2-tx"><div class="lx2-t1">Llevás 2, pagás 1</div>' +
+      '<div class="lx2-t2">Agregá 2 pares al carrito, pueden ser modelos distintos. Pagás solo el más caro.</div></div>';
     var bt = document.createElement('button');
     bt.type = 'button';
     bt.className = 'lx2-cf';
-    bt.textContent = '¿Cómo funciona?';
+    bt.innerHTML = '<span>¿Cómo funciona?</span><i></i>';
     bt.addEventListener('click', function () {
       var c = b.classList.toggle('lx2-c');
-      bt.textContent = c ? '¿Cómo funciona?' : 'Ocultar';
+      bt.firstChild.textContent = c ? '¿Cómo funciona?' : 'Ocultar';
     });
-    var h = b.querySelector('.lx2-how-h');
-    if (h) h.insertAdjacentElement('afterend', bt); else b.appendChild(bt);
+    b.insertBefore(bt, b.firstChild);
+    b.insertBefore(r, bt);
   }
   var n = 0, iv = setInterval(function () {
-    colorVista();
     dosPorUno();
     resenas();
     listaResenas();
@@ -416,7 +406,6 @@
   setTimeout(resenas, 15000);
   setTimeout(listaResenas, 15000);
   setTimeout(preguntasExtra, 15000);
-  setTimeout(colorVista, 15000);
   setTimeout(dosPorUno, 15000);
   // la lista de similares puede llegar tarde: se revisa al bajar, como mucho una vez por segundo
   var ultSim = 0;
