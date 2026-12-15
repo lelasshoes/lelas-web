@@ -18,6 +18,8 @@
     // «Productos similares» con 2 tarjetas originales de la tienda, una al lado de la otra
     '#ns-section-alternative_products.lx-sim .swiper-wrapper{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;transform:none!important}' +
     '#ns-section-alternative_products.lx-sim .js-product-item-private{width:auto!important;margin:0!important}' +
+    // en compu: 2 tarjetas del tamaño de las del inicio (no de media pantalla cada una)
+    '@media (min-width:768px){#ns-section-alternative_products.lx-sim .swiper-wrapper{grid-template-columns:repeat(2,minmax(0,290px));gap:24px;justify-content:center}#ns-section-alternative_products.lx-sim h2,#ns-section-alternative_products.lx-sim h3{text-align:center}}' +
     '#ns-section-alternative_products.lx-sim .swiper-button-prev,#ns-section-alternative_products.lx-sim .swiper-button-next,#ns-section-alternative_products.lx-sim .swiper-pagination{display:none!important}' +
     '#ns-block-alternative_heading,#ns-block-alternative_heading *{font-size:22px!important;line-height:1.3!important;font-weight:700!important}' +
     // y Mercado Libre + Instagram como 2 tarjetas limpias con la letra y los colores de la tienda
