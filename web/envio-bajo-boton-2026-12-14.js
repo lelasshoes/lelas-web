@@ -23,8 +23,13 @@
     // y Mercado Libre + Instagram como 2 tarjetas limpias con la letra y los colores de la tienda
     // (Poppins / Golos Text, marrón #522C1F, rojo #951019, borde dorado #EBCB7A); cada tarjeta es un link real
     '.p-trust .p-tr-ig,.p-trust .p-tr-mlimg{display:none!important}' +
+    // dueño 15/12: sin el fondo crema y sin el resumen de reseñas de arriba (las reseñas ya están en el bloque de Revie)
+    '.p-trust{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}' +
+    '.p-trust::before,.p-trust::after{display:none!important}' +
+    '.p-trust .p-tr-h,.p-trust .p-tr-score,.p-trust .p-tr-dist{display:none!important}' +
+    '.p-trust .lx-q{margin-top:0!important}' +
     '.lx-q{margin-top:14px;display:flex;flex-direction:column;gap:10px}' +
-    '.lx-q a{display:block;background:#fff;border:1px solid #EBCB7A;border-radius:16px;padding:14px;text-decoration:none!important;color:#522C1F!important;font-family:"Golos Text",sans-serif}' +
+    '.lx-q a{display:block;background:#fff;border:1px solid #e6e6e6!important;border-radius:16px;padding:14px;text-decoration:none!important;color:#522C1F!important;font-family:"Golos Text",sans-serif}' +
     '.lx-q .r{display:flex;align-items:center;gap:10px}' +
     '.lx-q .av{flex:0 0 44px;width:44px;height:44px;border-radius:50%;padding:2px;display:flex}' +
     '.lx-q .av i{flex:1;border-radius:50%;background:#fff center/76% no-repeat;border:2px solid #fff}' +
