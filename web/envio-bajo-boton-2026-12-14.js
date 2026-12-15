@@ -64,6 +64,17 @@
     '.lx2-r{display:flex;align-items:center;gap:12px;text-align:left}' +
     '.lx2-sello{flex:0 0 54px;height:54px;border-radius:12px;background:linear-gradient(160deg,#C0142A,#951019);color:#fff;display:flex;align-items:center;justify-content:center;font:800 21px/1 Poppins,sans-serif;letter-spacing:-.5px;box-shadow:0 3px 8px rgba(149,16,25,.25)}' +
     '.lx2-tx{flex:1;min-width:0}' +
+    // animación (dueño 15/12: «que tenga alguna animación»): el sello late suave y le pasa un brillo;
+    // la tarjeta entra subiendo cuando aparece en pantalla; el cartel del mail sube desde abajo en el celu
+    '.lx2-sello{position:relative;overflow:hidden;animation:lxLate 2.6s ease-in-out infinite}' +
+    '.lx2-sello::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:lxBrillo 2.6s ease-in-out infinite}' +
+    '@keyframes lxLate{0%,100%{transform:scale(1)}45%{transform:scale(1.07)}60%{transform:scale(1)}}' +
+    '@keyframes lxBrillo{0%,40%{left:-80%}75%,100%{left:140%}}' +
+    '.lx2-how.lx-dx.lx-ent{opacity:0;transform:translateY(14px)}' +
+    '.lx2-how.lx-dx.lx-ent.lx-vis{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}' +
+    '@keyframes lxSube{from{transform:translateY(105%);opacity:.6}to{transform:none;opacity:1}}' +
+    '@media (max-width:767px){#nube-modal.lx-mc[open] #nube-sdk-slot-modal_content>div>div{animation:lxSube .5s cubic-bezier(.2,.8,.2,1)}}' +
+    '@media (prefers-reduced-motion:reduce){.lx2-sello,.lx2-sello::after,#nube-modal.lx-mc[open] #nube-sdk-slot-modal_content>div>div{animation:none!important}.lx2-how.lx-dx.lx-ent{opacity:1;transform:none}}' +
     '.lx2-t1{font:700 16px/1.2 Poppins,sans-serif;color:#2B1A10}' +
     '.lx2-t2{font:400 13px/1.35 Poppins,sans-serif;color:#6b5547;margin-top:3px}' +
     '.lx2-how .lx2-cf{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0 66px;padding:0;background:none;border:0;font:600 13px Poppins,sans-serif;color:#AF081E!important;cursor:pointer}' +
@@ -384,6 +395,14 @@
     });
     b.insertBefore(bt, b.firstChild);
     b.insertBefore(r, bt);
+    // entra subiendo la primera vez que se ve
+    if (window.IntersectionObserver) {
+      b.classList.add('lx-ent');
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { b.classList.add('lx-vis'); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(b);
+    }
   }
   var n = 0, iv = setInterval(function () {
     dosPorUno();
