@@ -6,41 +6,6 @@
 (function () {
   if (!/^\/productos\/(ceci|birken-meli)\/?$/.test(location.pathname) || window.__lxEnvB) return;
   window.__lxEnvB = 1;
-  // Mejoras 4 (15/12): el cartel del mail (Wigy, ventana #nube-modal) no tapa la ficha al entrar.
-  // El dueño: «que tarde 10 s y sea menos molesto». Se guarda hasta los 10 s y sale chico, abajo y sin la foto grande.
-  (function () {
-    var D = window.HTMLDialogElement && HTMLDialogElement.prototype;
-    if (!D || D.__lxMail) return;
-    D.__lxMail = 1;
-    var orig = D.showModal, listo = false, pend = null, t0 = Date.now();
-    function esMail(d) { return d.id === 'nube-modal' && /promos|correo|mail/i.test(d.textContent || ''); }
-    function soltar() {
-      if (listo) return;
-      listo = true;
-      if (pend && !pend.open && pend.isConnected && esMail(pend)) {
-        pend.classList.add('lx-mc');
-        try { orig.call(pend); } catch (e) {}
-        // el campo del correo es un marco de Wigy que se dibujó con el cartel escondido y queda en blanco: se recarga
-        var fs = pend.querySelectorAll('iframe');
-        for (var i = 0; i < fs.length; i++) fs[i].src = fs[i].src;
-      }
-      pend = null;
-    }
-    D.showModal = function () {
-      var d = this, a = arguments;
-      if (listo || d.id !== 'nube-modal') return orig.apply(d, a);
-      // el contenido puede llegar un rato después de abrir: se mira cada 50 ms hasta 2 s
-      var k = 0;
-      (function ver() {
-        if (listo || d.open) return;
-        if (esMail(d)) { pend = d; return; }
-        var hay = (d.textContent || '').replace(/\s/g, '').length > 20;
-        if (hay || ++k > 40) return orig.apply(d, a);
-        setTimeout(ver, 50);
-      })();
-    };
-    setTimeout(soltar, Math.max(0, 10000 - (Date.now() - t0)));
-  })();
   var st = document.createElement('style');
   st.textContent = '.lx-envb{margin:12px 0 18px}' +
     '.lx-envb-t{font:700 15px/1.3 Montserrat,Arial,sans-serif;color:#222;margin:0 0 8px;display:flex;align-items:center;gap:6px}' +
@@ -64,17 +29,36 @@
     '.lx2-r{display:flex;align-items:center;gap:12px;text-align:left}' +
     '.lx2-sello{flex:0 0 54px;height:54px;border-radius:12px;background:linear-gradient(160deg,#C0142A,#951019);color:#fff;display:flex;align-items:center;justify-content:center;font:800 21px/1 Poppins,sans-serif;letter-spacing:-.5px;box-shadow:0 3px 8px rgba(149,16,25,.25)}' +
     '.lx2-tx{flex:1;min-width:0}' +
-    // animación (dueño 15/12: «que tenga alguna animación»): el sello late suave y le pasa un brillo;
-    // la tarjeta entra subiendo cuando aparece en pantalla; el cartel del mail sube desde abajo en el celu
-    '.lx2-sello{position:relative;overflow:hidden;animation:lxLate 2.6s ease-in-out infinite}' +
-    '.lx2-sello::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:lxBrillo 2.6s ease-in-out infinite}' +
-    '@keyframes lxLate{0%,100%{transform:scale(1)}45%{transform:scale(1.07)}60%{transform:scale(1)}}' +
+    // animación (dueño 15/12: «animaciones sencillas que te ayuden a leer»): al aparecer la tarjeta, se arma en orden de lectura:
+    // sello → «Llevás 2,» → «pagás 1» (se subraya en rojo) → la explicación (se marcan «modelos distintos» y «solo el más caro»)
+    // → «¿Cómo funciona?» (la flechita invita a tocar). Después el sello queda latiendo suave con un brillo.
+    '.lx2-t1 span{display:inline-block}' +
+    '.lx2-t1 .w2{color:#AF081E;background:linear-gradient(#AF081E,#AF081E) no-repeat 0 100%/100% 2px;padding-bottom:1px}' +
+    '.lx2-t2 b.mk{font-weight:600;color:#2B1A10;background:linear-gradient(transparent 58%,rgba(175,8,30,.16) 58%) no-repeat 0 0/100% 100%}' +
+    '.lx2-sello::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg)}' +
+    '.lx2-sello{position:relative;overflow:hidden}' +
+    '.lx-ent{opacity:0;transform:translateY(12px)}' +
+    '.lx-ent.lx-vis{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}' +
+    '.lx-ent .lx2-sello,.lx-ent .lx2-t1 span,.lx-ent .lx2-t2,.lx-ent .lx2-cf{opacity:0}' +
+    '.lx-vis .lx2-sello{animation:lxPop .5s cubic-bezier(.3,1.6,.5,1) .1s both,lxLate 2.8s ease-in-out 2.2s infinite}' +
+    '.lx-vis .lx2-sello::after{animation:lxBrillo 2.8s ease-in-out 2.2s infinite}' +
+    '.lx-vis .lx2-t1 .w1{animation:lxSub .4s ease .3s both}' +
+    '.lx-vis .lx2-t1 .w2{animation:lxSub .4s ease .55s both,lxRaya .5s ease .85s both}' +
+    '.lx-vis .lx2-t2{animation:lxSub .45s ease .9s both}' +
+    '.lx-vis .lx2-t2 b.mk{animation:lxMarca .6s ease 1.25s both}' +
+    '.lx-vis .lx2-t2 b.mk+b.mk,.lx-vis .lx2-t2 b.mk~b.mk{animation-delay:1.6s}' +
+    '.lx-vis .lx2-cf{animation:lxSub .4s ease 1.9s both}' +
+    '.lx-vis.lx2-c .lx2-cf i{animation:lxFlecha 1s ease 2.4s 2}' +
+    '.lx2-how.lx-dx:not(.lx2-c) .lx2-step,.lx2-how.lx-dx:not(.lx2-c) .lx2-warn{animation:lxSub .35s ease both}' +
+    '.lx2-how.lx-dx:not(.lx2-c) .lx2-step:nth-child(2){animation-delay:.12s}.lx2-how.lx-dx:not(.lx2-c) .lx2-step:nth-child(3){animation-delay:.24s}.lx2-how.lx-dx:not(.lx2-c) .lx2-warn{animation-delay:.36s}' +
+    '@keyframes lxPop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}' +
+    '@keyframes lxSub{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}' +
+    '@keyframes lxRaya{from{background-size:0 2px}to{background-size:100% 2px}}' +
+    '@keyframes lxMarca{from{background-size:0 100%}to{background-size:100% 100%}}' +
+    '@keyframes lxFlecha{0%,100%{translate:0 0}50%{translate:0 3px}}' +
+    '@keyframes lxLate{0%,100%{transform:scale(1)}45%{transform:scale(1.06)}60%{transform:scale(1)}}' +
     '@keyframes lxBrillo{0%,40%{left:-80%}75%,100%{left:140%}}' +
-    '.lx2-how.lx-dx.lx-ent{opacity:0;transform:translateY(14px)}' +
-    '.lx2-how.lx-dx.lx-ent.lx-vis{opacity:1;transform:none;transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}' +
-    '@keyframes lxSube{from{transform:translateY(105%);opacity:.6}to{transform:none;opacity:1}}' +
-    '@media (max-width:767px){#nube-modal.lx-mc[open] #nube-sdk-slot-modal_content>div>div{animation:lxSube .5s cubic-bezier(.2,.8,.2,1)}}' +
-    '@media (prefers-reduced-motion:reduce){.lx2-sello,.lx2-sello::after,#nube-modal.lx-mc[open] #nube-sdk-slot-modal_content>div>div{animation:none!important}.lx2-how.lx-dx.lx-ent{opacity:1;transform:none}}' +
+    '@media (prefers-reduced-motion:reduce){.lx-ent,.lx-ent *{animation:none!important;opacity:1!important;transform:none!important}}' +
     '.lx2-t1{font:700 16px/1.2 Poppins,sans-serif;color:#2B1A10}' +
     '.lx2-t2{font:400 13px/1.35 Poppins,sans-serif;color:#6b5547;margin-top:3px}' +
     '.lx2-how .lx2-cf{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0 66px;padding:0;background:none;border:0;font:600 13px Poppins,sans-serif;color:#AF081E!important;cursor:pointer}' +
@@ -83,11 +67,6 @@
     '.lx2-how:not(.lx2-c) .lx2-cf i{transform:rotate(-135deg) translateY(-1px)}' +
     '.lx2-how.lx2-c .lx2-steps,.lx2-how.lx2-c .lx2-warn{display:none!important}' +
     '.lx2-how.lx-dx:not(.lx2-c) .lx2-steps{margin-top:12px}' +
-    // cartel del mail chico: sin la foto grande ni sus letras de encima, abajo en el celu, fondo menos oscuro
-    '#nube-modal.lx-mc::backdrop{background:rgba(20,10,6,.25)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}' +
-    // en compu queda como siempre (con la foto, al medio); en el celu, chico y abajo
-    '@media (max-width:767px){#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type,#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div::before{display:none!important}#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div::before{display:none!important}#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div{margin-top:8px!important}#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div{padding-top:18px!important;box-shadow:0 10px 40px rgba(20,10,6,.3)}#nube-modal.lx-mc .nube-modal-close{top:10px!important;right:10px!important;background:rgba(43,26,16,.08)!important;color:#2B1A10!important}#nube-modal.lx-mc .nube-modal-close svg path{stroke:#2B1A10!important}#nube-modal.lx-mc #nube-sdk-slot-modal_content{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-height:100%!important;padding:0 0 14px!important;box-sizing:border-box}' +
-    '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div{height:auto!important;min-height:0!important;flex:0 0 auto!important}}' +
     // y Mercado Libre + Instagram como 2 tarjetas limpias con la letra y los colores de la tienda
     // (Poppins / Golos Text, marrón #522C1F, rojo #951019, borde dorado #EBCB7A); cada tarjeta es un link real
     '.p-trust .p-tr-ig,.p-trust .p-tr-mlimg{display:none!important}' +
@@ -383,8 +362,8 @@
     b.classList.add('lx-dx', 'lx2-c'); // ojo: «lx2-n» ya es el circulito de cada paso
     var r = document.createElement('div');
     r.className = 'lx2-r';
-    r.innerHTML = '<div class="lx2-sello">2x1</div><div class="lx2-tx"><div class="lx2-t1">Llevás 2, pagás 1</div>' +
-      '<div class="lx2-t2">Agregá 2 pares al carrito, pueden ser modelos distintos. Pagás solo el más caro.</div></div>';
+    r.innerHTML = '<div class="lx2-sello">2x1</div><div class="lx2-tx"><div class="lx2-t1"><span class="w1">Llevás 2,</span> <span class="w2">pagás 1</span></div>' +
+      '<div class="lx2-t2">Agregá 2 pares al carrito, pueden ser <b class="mk">modelos distintos</b>. Pagás <b class="mk">solo el más caro</b>.</div></div>';
     var bt = document.createElement('button');
     bt.type = 'button';
     bt.className = 'lx2-cf';
