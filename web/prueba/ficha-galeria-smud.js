@@ -2,7 +2,8 @@
    - Celular: foto de borde a borde (sin márgenes ni esquinas).
    - Miniaturas cuadradas con esquinas redondeadas, juntas, rayita oscura abajo en la que estás; play blanco en los videos.
    - Al tocar una miniatura la foto se desliza suave.
-   - Foto limpia: sin sticker ni lupa; «+100.000 vendidas» se saca (ya está bajo el título) y las etiquetas pasan abajo de las miniaturas (15/12, el dueño: que nada tape el producto).
+   - Sin sticker ni lupa; etiquetas en la foto pero chicas; «+100.000 vendidas» fuera (ya está bajo el título).
+   - Videos del mismo alto que las fotos (sin hueco) y deslizar suave con dedo o mouse (15/12).
    - Se saca el contador «1 / 10».
    No toca fotos ni productos de Tiendanube: solo cómo se ven. */
 (function () {
@@ -11,11 +12,18 @@
 
   var B = 'body.lx-gal ';
   var css = ''
-    /* nada encima de la foto: etiquetas pasan abajo de las miniaturas */
-    + B + '.js-product-slider .p-hero-tags,' + B + '.js-product-slider .p-hero-best{display:none!important}'
-    + '.lx-gal-chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}'
-    + '.lx-gal-chips span{font:600 12.5px/1 Poppins,Arial,sans-serif;color:#5A3A28;background:#F5F2EE;border-radius:999px;padding:7px 11px}'
-    + '.lx-gal-chips span.b{color:#fff;background:rgb(175,8,30)}'
+    /* etiquetas en la foto pero chicas; «+100.000 vendidas» fuera (ya está bajo el título) */
+    + B + '.js-product-slider .p-hero-best{display:none!important}'
+    + B + '.js-product-slider .p-hero-tags{left:10px!important;right:auto!important;bottom:10px!important;gap:4px!important}'
+    + B + '.js-product-slider .p-hero-tags > *{font-size:10.5px!important;line-height:1!important;padding:5px 8px!important;background:rgba(255,255,255,.88)!important;box-shadow:none!important;font-weight:600!important}'
+    /* todas las fotos y videos del mismo alto: sin hueco blanco abajo */
+    + B + '.js-product-slider .swiper-wrapper{height:auto!important;align-items:flex-start}'
+    + B + '.js-product-slider .swiper-slide{height:auto!important}'
+    /* deslizar: la foto no se arrastra como imagen, movimiento suave */
+    + B + '.js-product-slider img{-webkit-user-drag:none;user-select:none;pointer-events:none}'
+    + B + '.js-product-slider{touch-action:pan-y;cursor:grab}'
+    + B + '.js-product-slider .swiper-wrapper{transition-timing-function:cubic-bezier(.22,.8,.3,1)!important}'
+    + B + '.js-product-images-thumbs{margin-top:8px!important}'
     + B + '.js-product-slider-pagination{display:none!important}'
     + B + '.product-images-slider{position:relative}'
     /* miniaturas */
@@ -32,9 +40,8 @@
     + '@media (max-width:767px){'
     + B + '#ns-block-product_media{margin-left:-16px!important;margin-right:-16px!important;width:calc(100% + 32px)!important;max-width:none!important}'
     + B + '#ns-block-product_media .js-product-slider,' + B + '#ns-block-product_media .js-product-slide,' + B + '#ns-block-product_media .js-product-slide-link,' + B + '#ns-block-product_media .js-product-slide img{border-radius:0!important}'
-    + B + '.js-product-images-thumbs{padding:0 16px!important;margin-top:10px!important}'
+    + B + '.js-product-images-thumbs{padding:0 16px!important;margin-top:8px!important}'
     + B + '.js-product-slider-thumbs .product-thumb-container{width:60px!important}'
-    + '.lx-gal-chips{padding:0 16px}'
     + '}';
 
   function armar() {
@@ -49,7 +56,8 @@
     document.body.classList.add('lx-gal');
 
     /* deslizar suave al tocar miniatura */
-    sw.params.speed = 420;
+    sw.params.speed = 380; sw.params.threshold = 4; sw.params.longSwipesRatio = 0.2; sw.params.resistanceRatio = 0.7;
+    [].forEach.call(document.querySelectorAll('.js-product-slider img, .js-product-slider a'), function (x) { x.setAttribute('draggable', 'false'); });
     [].forEach.call(th.querySelectorAll('.js-product-thumb'), function (a, i) {
       a.addEventListener('click', function (e) {
         e.preventDefault(); e.stopImmediatePropagation();
@@ -69,15 +77,6 @@
       if (th.swiper) th.swiper.slideTo(Math.max(0, sw.activeIndex - 1), 300);
     });
 
-    /* etiquetas debajo de las miniaturas */
-    var wrap = th.closest('.js-product-images-thumbs') || th;
-    if (!document.querySelector('.lx-gal-chips')) {
-      var row = document.createElement('div'); row.className = 'lx-gal-chips';
-      /* «+100.000 vendidas» no se repite: ya está abajo del título */
-      var tags = document.querySelector('.js-product-slider .p-hero-tags');
-      if (tags) [].forEach.call(tags.children, function (c) { var t = c.textContent.trim(); if (t) { var x = document.createElement('span'); x.textContent = t; row.appendChild(x); } });
-      if (row.children.length) wrap.parentNode.insertBefore(row, wrap.nextSibling);
-    }
     if (th.swiper) { th.swiper.params.spaceBetween = 6; th.swiper.update(); }
     sw.update();
     return true;
