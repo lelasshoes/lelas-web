@@ -247,8 +247,72 @@
       tr.scrollTo({ left: cds[sig].offsetLeft - cds[0].offsetLeft, behavior: 'smooth' });
     }, 3500);
   }
+  // Lista larga de reseñas de Revie al final (dueño 15/12): queda cerrada detrás de un botón con el
+  // estilo de «Leer la descripción completa» (.k-desc-btn). Al tocarlo, o las estrellas de arriba
+  // (#revieList), se abre como está hoy. No se borra nada.
+  var RV_TOTAL = /\/productos\/ceci\/?$/.test(location.pathname) ? '+2.800' : '227';
+  function listaResenas() {
+    var w = document.querySelector('[id^="revie-"][id$="-reviewsproduct"]');
+    var slot = w && w.closest('.js-nubesdk-slot');
+    if (!slot || slot.previousElementSibling && slot.previousElementSibling.classList.contains('lx-rv-b')) return;
+    if (!document.getElementById('lx-rv-css')) {
+      var st = document.createElement('style'); st.id = 'lx-rv-css';
+      st.textContent = '.lx-rv-cerr{display:none!important}.lx-rv-b{display:block;width:calc(100% - 32px);max-width:420px;margin:8px auto 28px!important;height:48px;cursor:pointer}' +
+        '.lx-rv-b:after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}' +
+        '.lx-rv-b.ab:after{transform:rotate(-135deg);margin-bottom:-1px}';
+      document.head.appendChild(st);
+    }
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'k-desc-btn lx-rv-b';
+    var txt = 'Ver las ' + RV_TOTAL + ' reseñas';
+    b.textContent = txt;
+    slot.classList.add('lx-rv-cerr');
+    slot.parentNode.insertBefore(b, slot);
+    function abrir(si) {
+      slot.classList.toggle('lx-rv-cerr', !si);
+      b.classList.toggle('ab', si);
+      b.textContent = si ? 'Ocultar reseñas' : txt;
+    }
+    b.addEventListener('click', function () { abrir(slot.classList.contains('lx-rv-cerr')); });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a[href="#revieList"]')) abrir(true);
+    }, true);
+  }
+  // «Cuidados» y «Tu compra, protegida» (dueño 15/12): dejan de ser bloques abiertos y pasan a ser
+  // preguntas de las frecuentes (.k-acc), con el mismo texto. «Devoluciones / Compra segura» de
+  // Tiendanube se suma a la misma pregunta. Cuidados solo existe en la descripción de Ceci.
+  var ICO_CUI = '<i><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"></path></svg></i>';
+  var ICO_SEG = '<i><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></i>';
+  function preguntasExtra() {
+    var acc = document.querySelector('.k-acc');
+    if (!acc || acc.querySelector('.lx-qx')) return;
+    var desc = document.querySelector('.js-product-description');
+    function bloque(nombre) {
+      if (!desc) return null;
+      var c = [].filter.call(desc.childNodes, function (x) { return x.nodeType === 8 && x.textContent.trim() === nombre; })[0];
+      while (c && c.nodeType !== 1) c = c.nextSibling;
+      return c;
+    }
+    var cui = bloque('CUIDADOS'), tru = bloque('TRUST');
+    var html = '';
+    if (cui) {
+      var items = [].map.call(cui.querySelectorAll('strong'), function (s) {
+        var d = s.nextElementSibling; return '<li><b>' + s.textContent.trim() + ':</b> ' + (d ? d.textContent.trim() : '') + '</li>';
+      }).join('');
+      html += '<details class="lx-qx"><summary>' + ICO_CUI + '¿Cómo las cuido?</summary><div class="k-acc-b"><ul style="margin:0;padding-left:18px">' + items + '</ul></div></details>';
+      cui.style.setProperty('display', 'none', 'important');
+    }
+    html += '<details class="lx-qx"><summary>' + ICO_SEG + '¿Es segura la compra?</summary><div class="k-acc-b">Sí. Tus datos están protegidos en todo momento. ' +
+      'Tenés devoluciones hasta 10 días corridos después de tu compra y cambio de talle dentro de los 10 días de recibido.</div></details>';
+    if (tru) tru.style.setProperty('display', 'none', 'important');
+    var pi = document.getElementById('ns-block-purchase_info');
+    if (pi) pi.style.setProperty('display', 'none', 'important');
+    acc.insertAdjacentHTML('beforeend', html);
+  }
   var n = 0, iv = setInterval(function () {
     resenas();
+    listaResenas();
+    preguntasExtra();
     sinPlazo();
     acomodar();
     lookGratis();
@@ -260,6 +324,8 @@
   setTimeout(similares, 15000);
   setTimeout(redes, 15000);
   setTimeout(resenas, 15000);
+  setTimeout(listaResenas, 15000);
+  setTimeout(preguntasExtra, 15000);
   // la lista de similares puede llegar tarde: se revisa al bajar, como mucho una vez por segundo
   var ultSim = 0;
   window.addEventListener('scroll', function () {
@@ -269,6 +335,8 @@
     similares();
     redes();
     resenas();
+    listaResenas();
+    preguntasExtra();
   }, { passive: true });
   // Las preguntas se arman al abrirlas o más tarde: seguir mirando sin gastar
   document.addEventListener('toggle', function () { setTimeout(sinPlazo, 50); }, true);
