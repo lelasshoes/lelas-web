@@ -59,8 +59,8 @@
     '#ns-block-alternative_heading,#ns-block-alternative_heading *{font-size:22px!important;line-height:1.3!important;font-weight:700!important}' +
     // Mejoras 4 (15/12): el 2x1 en una tarjeta limpia (dueño: «más estético»): sello rojo 2x1 + título y una línea;
     // los 3 pasos se abren con «¿Cómo funciona?»
-    '.lx2-how.lx2-n{background:#fff!important;border:1.5px solid #EAD9C0!important;border-radius:14px!important;box-shadow:0 3px 12px rgba(43,26,16,.07)!important;padding:14px!important;margin:6px 0 16px!important}' +
-    '.lx2-how.lx2-n .lx2-how-h{display:none!important}' +
+    '.lx2-how.lx-dx{background:#fff!important;border:1.5px solid #EAD9C0!important;border-radius:14px!important;box-shadow:0 3px 12px rgba(43,26,16,.07)!important;padding:14px!important;margin:6px 0 16px!important}' +
+    '.lx2-how.lx-dx .lx2-how-h{display:none!important}' +
     '.lx2-r{display:flex;align-items:center;gap:12px;text-align:left}' +
     '.lx2-sello{flex:0 0 54px;height:54px;border-radius:12px;background:linear-gradient(160deg,#C0142A,#951019);color:#fff;display:flex;align-items:center;justify-content:center;font:800 21px/1 Poppins,sans-serif;letter-spacing:-.5px;box-shadow:0 3px 8px rgba(149,16,25,.25)}' +
     '.lx2-tx{flex:1;min-width:0}' +
@@ -70,7 +70,7 @@
     '.lx2-how .lx2-cf i{width:7px;height:7px;border-right:2px solid #AF081E;border-bottom:2px solid #AF081E;transform:rotate(45deg) translateY(-2px);transition:transform .2s}' +
     '.lx2-how:not(.lx2-c) .lx2-cf i{transform:rotate(-135deg) translateY(-1px)}' +
     '.lx2-how.lx2-c .lx2-steps,.lx2-how.lx2-c .lx2-warn{display:none!important}' +
-    '.lx2-how.lx2-n:not(.lx2-c) .lx2-steps{margin-top:12px}' +
+    '.lx2-how.lx-dx:not(.lx2-c) .lx2-steps{margin-top:12px}' +
     // cartel del mail chico: sin la foto grande ni sus letras de encima, abajo en el celu, fondo menos oscuro
     '#nube-modal.lx-mc::backdrop{background:rgba(20,10,6,.25)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}' +
     '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type,#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div::before{display:none!important}' +
@@ -78,6 +78,7 @@
     '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div>img:first-of-type+div{margin-top:8px!important}' +
     '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div>div{padding-top:18px!important;box-shadow:0 10px 40px rgba(20,10,6,.3)}' +
     '#nube-modal.lx-mc .nube-modal-close{top:10px!important;right:10px!important;background:rgba(43,26,16,.08)!important;color:#2B1A10!important}' +
+    '#nube-modal.lx-mc .nube-modal-close svg path{stroke:#2B1A10!important}' +
     '@media (max-width:767px){#nube-modal.lx-mc #nube-sdk-slot-modal_content{display:flex!important;flex-direction:column!important;justify-content:flex-end!important;min-height:100%!important;padding:0 0 14px!important;box-sizing:border-box}' +
     '#nube-modal.lx-mc #nube-sdk-slot-modal_content>div{height:auto!important;min-height:0!important;flex:0 0 auto!important}}' +
     // y Mercado Libre + Instagram como 2 tarjetas limpias con la letra y los colores de la tienda
@@ -372,7 +373,7 @@
   function dosPorUno() {
     var b = document.querySelector('.lx2-how');
     if (!b || b.querySelector('.lx2-r')) return;
-    b.classList.add('lx2-n', 'lx2-c');
+    b.classList.add('lx-dx', 'lx2-c'); // ojo: «lx2-n» ya es el circulito de cada paso
     var r = document.createElement('div');
     r.className = 'lx2-r';
     r.innerHTML = '<div class="lx2-sello">2x1</div><div class="lx2-tx"><div class="lx2-t1">Llevás 2, pagás 1</div>' +
