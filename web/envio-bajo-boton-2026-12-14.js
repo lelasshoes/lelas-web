@@ -182,7 +182,7 @@
   }
   // Reseñas (dueño 15/12): el mismo cuadro del inicio («Ustedes son nuestro marketing»), que gira solo y
   // arranca con fotos lindas (pares enteros, bolsa LELAS), nunca un pie de cerca. Reseñas reales de Revie
-  // de cada producto, textos tal cual. Reemplaza el carrusel de Wigy (.lx-w-res); la lista de abajo no se toca.
+  // de cada producto, textos tal cual. Reemplaza el carrusel de Wigy (.k-rh y .k-ugc dentro de .lx-w-res, donde también vive la tarjeta de ML/IG); la lista de abajo no se toca.
   var RES_IMG = 'https://media.revie.lat/tn-5617986/ME';
   var RES = /\/productos\/ceci\/?$/.test(location.pathname) ? {
     cab: '4,9/5 basado en +2.800 reseñas',
@@ -219,7 +219,7 @@
     '#lx-rf .vf:before{content:"";width:15px;height:15px;flex:0 0 15px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23A40A0C%22 d=%22M12 1l2.6 2.1 3.3-.4.9 3.2 3 1.5-1 3.2 1 3.2-3 1.5-.9 3.2-3.3-.4L12 23l-2.6-2.1-3.3.4-.9-3.2-3-1.5 1-3.2-1-3.2 3-1.5.9-3.2 3.3.4z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M7.8 12.2l2.9 2.9 5.5-5.6%22/%3E%3C/svg%3E") center/contain no-repeat}' +
     '#lx-rf .tx p{margin:0;font-size:13.5px;line-height:1.65;color:#5a5a5a}' +
     '#lx-rf .pt{display:flex;justify-content:center;gap:6px;margin-top:14px}#lx-rf .pt i{width:6px;height:6px;border-radius:50%;background:#ddd;transition:all .3s}#lx-rf .pt i.on{width:18px;border-radius:3px;background:#A40A0C}' +
-    '.lelas-ficha .lx-w-res,.lx-w-res{display:none!important}' +
+    '.lx-w-res .k-rh,.lx-w-res .k-ugc{display:none!important}' +
     '@media (min-width:768px){#lx-rf .tr{max-width:1240px;margin:0 auto}#lx-rf .cd{flex:0 0 300px}#lx-rf .cd img{height:260px!important}}';
   function resenas() {
     var w = document.querySelector('.lx-w-res');
