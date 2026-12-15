@@ -180,7 +180,75 @@
       '<span class="s"><b>172 mil</b> seguidores</span><span class="p">' + IG_ICONO + 'Instagram</span></span><span class="b">Seguir</span></div></a>';
     t.appendChild(d);
   }
+  // Reseñas (dueño 15/12): el mismo cuadro del inicio («Ustedes son nuestro marketing»), que gira solo y
+  // arranca con fotos lindas (pares enteros, bolsa LELAS), nunca un pie de cerca. Reseñas reales de Revie
+  // de cada producto, textos tal cual. Reemplaza el carrusel de Wigy (.lx-w-res); la lista de abajo no se toca.
+  var RES_IMG = 'https://media.revie.lat/tn-5617986/ME';
+  var RES = /\/productos\/ceci\/?$/.test(location.pathname) ? {
+    cab: '4,9/5 basado en +2.800 reseñas',
+    r: [
+      ['01831f286ed331fbc9713f9d16330a3a', 'Excelente el producto, 100% recomendable me encantaron 🥰', 'Laura G.'],
+      ['2ead36cb668525a418c5c3a887347de3', 'Fue muy fácil realizar la compra. El combo + la opción de pago fueron accesibles. El tiempo de entrega cortísimo. Y en sí el producto aparenta ser de buenísima calidad!!! Compré para mi mamá y para mí, ambas coincidimos en que son muy muy lindas y cómodas!!!', 'Sofia R.'],
+      ['69c5c9b3b5bc779c6f9cf4b884c6af5a', 'Es la primera vez que compro y la verdad me encantaron! me compre en el 2x1, las mismas sandalias en distinto color, super cómodas y con muy buena terminación. Las super recomiendo ☺️', 'Celeste R.'],
+      ['b1bfa831e7ed9f2acf785da30a9e1606', 'La verdad super satisfecha con las sandalias. Me encantaron!!!', 'Itati O.'],
+      ['8997c36b8ab0ab965edb1397b1350da8', 'Bueno, le pongo 5 estrellas porque la verdad la calidad del producto es excelente el envío la forma todo 10 puntos.', 'Romina C.'],
+      ['d5d2e16f05a5ae715e1c96a1ce447551', 'Muy cómodas y lindas', 'Noelia M.'],
+      ['c1fe823262f68b5f5fa032fea298a236', 'Es recomendable muy buen producto y llego a tiempo', 'Roberto C.']
+    ]
+  } : {
+    cab: '4,9/5 basado en 227 reseñas',
+    r: [
+      ['39b29064bcfc0316e41ece5ac98e3cbb', 'Excelente producto, compré el dos por uno de las sandalias tipo franciscanas, son súper cómodas y la calidad hermosa. El envío impecable!! Sin dudas, voy a volver a comprar. Gracias. 💕', 'Gabriela T.'],
+      ['f3971b290e3cfaf74c50de0fb5860072', 'Me llegaron mis birken Meli, las compré en el 2x1. El envío fue rapidísimo y las amooo! Las re recomendé con amigas y familia. Yo soy talle 38, me compré 37/38 y me quedaron justitas justitas.', 'Manuela P.'],
+      ['6b136e420070017cc9719258f7be9379', 'Todavía no las usé, pero me gusta mucho el material, además que el precio es re conveniente. Espero que sean tan cómodas como lindas', 'Maria Belen M.'],
+      ['7799ab72116c101e151a1a7ae1eea539', 'Excelente producto, tendría que hacer talles hasta el 42/43 para hombres, ya que me quería comprar para mí y terminé comprando para mis hijas!!!!', 'Nicolas S.'],
+      ['d40ec577bc1593871c7c1cd31251a222', 'Son hermosas! Me encantaron, las recomiendo 100%', 'Mariangely H.']
+    ]
+  };
+  var RES_CSS = '#lx-rf{padding:36px 0 26px;text-align:center;font-family:Poppins,sans-serif;background:#fff}' +
+    '#lx-rf .ki{display:inline-block;background:#A40A0C;color:#fff;font-size:12.5px;font-weight:500;padding:6px 14px;border-radius:99px}' +
+    '#lx-rf i.es{font-style:normal;color:#F4C64E;letter-spacing:0}' +
+    '#lx-rf h3{margin:12px 0 22px!important;font-family:Poppins,sans-serif!important;font-size:29px!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.02em;color:#1a1a1a!important;text-transform:none!important}' +
+    '#lx-rf h3 b{display:block;color:#A40A0C;font-weight:700}' +
+    '#lx-rf .tr{display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 17px 6px;scrollbar-width:none}#lx-rf .tr::-webkit-scrollbar{display:none}' +
+    '#lx-rf .cd{flex:0 0 69%;scroll-snap-align:start;scroll-margin-left:17px;background:#F4F4F4;border-radius:16px;overflow:hidden;text-align:left}' +
+    '#lx-rf .cd img{display:block!important;max-width:none!important;width:100%!important;height:200px!important;object-fit:cover}' +
+    '#lx-rf .tx{padding:18px 20px 22px}#lx-rf .nm{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;color:#1a1a1a}' +
+    '#lx-rf .nm .es{font-size:13px}' +
+    '#lx-rf .vf{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500;letter-spacing:.03em;color:#A40A0C;margin:12px 0}' +
+    '#lx-rf .vf:before{content:"";width:15px;height:15px;flex:0 0 15px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23A40A0C%22 d=%22M12 1l2.6 2.1 3.3-.4.9 3.2 3 1.5-1 3.2 1 3.2-3 1.5-.9 3.2-3.3-.4L12 23l-2.6-2.1-3.3.4-.9-3.2-3-1.5 1-3.2-1-3.2 3-1.5.9-3.2 3.3.4z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M7.8 12.2l2.9 2.9 5.5-5.6%22/%3E%3C/svg%3E") center/contain no-repeat}' +
+    '#lx-rf .tx p{margin:0;font-size:13.5px;line-height:1.65;color:#5a5a5a}' +
+    '#lx-rf .pt{display:flex;justify-content:center;gap:6px;margin-top:14px}#lx-rf .pt i{width:6px;height:6px;border-radius:50%;background:#ddd;transition:all .3s}#lx-rf .pt i.on{width:18px;border-radius:3px;background:#A40A0C}' +
+    '.lelas-ficha .lx-w-res,.lx-w-res{display:none!important}' +
+    '@media (min-width:768px){#lx-rf .tr{max-width:1240px;margin:0 auto}#lx-rf .cd{flex:0 0 300px}#lx-rf .cd img{height:260px!important}}';
+  function resenas() {
+    var w = document.querySelector('.lx-w-res');
+    if (!w || document.getElementById('lx-rf')) return;
+    var st = document.createElement('style'); st.textContent = RES_CSS; document.head.appendChild(st);
+    var est = '<i class="es">★★★★★</i>';
+    var s = document.createElement('section'); s.id = 'lx-rf';
+    s.innerHTML = '<span class="ki">' + est + ' ' + RES.cab + '</span><h3>Ustedes son <b>nuestro marketing</b></h3><div class="tr">' +
+      RES.r.map(function (r) {
+        return '<div class="cd"><img src="' + RES_IMG + r[0] + '.jpg" alt="Reseña de ' + r[2] + '" loading="lazy"><div class="tx"><div class="nm"><span>' + r[2] + '</span>' + est + '</div>' +
+          '<div class="vf">COMPRA VERIFICADA</div><p>' + r[1] + '</p></div></div>';
+      }).join('') + '</div><div class="pt">' + RES.r.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>';
+    w.parentNode.insertBefore(s, w);
+    // gira sola cada 3,5 s mientras se ve; si la clienta la toca, espera 8 s
+    var tr = s.querySelector('.tr'), cds = tr.children, pts = s.querySelectorAll('.pt i'), quieto = 0, visible = false;
+    function actual() { var i = Math.round(tr.scrollLeft / (cds[0].offsetWidth + 15)); return Math.min(i, cds.length - 1); }
+    function marcar() { var a = actual(); for (var k = 0; k < pts.length; k++) pts[k].className = k === a ? 'on' : ''; }
+    tr.addEventListener('scroll', function () { clearTimeout(tr._t); tr._t = setTimeout(marcar, 80); }, { passive: true });
+    ['touchstart', 'pointerdown', 'wheel'].forEach(function (ev) { tr.addEventListener(ev, function () { quieto = Date.now() + 8000; }, { passive: true }); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(s); else visible = true;
+    setInterval(function () {
+      if (!visible || Date.now() < quieto || document.hidden) return;
+      var fin = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
+      var sig = fin ? 0 : actual() + 1;
+      tr.scrollTo({ left: cds[sig].offsetLeft - cds[0].offsetLeft, behavior: 'smooth' });
+    }, 3500);
+  }
   var n = 0, iv = setInterval(function () {
+    resenas();
     sinPlazo();
     acomodar();
     lookGratis();
@@ -191,6 +259,7 @@
   setTimeout(lookGratis, 15000);
   setTimeout(similares, 15000);
   setTimeout(redes, 15000);
+  setTimeout(resenas, 15000);
   // la lista de similares puede llegar tarde: se revisa al bajar, como mucho una vez por segundo
   var ultSim = 0;
   window.addEventListener('scroll', function () {
@@ -199,6 +268,7 @@
     ultSim = t;
     similares();
     redes();
+    resenas();
   }, { passive: true });
   // Las preguntas se arman al abrirlas o más tarde: seguir mirando sin gastar
   document.addEventListener('toggle', function () { setTimeout(sinPlazo, 50); }, true);
