@@ -6,6 +6,38 @@
 (function () {
   if (!/^\/productos\/(ceci|birken-meli)\/?$/.test(location.pathname) || window.__lxEnvB) return;
   window.__lxEnvB = 1;
+  // Mejoras 4 (15/12, «las tres»): el cartel del mail (Wigy, ventana #nube-modal) no tapa la ficha al entrar.
+  // Se guarda y aparece recién cuando la clienta baja más allá de la compra o a los 30 s.
+  (function () {
+    var D = window.HTMLDialogElement && HTMLDialogElement.prototype;
+    if (!D || D.__lxMail) return;
+    D.__lxMail = 1;
+    var orig = D.showModal, listo = false, pend = null, t0 = Date.now();
+    function esMail(d) { return d.id === 'nube-modal' && /promos|correo|mail/i.test(d.textContent || ''); }
+    function soltar() {
+      if (listo) return;
+      listo = true;
+      if (pend && !pend.open && pend.isConnected && esMail(pend)) { try { orig.call(pend); } catch (e) {} }
+      pend = null;
+    }
+    D.showModal = function () {
+      var d = this, a = arguments;
+      if (listo || d.id !== 'nube-modal') return orig.apply(d, a);
+      // el contenido puede llegar un instante después de abrir: se mira en el próximo cuadro
+      requestAnimationFrame(function () {
+        if (!listo && esMail(d)) { pend = d; return; }
+        orig.apply(d, a);
+      });
+    };
+    function mirar() {
+      if (listo) return;
+      var f = document.querySelector('.js-addtocart');
+      var fin = f ? f.getBoundingClientRect().bottom + scrollY + 400 : 2000;
+      if (scrollY + innerHeight > fin) soltar();
+    }
+    window.addEventListener('scroll', mirar, { passive: true });
+    setTimeout(soltar, Math.max(0, 30000 - (Date.now() - t0)));
+  })();
   var st = document.createElement('style');
   st.textContent = '.lx-envb{margin:12px 0 18px}' +
     '.lx-envb-t{font:700 15px/1.3 Montserrat,Arial,sans-serif;color:#222;margin:0 0 8px;display:flex;align-items:center;gap:6px}' +
@@ -22,6 +54,18 @@
     '@media (min-width:768px){#ns-section-alternative_products.lx-sim .swiper-wrapper{grid-template-columns:repeat(2,minmax(0,290px));gap:24px;justify-content:start}}' +
     '#ns-section-alternative_products.lx-sim .swiper-button-prev,#ns-section-alternative_products.lx-sim .swiper-button-next,#ns-section-alternative_products.lx-sim .swiper-pagination{display:none!important}' +
     '#ns-block-alternative_heading,#ns-block-alternative_heading *{font-size:22px!important;line-height:1.3!important;font-weight:700!important}' +
+    // Mejoras 4 (15/12): color con fotitos a la vista, como los talles (sin desplegable)
+    '.lx-sw2 .lx-dd-b{display:none!important}' +
+    '.lx-sw2 .lx-dd-l{display:grid!important;position:static!important;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;min-width:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}' +
+    '.lx-sw2 .lx-dd-l button{flex-direction:column;justify-content:center;gap:4px;padding:7px 4px 8px!important;border:2px solid #EAD9C0!important;border-radius:12px;text-align:center!important;font-size:13px!important;background:#fff!important;line-height:1.2}' +
+    '.lx-sw2 .lx-dd-l button:last-child{border-bottom:2px solid #EAD9C0!important}' +
+    '.lx-sw2 .lx-dd-l button.on{border-color:#AF081E!important;background:#FBEAEC!important;color:#AF081E!important;box-shadow:inset 0 0 0 1px #AF081E;font-weight:600!important}' +
+    '.lx-sw2 .lx-dd-l img{width:46px!important;height:46px!important}' +
+    '.lx-sw2-v{font-weight:600;color:#AF081E;margin-left:4px}' +
+    // y el 2x1 en dos líneas; los 3 pasos se abren con «¿Cómo funciona?»
+    '.lx2-how.lx2-c .lx2-steps,.lx2-how.lx2-c .lx2-warn{display:none!important}' +
+    '.lx2-how .lx2-cf{display:block;margin:8px auto 2px;padding:6px 10px;background:none;border:0;font:600 13.5px Poppins,sans-serif;color:#AF081E;text-decoration:underline;text-underline-offset:3px;cursor:pointer}' +
+    '.lx2-how:not(.lx2-c) .lx2-cf{margin-bottom:10px}' +
     // y Mercado Libre + Instagram como 2 tarjetas limpias con la letra y los colores de la tienda
     // (Poppins / Golos Text, marrón #522C1F, rojo #951019, borde dorado #EBCB7A); cada tarjeta es un link real
     '.p-trust .p-tr-ig,.p-trust .p-tr-mlimg{display:none!important}' +
@@ -311,7 +355,41 @@
     if (pi) pi.style.setProperty('display', 'none', 'important');
     acc.insertAdjacentHTML('beforeend', html);
   }
+  // Mejoras 4 (15/12): color a la vista con sus fotitos. Usa el selector de la ficha nueva (.lx-dd):
+  // sus botones ya eligen el color; acá solo se dejan siempre visibles y se suma el nombre al título.
+  function colorVista() {
+    var dd = document.querySelector('.lx-dd');
+    if (!dd || dd.closest('.lx-sw2')) return;
+    var g = dd.closest('.form-group') || dd.parentElement;
+    g.classList.add('lx-sw2');
+    var lab = g.querySelector('label');
+    var v = document.createElement('span');
+    v.className = 'lx-sw2-v';
+    if (lab) lab.appendChild(v);
+    function nombre() { var o = dd.querySelector('.lx-dd-l button.on span'); v.textContent = o ? o.textContent : ''; dd.classList.remove('open'); }
+    nombre();
+    dd.addEventListener('click', function () { setTimeout(nombre, 30); });
+  }
+  function dosPorUno() {
+    var b = document.querySelector('.lx2-how');
+    if (!b || b.querySelector('.lx2-cf')) return;
+    var s = b.querySelector('.lx2-how-s');
+    if (s) s.textContent = 'Agregá 2 pares al carrito (pueden ser modelos distintos) y pagás solo el más caro.';
+    b.classList.add('lx2-c');
+    var bt = document.createElement('button');
+    bt.type = 'button';
+    bt.className = 'lx2-cf';
+    bt.textContent = '¿Cómo funciona?';
+    bt.addEventListener('click', function () {
+      var c = b.classList.toggle('lx2-c');
+      bt.textContent = c ? '¿Cómo funciona?' : 'Ocultar';
+    });
+    var h = b.querySelector('.lx2-how-h');
+    if (h) h.insertAdjacentElement('afterend', bt); else b.appendChild(bt);
+  }
   var n = 0, iv = setInterval(function () {
+    colorVista();
+    dosPorUno();
     resenas();
     listaResenas();
     preguntasExtra();
@@ -328,6 +406,8 @@
   setTimeout(resenas, 15000);
   setTimeout(listaResenas, 15000);
   setTimeout(preguntasExtra, 15000);
+  setTimeout(colorVista, 15000);
+  setTimeout(dosPorUno, 15000);
   // la lista de similares puede llegar tarde: se revisa al bajar, como mucho una vez por segundo
   var ultSim = 0;
   window.addEventListener('scroll', function () {
