@@ -66,7 +66,8 @@
     '.lx2-tx{flex:1;min-width:0}' +
     '.lx2-t1{font:700 16px/1.2 Poppins,sans-serif;color:#2B1A10}' +
     '.lx2-t2{font:400 13px/1.35 Poppins,sans-serif;color:#6b5547;margin-top:3px}' +
-    '.lx2-how .lx2-cf{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0 66px;padding:0;background:none;border:0;font:600 13px Poppins,sans-serif;color:#AF081E;cursor:pointer}' +
+    '.lx2-how .lx2-cf{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0 66px;padding:0;background:none;border:0;font:600 13px Poppins,sans-serif;color:#AF081E!important;cursor:pointer}' +
+    '.lx2-how .lx2-cf span{color:#AF081E!important}' +
     '.lx2-how .lx2-cf i{width:7px;height:7px;border-right:2px solid #AF081E;border-bottom:2px solid #AF081E;transform:rotate(45deg) translateY(-2px);transition:transform .2s}' +
     '.lx2-how:not(.lx2-c) .lx2-cf i{transform:rotate(-135deg) translateY(-1px)}' +
     '.lx2-how.lx2-c .lx2-steps,.lx2-how.lx2-c .lx2-warn{display:none!important}' +
