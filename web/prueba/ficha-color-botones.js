@@ -17,7 +17,7 @@
   var R = '#product_form .lx-dd.lx-cb ';
   var css = ''
     + R + '.lx-dd-b{display:none!important}'
-    + R + '.lx-dd-l{display:grid!important;position:static!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:372px;'
+    + R + '.lx-dd-l{display:grid!important;position:static!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;'
     + 'padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;min-width:0!important}'
     + R + '.lx-dd-l button{position:relative;display:block!important;width:100%!important;aspect-ratio:1/1;height:auto!important;padding:0!important;'
     + 'background:#F5F2EE!important;border:1px solid transparent!important;border-radius:10px!important;cursor:pointer;'
