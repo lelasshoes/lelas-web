@@ -39,7 +39,8 @@
     '.lx-q .th{display:flex;gap:3px;margin-top:8px}.lx-q .th i{flex:1;height:5px;border-radius:3px;background:#F1ECE4}.lx-q .th i:last-child{background:#00A650}' +
     '.lx-q .k{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:12px;text-align:center}' +
     '.lx-q .k span{font-size:11.5px;color:#7a5a48;line-height:1.3}.lx-q .k span+span{border-left:1px solid #F3E6C4}' +
-    '.lx-q .k b{display:block;font:700 15px Poppins,sans-serif;color:#522C1F;margin-bottom:1px}';
+    '.lx-q .k b{display:block;font:700 15px Poppins,sans-serif;color:#522C1F;margin-bottom:1px}' +
+    '.lx-q a.lx-mlof{padding:0;overflow:hidden;border-color:#e6e6e6}.lx-q a.lx-mlof img{display:block;width:100%;height:auto}';
   document.head.appendChild(st);
   var listo = false;
   function acomodar() {
@@ -141,6 +142,7 @@
   // esa fecha la medalla y el termómetro se esconden solos para no mostrar algo que ya no sea cierto.
   // Instagram: 170 mil seguidores (dato del dueño, 14/12).
   var ML_HASTA = Date.parse('2026-12-22T20:00:00-04:00');
+  var ML_TARJETA = 'https://cdn.jsdelivr.net/gh/lelasshoes/lelas-web@47f23631447f824eb3d7ffefb142cf61e0d4a933/web/img/tarjeta-ml-oficial-2026-12-15.webp';
   var ML_LOGO = 'https://http2.mlstatic.com/ui/navigation/4.5.0/mercadolibre/logo__large_plus@2x.png';
   var IG_TILDE = '<svg width="14" height="14" viewBox="0 0 40 40"><path fill="#0095F6" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Zm7.415 11.225 2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></svg>';
   var ML_TILDE = '<svg width="13" height="13" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3483FA"/><path d="M7 12.3l3.2 3.2L17 8.7" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -151,17 +153,15 @@
     var img = t.querySelector('.p-tr-ig .p-ig-av img');
     var logo = img ? img.getAttribute('src') : '';
     var fondo = logo ? ' style="background-image:url(\'' + logo + '\')"' : '';
-    var lider = Date.now() < ML_HASTA ?
-      '<div class="lid">' + MEDALLA + 'MercadoLíder Platinum</div><div class="th"><i></i><i></i><i></i><i></i><i></i></div>' : '';
+    // Mercado Libre: la tarjeta oficial del vendedor tal como sale en las publicaciones de ML (copiada el
+    // 15/12: +52,9 mil seguidores, +100 productos, MercadoLíder Platinum, +5 mil ventas). Muestra el
+    // Platinum, que ML protege hasta el 22/12 20 h: después de esa fecha la tarjeta se saca sola.
+    var ml = Date.now() < ML_HASTA ?
+      '<a class="lx-mlof" href="https://www.mercadolibre.com.ar/tienda/lelas-shoes-bags-clothes" target="_blank" rel="noopener">' +
+      '<img src="' + ML_TARJETA + '" alt="Lelas en Mercado Libre: tienda oficial, MercadoLíder Platinum, +52,9 mil seguidores" width="722" height="945" loading="lazy"></a>' : '';
     var d = document.createElement('div');
     d.className = 'lx-q';
-    d.innerHTML =
-      '<a href="https://www.mercadolibre.com.ar/tienda/lelas-shoes-bags-clothes" target="_blank" rel="noopener">' +
-      '<div class="r"><span class="av ml"><i' + fondo + '></i></span><span class="t"><span class="n">Lelas Shoes ' + ML_TILDE + '</span>' +
-      '<span class="s"><span class="mlb"><img src="' + ML_LOGO + '" alt="Mercado Libre"></span>Tienda oficial</span></span>' +
-      '<span class="b">Ver tienda</span></div>' +
-      '<div class="ml-x">' + lider + '<div class="k"><span><b>+51 mil</b>seguidores</span><span><b>+5 mil</b>ventas</span>' +
-      '<span><b>+200</b>productos</span></div></div></a>' +
+    d.innerHTML = ml +
       '<a href="https://instagram.com/lelasshoesok" target="_blank" rel="noopener">' +
       '<div class="r"><span class="av ig"><i' + fondo + '></i></span><span class="t"><span class="n">@lelasshoesok ' + IG_TILDE + '</span>' +
       '<span class="s"><b>170 mil</b> seguidores</span></span><span class="b">Seguir</span></div></a>';
