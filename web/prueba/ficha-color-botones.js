@@ -1,21 +1,31 @@
-/* Ficha Ceci y Birken Meli: el color pasa de desplegable a círculos con la foto (v2: sin cajas ni texto) (vista previa 15/12, sin publicar).
-   Usa el desplegable propio de la etiqueta 33 (.lx-dd): deja la lista siempre abierta como grilla
-   y esconde el botón del desplegable. La elección la sigue haciendo el código de la etiqueta 33. */
+/* Ficha Ceci y Birken Meli: el color pasa de desplegable a miniaturas (v3, vista previa 15/12, sin publicar).
+   v1 cajas con texto = «raro y feo»; v2 círculos = «poco profesional».
+   v3: miniaturas cuadradas nítidas (recortes 240 px de cada sandalia, lelas-web/web/colores/), fondo gris cálido parejo,
+   sin texto adentro (el nombre va en «Color: X»), elegido = borde rojo como el talle.
+   Usa el desplegable propio de la etiqueta 33 (.lx-dd): deja la lista siempre abierta como grilla.
+   La elección la sigue haciendo el código de la etiqueta 33. */
 (function () {
-  if (!/\/productos\/(ceci|birken-meli)\//.test(location.pathname)) return;
+  var m = location.pathname.match(/\/productos\/(ceci|birken-meli)\//);
+  if (!m) return;
   if (window.__lxColorBotones) return; window.__lxColorBotones = true;
+  var MOD = m[1] === 'ceci' ? 'ceci' : 'meli';
+  var BASE = 'https://cdn.jsdelivr.net/gh/lelasshoes/lelas-web@58ccf0505351b431fe4b5642f2f7fdf6a7edbb0e/web/colores/';
+  function clave(v) {
+    return String(v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/chocolate/, 'marron').trim();
+  }
 
+  var R = '#product_form .lx-dd.lx-cb ';
   var css = ''
-    + '#product_form .lx-dd.lx-cb .lx-dd-b{display:none!important}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l{display:flex!important;position:static!important;flex-wrap:wrap;gap:12px;padding:4px 2px 2px!important;'
-    + 'background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;min-width:0!important}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l button{position:relative;display:block!important;width:58px!important;height:58px!important;padding:0!important;'
-    + 'border:0!important;border-radius:50%!important;background:#fff!important;box-shadow:0 0 0 1px rgba(43,26,16,.12);cursor:pointer;'
-    + 'transition:box-shadow .15s,transform .15s}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l button span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l button img{width:100%!important;height:100%!important;padding:7px;box-sizing:border-box;border-radius:50%!important;object-fit:contain;background:none!important}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l button:hover{transform:translateY(-1px)}'
-    + '#product_form .lx-dd.lx-cb .lx-dd-l button.on{background:#fff!important;box-shadow:0 0 0 2px #fff,0 0 0 4px rgb(175,8,30)}'
+    + R + '.lx-dd-b{display:none!important}'
+    + R + '.lx-dd-l{display:grid!important;position:static!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:372px;'
+    + 'padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;min-width:0!important}'
+    + R + '.lx-dd-l button{position:relative;display:block!important;width:100%!important;aspect-ratio:1/1;height:auto!important;padding:0!important;'
+    + 'background:#F5F2EE!important;border:1px solid transparent!important;border-radius:10px!important;cursor:pointer;'
+    + 'transition:border-color .15s,background-color .15s}'
+    + R + '.lx-dd-l button:hover{border-color:#D8CCBE!important}'
+    + R + '.lx-dd-l button.on{background:#fff!important;border:2px solid rgb(175,8,30)!important}'
+    + R + '.lx-dd-l button span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}'
+    + R + '.lx-dd-l button img{display:block;width:100%!important;height:100%!important;border-radius:0!important;object-fit:contain;background:none!important;padding:0!important}'
     + '#product_form .lx-cb-n{font-weight:600;color:rgb(43,26,16)}';
 
   function armar() {
@@ -26,6 +36,12 @@
     if (!document.getElementById('lx-cb-css')) {
       var st = document.createElement('style'); st.id = 'lx-cb-css'; st.textContent = css; document.head.appendChild(st);
     }
+    [].forEach.call(dd.querySelectorAll('.lx-dd-l button'), function (b) {
+      var im = b.querySelector('img'); if (!im) return;
+      im.src = BASE + MOD + '-' + clave(b.getAttribute('data-v')) + '.webp';
+      im.alt = b.getAttribute('data-v'); b.title = b.getAttribute('data-v');
+      b.setAttribute('aria-label', 'Color ' + b.getAttribute('data-v'));
+    });
     dd.classList.add('lx-cb');
     var lb = document.querySelector('#product_form label[for="' + sel.id + '"]');
     var nom = function () {
