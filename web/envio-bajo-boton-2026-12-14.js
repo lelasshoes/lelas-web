@@ -152,7 +152,7 @@
   // 287 publicaciones activas, 6.023 ventas en 60 días (ML lo muestra como «+5mil»), nivel visible verde y
   // MercadoLíder Platinum. El nivel real está en amarillo y ML lo protege hasta el 22/12 20 h: después de
   // esa fecha la medalla y el termómetro se esconden solos para no mostrar algo que ya no sea cierto.
-  // Instagram: 170 mil seguidores (dato del dueño, 14/12).
+  // Instagram: 172 mil seguidores (dato del dueño, 15/12).
   var ML_HASTA = Date.parse('2026-12-22T20:00:00-04:00');
   var ML_TARJETA = 'https://cdn.jsdelivr.net/gh/lelasshoes/lelas-web@47f23631447f824eb3d7ffefb142cf61e0d4a933/web/img/tarjeta-ml-oficial-2026-12-15.webp';
   var ML_LOGO = 'https://http2.mlstatic.com/ui/navigation/4.5.0/mercadolibre/logo__large_plus@2x.png';
@@ -177,7 +177,7 @@
     d.innerHTML = ml +
       '<a class="lx-igof" href="https://instagram.com/lelasshoesok" target="_blank" rel="noopener">' +
       '<div class="r"><span class="av ig"><i' + fondo + '></i></span><span class="t"><span class="n">@lelasshoesok ' + IG_TILDE + '</span>' +
-      '<span class="s"><b>170 mil</b> seguidores</span><span class="p">' + IG_ICONO + 'Instagram</span></span><span class="b">Seguir</span></div></a>';
+      '<span class="s"><b>172 mil</b> seguidores</span><span class="p">' + IG_ICONO + 'Instagram</span></span><span class="b">Seguir</span></div></a>';
     t.appendChild(d);
   }
   var n = 0, iv = setInterval(function () {
