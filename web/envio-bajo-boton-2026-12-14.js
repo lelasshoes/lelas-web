@@ -36,8 +36,9 @@
     function mirar() {
       if (listo) return;
       var f = document.querySelector('.js-addtocart');
-      var fin = f ? f.getBoundingClientRect().bottom + scrollY + 400 : 2000;
-      if (scrollY + innerHeight > fin) soltar();
+      // recién cuando el botón de comprar ya quedó arriba, fuera de la pantalla (pasó la compra)
+      var fin = f ? f.getBoundingClientRect().bottom + scrollY + 200 : 2000;
+      if (scrollY > fin) soltar();
     }
     window.addEventListener('scroll', mirar, { passive: true });
     setTimeout(soltar, Math.max(0, 30000 - (Date.now() - t0)));
