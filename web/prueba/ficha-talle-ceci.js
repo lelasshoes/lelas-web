@@ -69,6 +69,8 @@
 
   function frenar(e) {
     if (elegido) return;
+    /* solo el toque real de la clienta: el cartel de compra (botón fijo) ya pide el talle y toca el botón por código */
+    if (!e.isTrusted) return;
     var f = form(); if (!f) return;
     var btn = e.target.closest && e.target.closest('.js-addtocart');
     if (e.type === 'click' && !(btn && f.contains(btn))) return;
