@@ -34,6 +34,7 @@
     + B + '#ns-block-product_media .js-product-slider,' + B + '#ns-block-product_media .js-product-slide,' + B + '#ns-block-product_media .js-product-slide-link,' + B + '#ns-block-product_media .js-product-slide img{border-radius:0!important}'
     + B + '.js-product-images-thumbs{padding:0 16px!important;margin-top:10px!important}'
     + B + '.js-product-slider-thumbs .product-thumb-container{width:60px!important}'
+    + '.lx-gal-chips{padding:0 16px}'
     + '}';
 
   function armar() {
