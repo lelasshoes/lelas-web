@@ -12,7 +12,8 @@
 
   var B = 'body.lx-gal ';
   var css = ''
-    /* contador fuera */
+    /* contador fuera; las etiquetas de abajo no pasan por debajo del sticker */
+    + B + '.p-hero-tags{right:112px!important}'
     + B + '.js-product-slider-pagination{display:none!important}'
     + B + '.product-images-slider{position:relative}'
     /* miniaturas */
