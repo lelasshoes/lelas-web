@@ -9,7 +9,11 @@
   var st = document.createElement('style');
   st.textContent = '.lx-envb{margin:12px 0 18px}' +
     '.lx-envb-t{font:700 15px/1.3 Montserrat,Arial,sans-serif;color:#222;margin:0 0 8px;display:flex;align-items:center;gap:6px}' +
-    '.lx-envb .lx-envb-hide{display:none!important}';
+    '.lx-envb .lx-envb-hide{display:none!important}' +
+    // Mejoras 2 (14/12): un solo reloj de la oferta: queda la barra de arriba, sale el cuadro del medio.
+    // La fecha de entrega de la calculadora se queda (el dueño: «no saques la fecha del envío»).
+    '#lelas-timer-black.ltb-ficha{display:none!important}' +
+    '.p-look .lx-gratis{color:#951019;font-weight:800}.p-look .lx-gratis s{color:#999;font-weight:500;margin-right:5px}';
   document.head.appendChild(st);
   var listo = false;
   function acomodar() {
@@ -51,11 +55,25 @@
       if (PLAZO.test(tn.textContent)) tn.textContent = tn.textContent.replace(PLAZO, SIN_PLAZO);
     }
   }
+  // «Completá tu look»: el otro modelo mostraba $66.656 (precio con tarjeta) y parecía
+  // más caro que «2 pares por $59.990». Con el 2x1 ese par sale gratis.
+  function lookGratis() {
+    document.querySelectorAll('.p-look .p-card2').forEach(function (c) {
+      var pr = c.querySelector('.p-sis-p'), sm = c.querySelector('small');
+      if (!pr || !sm || !/2x1/.test(sm.textContent) || pr.querySelector('.lx-gratis')) return;
+      var antes = pr.textContent.trim();
+      pr.innerHTML = '<span class="lx-gratis"><s></s>GRATIS</span>';
+      pr.querySelector('s').textContent = antes;
+      sm.textContent = 'Tu 2.º par con el 2x1';
+    });
+  }
   var n = 0, iv = setInterval(function () {
     sinPlazo();
     acomodar();
+    lookGratis();
     if (++n > 40) clearInterval(iv); // 10 s: otros scripts de la ficha se acomodan en ese rato
   }, 250);
+  setTimeout(lookGratis, 15000);
   // Las preguntas se arman al abrirlas o más tarde: seguir mirando sin gastar
   document.addEventListener('toggle', function () { setTimeout(sinPlazo, 50); }, true);
   setTimeout(sinPlazo, 15000);
