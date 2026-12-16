@@ -39,7 +39,9 @@
     });
     talles.sort();
     colores.sort(function (a, b) { return (ORDEN.indexOf(a) + 99) % 99 - (ORDEN.indexOf(b) + 99) % 99; });
-    return { id: vs[0].product_id, precio: vs[0].price_number, colores: colores, talles: talles, v: v };
+    var pd = parseFloat(String(vs[0].price_with_payment_discount_short || '').replace(/[^\d,]/g, '').replace(',', '.'));
+    var tr = pd > 0 && pd < vs[0].price_number ? pd / vs[0].price_number : 1; /* 0,8 = 20% OFF por transferencia */
+    return { id: vs[0].product_id, precio: vs[0].price_number, tr: tr, colores: colores, talles: talles, v: v };
   }
   function traer(slug) { return fetch('/productos/' + slug + '/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(leer); }
 
@@ -108,6 +110,7 @@
     + '.lx9-sp{height:34px}'
     + '.lx9-tot{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-top:1px solid #EFE7E0;padding:10px 0 0;margin:6px 0 0;font-size:14px}'
     + '.lx9-tot b{font-size:21px}.lx9-tot s{font-size:13px;color:#A89A90}.lx9-tot em{font-style:normal;margin-left:auto;background:' + R + ';color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}'
+    + '.lx9-tot .tr{font-size:13px;font-weight:600;color:' + M + '}'
     + '.lx9-tot .cu{flex-basis:100%;font-size:13px;color:' + G + ';margin-top:-4px}.lx9-tot .cu b{font-size:13px;color:' + M + '}'
     + '.lx9-tot .env{flex-basis:100%;font-size:13px;font-weight:600;color:' + V + '}'
     + '.lx9-e{font-size:13px;font-weight:600;color:' + R + ';margin:8px 0 0}.lx9-e:empty{display:none}'
@@ -150,9 +153,11 @@
     h += '<div class="lx9-bar"><i style="width:' + ancho + '%"></i>' + pr.map(function (x) {
       return '<span class="lx9-m' + (k >= x.k ? ' on' : '') + '" style="left:' + ((x.k - 1) / (ultimo - 1) * 100) + '%"><u>' + (k >= x.k ? '✓' : x.ic) + '</u><small>' + x.k + ' pares<br>' + x.t + '</small></span>';
     }).join('') + '</div><div class="lx9-sp"></div>';
-    var t = total(k), l = lista(k);
-    h += '<div class="lx9-tot">Total <b>' + plata(t) + '</b>' + (l > t ? '<s>' + plata(l) + '</s><em>Ahorrás ' + plata(l - t) + '</em>' : '')
-      + '<span class="cu">o 3 cuotas sin interés de <b>' + plata(Math.ceil(t / 3)) + '</b></span>'
+    var t = total(k), l = lista(k), tr = datos[PAG].tr || 1;
+    /* igual que la ficha y el carrito: primero transferencia, abajo tarjeta en cuotas */
+    h += '<div class="lx9-tot">Total <b>' + plata(t * tr) + '</b>' + (tr < 1 ? '<span class="tr">con transferencia</span>' : '')
+      + (l > t ? '<em>Ahorrás ' + plata(l - t) + '</em>' : '')
+      + '<span class="cu">' + (tr < 1 ? 'o ' + plata(t) + ' con tarjeta en ' : 'o ') + '3 cuotas sin interés de <b>' + plata(Math.ceil(t / 3)) + '</b></span>'
       + (t >= ENVIO_GRATIS ? '<span class="env">🚚 Con envío gratis</span>' : '') + '</div>'
       + '<p class="lx9-e">' + esc(aviso) + '</p>';
     box.innerHTML = h;
