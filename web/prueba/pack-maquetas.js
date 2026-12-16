@@ -1,0 +1,60 @@
+/* Maquetas del pack (16/12, solo para elegir estilo; sin lógica de carrito). Uso: window.lxMaqueta('A'|'B'|'C') en la ficha. */
+(function () {
+  var F = 'https://cdn.jsdelivr.net/gh/lelasshoes/lelas-web@58ccf0505351b431fe4b5642f2f7fdf6a7edbb0e/web/colores/';
+  var C = ['negro', 'beige', 'verde', 'marron'];
+  var fotos = C.map(function (c) { return F + 'ceci-' + c + '.webp'; }).concat(C.map(function (c) { return F + 'meli-' + c + '.webp'; }));
+  var M = '#2B1A10', G = '#7A6A5F', R = '#9F1620', L = '#E8DFD6';
+  function chips(sel) {
+    return '<div class="mq-ch">' + fotos.map(function (u, i) { return '<span' + (i === sel ? ' class="on"' : '') + '><img src="' + u + '"></span>'; }).join('') + '</div>';
+  }
+  var css = ''
+    + '.mq{margin:8px 0 16px;font-family:Poppins,sans-serif;color:' + M + '}'
+    + '.mq-t{font-size:14px;font-weight:600;margin:0 0 8px}'
+    + '.mq-ch{display:flex;gap:5px;overflow-x:auto;padding:2px 0}'
+    + '.mq-ch span{flex:0 0 38px;height:38px;border-radius:8px;border:1.5px solid ' + L + ';overflow:hidden;background:#F6F2EE}'
+    + '.mq-ch span.on{border:2px solid ' + M + '}'
+    + '.mq-ch img{width:100%;height:100%;object-fit:cover;display:block}'
+    + '.mq-pl{font-size:12px;color:' + G + ';margin:10px 0 5px}'
+    /* A: minimal */
+    + '.mqA-seg{display:flex;border:1.5px solid ' + L + ';border-radius:10px;overflow:hidden}'
+    + '.mqA-seg span{flex:1;text-align:center;padding:10px 0;font-size:14px;font-weight:600;border-left:1.5px solid ' + L + '}'
+    + '.mqA-seg span:first-child{border-left:0}.mqA-seg span.on{background:' + M + ';color:#fff}'
+    + '.mqA-p{margin:10px 0 0;font-size:15px}.mqA-p b{font-size:18px}.mqA-p s{color:#A89A90;font-size:13px;margin-left:6px}'
+    /* B: tarjetas con foto */
+    + '.mqB-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}'
+    + '.mqB-c{position:relative;border:1.5px solid ' + L + ';border-radius:12px;padding:10px 6px 8px;text-align:center;background:#fff;box-shadow:0 2px 6px rgba(43,26,16,.06)}'
+    + '.mqB-c.on{border:2px solid ' + R + '}'
+    + '.mqB-im{height:44px;display:flex;justify-content:center;margin:0 0 6px}'
+    + '.mqB-im img{width:40px;height:40px;object-fit:cover;border-radius:8px;border:2px solid #fff;margin-left:-14px;background:#F6F2EE}.mqB-im img:first-child{margin-left:0}'
+    + '.mqB-n{font-size:13px;font-weight:600}.mqB-pr{font-size:15px;font-weight:700;margin-top:2px}.mqB-s{font-size:11px;color:#A89A90;text-decoration:line-through}'
+    + '.mqB-b{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:' + R + ';color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap}'
+    /* C: lista tipo apps de packs */
+    + '.mqC-o{border:1.5px solid ' + L + ';border-radius:12px;margin:0 0 8px;background:#fff}'
+    + '.mqC-o.on{border:2px solid ' + R + ';background:#FFFAF8}'
+    + '.mqC-h{display:flex;align-items:center;gap:10px;padding:11px 12px}'
+    + '.mqC-r{width:18px;height:18px;border-radius:50%;border:2px solid #CBBDB1;flex:0 0 18px}'
+    + '.mqC-o.on .mqC-r{border-color:' + R + ';box-shadow:inset 0 0 0 3px #fff;background:' + R + '}'
+    + '.mqC-n{font-size:15px;font-weight:600;flex:1}.mqC-n em{font-style:normal;display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:' + R + ';background:#FBE9E7;padding:2px 6px;border-radius:6px}'
+    + '.mqC-pr{text-align:right;line-height:1.1}.mqC-pr b{font-size:16px}.mqC-pr s{display:block;font-size:11px;color:#A89A90}'
+    + '.mqC-in{padding:0 12px 12px}';
+  window.lxMaqueta = function (k) {
+    document.querySelectorAll('.lx-pk,.mq').forEach(function (e) { e.remove(); });
+    if (!document.getElementById('mq-css')) { var s = document.createElement('style'); s.id = 'mq-css'; s.textContent = css; document.head.appendChild(s); }
+    var acc = document.querySelector('form.js-product-form .product-actions');
+    var d = document.createElement('div'); d.className = 'mq';
+    if (k === 'A') d.innerHTML = '<p class="mq-t">Cantidad</p><div class="mqA-seg"><span>1</span><span class="on">2</span><span>3</span><span>4</span><span>5</span></div>'
+      + '<p class="mqA-p">2 pares <b>$66.656</b><s>$133.312</s></p><p class="mq-pl">Tu 2.º par</p>' + chips(5);
+    if (k === 'B') d.innerHTML = '<div class="mqB-row">'
+      + '<div class="mqB-c"><div class="mqB-im"><img src="' + fotos[0] + '"></div><div class="mqB-n">1 par</div><div class="mqB-pr">$66.656</div><div class="mqB-s">&nbsp;</div></div>'
+      + '<div class="mqB-c on"><span class="mqB-b">2x1</span><div class="mqB-im"><img src="' + fotos[0] + '"><img src="' + fotos[5] + '"></div><div class="mqB-n">2 pares</div><div class="mqB-pr">$66.656</div><div class="mqB-s">$133.312</div></div>'
+      + '<div class="mqB-c"><span class="mqB-b">+ BOLSA</span><div class="mqB-im"><img src="' + fotos[0] + '"><img src="' + fotos[5] + '"><img src="' + fotos[2] + '"></div><div class="mqB-n">3 pares</div><div class="mqB-pr">$106.646</div><div class="mqB-s">$199.968</div></div>'
+      + '</div><p class="mq-pl">Elegí tu 2.º par</p>' + chips(5);
+    if (k === 'C') d.innerHTML = ''
+      + '<div class="mqC-o"><div class="mqC-h"><span class="mqC-r"></span><span class="mqC-n">1 par</span><span class="mqC-pr"><b>$66.656</b></span></div></div>'
+      + '<div class="mqC-o on"><div class="mqC-h"><span class="mqC-r"></span><span class="mqC-n">2 pares <em>2x1</em></span><span class="mqC-pr"><b>$66.656</b><s>$133.312</s></span></div><div class="mqC-in"><p class="mq-pl" style="margin-top:0">Tu 2.º par</p>' + chips(5) + '</div></div>'
+      + '<div class="mqC-o"><div class="mqC-h"><span class="mqC-r"></span><span class="mqC-n">3 pares <em>+ BOLSA</em></span><span class="mqC-pr"><b>$106.646</b><s>$199.968</s></span></div></div>';
+    acc.parentNode.insertBefore(d, acc);
+    var b = document.querySelector('form.js-product-form input.js-addtocart:not(.js-addtocart-placeholder)'); if (b) b.value = 'Agregar 2 pares';
+    return d;
+  };
+})();
