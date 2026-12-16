@@ -110,11 +110,11 @@
   function pintar() {
     if (!box) return;
     var h = '<p class="lx7-t">1. Elegí tu promo</p>' + opciones().map(function (o) {
-      /* v8: sin fotos apiladas; el precio de cada par explica la promo sin palabras raras */
+      /* v8: sin fotos apiladas; «Ahorrás $X» (crece con cada promo; el precio por par hacía ver 3 y 5 más caros que 2 y 4) */
       var regalo = (o.k === 3 || o.k === 5) ? '<small class="lx7-re">+ bolsa de regalo</small>' : '';
       return '<button type="button" class="lx7-o' + (o.k === n ? ' on' : '') + '" data-n="' + o.k + '" role="radio" aria-checked="' + (o.k === n) + '">'
         + (o.tag ? '<span class="lx7-tag">' + o.tag + '</span>' : '') + '<span class="lx7-r"></span>'
-        + '<span class="lx7-x"><b>' + o.k + (o.k === 1 ? ' par' : ' pares') + '</b>' + (o.k > 1 ? '<small>' + plata(o.b / o.k) + ' cada par</small>' : '') + regalo + '</span>'
+        + '<span class="lx7-x"><b>' + o.k + (o.k === 1 ? ' par' : ' pares') + '</b>' + (o.s ? '<small>Ahorrás ' + plata(o.s - o.b) + '</small>' : '') + regalo + '</span>'
         + '<span class="lx7-pr"><b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s>' : '') + '</span></button>';
     }).join('');
     h += '<p class="lx7-t" style="margin-top:14px">2. ' + (n === 1 ? 'Elegí tu par' : 'Elegí tus pares') + '</p>' + (n > 1 ? '<p class="lx7-hi">Podés combinar Ceci y Meli, colores y talles.</p>' : '');
