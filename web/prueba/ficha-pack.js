@@ -152,7 +152,22 @@
     if (!b.getAttribute('data-lx-orig')) b.setAttribute('data-lx-orig', b.getAttribute('data-add-to-cart-label') || b.value);
     var t = txt || b.getAttribute('data-lx-orig');
     b.value = t; b.setAttribute('data-add-to-cart-label', t);
+    flotante();
   }
+  /* botón flotante de abajo (app Nube SDK): mismo texto y mismo pack */
+  function flotante() {
+    var f = document.getElementById('nube-sdk-slot-edge_bottom_center'); if (!f) return;
+    var w = document.createTreeWalker(f, NodeFilter.SHOW_TEXT), x, t = etiqueta();
+    while ((x = w.nextNode())) if (/Agregar/.test(x.nodeValue) && x.nodeValue.trim() !== t) { x.nodeValue = t; }
+  }
+  setInterval(function () { if (armado) flotante(); }, 700);
+  document.addEventListener('click', function (e) {
+    if (!armado || n < 2 || !e.target.closest || !e.target.closest('#nube-sdk-slot-edge_bottom_center')) return;
+    var b = document.querySelector('form.js-product-form input.js-addtocart:not(.js-addtocart-placeholder)'); if (!b) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (!par1().elegido) { document.querySelector('.js-product-variants').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    b.click();
+  }, true);
   function actual() { return precios().filter(function (o) { return o.k === n; })[0]; }
   function resumen() {
     var o = actual(), r = document.querySelector('.lx-pk-res'), ah = document.querySelector('.lx-pk-ah'); if (!o || !r) return;
