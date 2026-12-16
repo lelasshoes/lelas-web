@@ -1,4 +1,4 @@
-/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito, festejo al ganar premio). v9 → ficha-pack-v9-arma.js
+/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito, festejo al ganar premio; v11: par completo se cierra solo, teclado). v10 → ficha-pack-v10-pulido.js · v9 → ficha-pack-v9-arma.js
    Base: pack v9 «ARMÁ TU PEDIDO» (16/12, VISTA PREVIA, sin publicar).
    Concepto nuevo (dueño: «siempre la misma propuesta, quiero algo distinto y súper convincente»):
    ya no se elige una promo. La clienta va SUMANDO PARES y los premios se desbloquean solos, con una barra de premios:
@@ -120,7 +120,7 @@
     + '.lx9h-ta button.on{background:' + M + ';color:#fff;border-color:' + M + '}.lx9h-ta button[disabled]{opacity:.35;text-decoration:line-through}'
     + '.lx9h-qt{float:right;font-weight:600;color:' + R + ';text-decoration:underline;cursor:pointer}'
     + '.lx9h-ok{display:block;width:100%;margin:16px 0 0;border:0;border-radius:14px;background:' + R + ';color:#fff!important;font-size:16px;font-weight:700;padding:15px 0}'
-    + '.lx9h-ok[disabled]{background:#D9CFC7}';
+    + '.lx9h-ok[disabled]{background:#D9CFC7}.lx9h-ok.ya{background:' + V + '}';
 
   /* ---------- pintar ---------- */
   function pintar() {
@@ -176,21 +176,30 @@
     document.documentElement.style.overflow = 'hidden';
     hoja.addEventListener('click', function (e) {
       var t;
-      if (e.target.closest('[data-cerrar]')) return cerrarHoja();
+      if (e.target.closest('[data-cerrar]')) { clearTimeout(reloj); return cerrarHoja(); }
       if (e.target.closest('[data-guia]')) { var g = document.querySelector('.lx-qt'); if (g) { cerrarHoja(); g.click(); } return; }
       if ((t = e.target.closest('[data-m]'))) {
         q.m = t.getAttribute('data-m'); q.color = t.getAttribute('data-c');
         var v = variante(q, i); if (q.talle && !(v && v.available)) q.talle = '';
-        sincro(); pintar(); return refrescarHoja(i);
+        sincro(); pintar(); refrescarHoja(i); return solo(i);
       }
-      if ((t = e.target.closest('[data-t]')) && !t.disabled) { q.talle = t.getAttribute('data-t'); pares.forEach(function (o) { if (!o.talle) o.talle = q.talle; }); if (!q.m) q.m = PAG; sincro(); pintar(); return refrescarHoja(i); }
-      if (e.target.closest('[data-listo]') && completo(q, i)) {
-        aviso = ''; cerrarHoja();
-        var hit = premios().filter(function (x) { return x.k === pares.length; })[0];
-        festejo = hit && primerFalta() < 0 ? hit : null;
-        pintar();
-      }
+      if ((t = e.target.closest('[data-t]')) && !t.disabled) { q.talle = t.getAttribute('data-t'); pares.forEach(function (o) { if (!o.talle) o.talle = q.talle; }); if (!q.m) q.m = PAG; sincro(); pintar(); refrescarHoja(i); return solo(i); }
+      if (e.target.closest('[data-listo]') && completo(q, i)) terminar();
     });
+  }
+  function terminar() {
+    clearTimeout(reloj); aviso = ''; cerrarHoja();
+    var hit = premios().filter(function (x) { return x.k === pares.length; })[0];
+    festejo = hit && primerFalta() < 0 ? hit : null;
+    pintar();
+  }
+  var reloj = 0;
+  /* si con ese toque el par quedó completo, se cierra solo (se ve el ✓ un instante) */
+  function solo(i) {
+    clearTimeout(reloj);
+    if (!completo(pares[i], i) || !hoja) return;
+    var b = hoja.querySelector('.lx9h-ok'); if (b) b.classList.add('ya');
+    reloj = setTimeout(terminar, 650);
   }
   function refrescarHoja(i) { var y = hoja && hoja.querySelector('.lx9h-b').scrollTop; abrirHoja(i); var b = hoja.querySelector('.lx9h-b'); b.style.animation = 'none'; b.scrollTop = y || 0; }
   function cerrarHoja() { if (hoja) { hoja.remove(); hoja = null; document.documentElement.style.overflow = ''; } }
@@ -238,6 +247,8 @@
       if (e.target.closest('[data-sumar]')) { if (pares.length < MAX) { pares.push({ m: null, color: null, talle: talleComun() }); pintar(); abrirHoja(pares.length - 1); } return; }
       if ((t = e.target.closest('[data-abrir]'))) return abrirHoja(+t.getAttribute('data-abrir'));
     });
+    box.addEventListener('keydown', function (e) { var t = e.target.closest && e.target.closest('[data-abrir]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirHoja(+t.getAttribute('data-abrir')); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hoja) { clearTimeout(reloj); cerrarHoja(); } });
     pintar();
     return true;
   }
