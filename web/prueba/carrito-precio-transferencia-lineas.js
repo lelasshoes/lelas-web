@@ -1,4 +1,5 @@
-/* 16/12 (dueño): en el carrito TODOS los precios se muestran con transferencia (-20%):
+/* 16/12 v2 (dueño): mismo diseño de siempre, solo cambia el número: se muestra el precio con transferencia.
+   16/12 (dueño): en el carrito TODOS los precios se muestran con transferencia (-20%):
    cada par, subtotal, 2x1, aviso «¡Agregado al carrito!» y total arriba en rojo.
    La tarjeta queda solo en chico, al lado del total. «Que siempre incite a pagar en transferencia». */
 (function () {
@@ -8,7 +9,7 @@
   var fmt = function (n) { return '$' + Math.round(n).toLocaleString('es-AR'); };
   var css = document.createElement('style');
   css.textContent = '.lx-tfh{display:none!important}' +
-    '.lx-tfm{color:' + ROJO + ';font-weight:700;white-space:nowrap}' +
+    '.lx-tfm{white-space:nowrap}' +
     '.lx-tfm small{display:block;font-size:11px;font-weight:500;color:#666;text-align:right}';
   (document.head || document.documentElement).appendChild(css);
 
@@ -25,7 +26,7 @@
 
   function correr() {
     /* cada par del carrito */
-    [].forEach.call(document.querySelectorAll('.js-cart-item-subtotal'), function (e) { espejo(e, { leyenda: true }); });
+    [].forEach.call(document.querySelectorAll('.js-cart-item-subtotal'), function (e) { espejo(e); });
     /* «-% $0,00» tachado que queda feo */
     [].forEach.call(document.querySelectorAll('.js-cart-item-subtotal-compare-price-container'), function (c) {
       if (!(num(c.textContent) > 0)) { c.classList.add('lx-tfh'); var p = c.previousElementSibling; if (p && /^\s*-?%\s*$/.test(p.textContent)) p.classList.add('lx-tfh'); }
@@ -34,18 +35,7 @@
     [].forEach.call(document.querySelectorAll('.js-cart-subtotal'), function (e) { espejo(e); });
     [].forEach.call(document.querySelectorAll('.cart-promotion-number'), function (e) { espejo(e, { neg: true }); });
     /* aviso «¡Agregado al carrito!» */
-    [].forEach.call(document.querySelectorAll('.js-cart-notification-item-price-private'), function (e) { espejo(e, { leyenda: true }); });
-    /* total con transferencia en rojo, apenas termina el subtotal */
-    [].forEach.call(document.querySelectorAll('.cart-subtotals-container'), function (sc) {
-      var box = sc.closest('.js-visible-on-cart-filled') || sc.parentElement;
-      var tc = box && box.querySelector('.js-cart-total-container'); if (!tc) return;
-      var tr = tc.querySelector('.js-payment-discount-price-cart'), tt = tc.querySelector('.js-cart-total');
-      var tv = tr ? num(tr.textContent) : 0, cv = tt ? num(tt.textContent) : 0;
-      var e = sc.nextElementSibling;
-      if (!e || !e.classList.contains('lx-tf-top')) { e = document.createElement('div'); e.className = 'lx-tf-top'; e.style.margin = '6px 0 4px'; sc.parentNode.insertBefore(e, sc.nextSibling); }
-      var h = (tv > 0 && cv > tv) ? '<div style="display:flex;justify-content:space-between;color:' + ROJO + ';font-weight:800;font-size:17px"><span>Total con transferencia:</span><span>' + fmt(tv) + '</span></div><div style="text-align:right;font-size:13px;color:#666">O ' + fmt(cv) + ' con tarjeta</div>' : '';
-      if (e.innerHTML !== h) e.innerHTML = h;
-    });
+    [].forEach.call(document.querySelectorAll('.js-cart-notification-item-price-private'), function (e) { espejo(e); });
   }
 
   var t;
