@@ -1,4 +1,4 @@
-/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito, festejo al ganar premio; v11: par completo se cierra solo, teclado; v12: foto grande al color, par GRATIS vacío resaltado, arranca sin esperar). v11 → ficha-pack-v11-untoque.js · v10 → ficha-pack-v10-pulido.js · v9 → ficha-pack-v9-arma.js
+/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito, festejo al ganar premio; v11: par completo se cierra solo, teclado; v13: cuotas, mensaje tocable, hoja centrada en compu; v12: foto grande al color, par GRATIS vacío resaltado, arranca sin esperar). v11 → ficha-pack-v11-untoque.js · v10 → ficha-pack-v10-pulido.js · v9 → ficha-pack-v9-arma.js
    Base: pack v9 «ARMÁ TU PEDIDO» (16/12, VISTA PREVIA, sin publicar).
    Concepto nuevo (dueño: «siempre la misma propuesta, quiero algo distinto y súper convincente»):
    ya no se elige una promo. La clienta va SUMANDO PARES y los premios se desbloquean solos, con una barra de premios:
@@ -95,6 +95,7 @@
     + '.lx9-add small{font-size:11px;white-space:nowrap;font-weight:700;color:#fff;background:' + V + ';border-radius:6px;padding:1px 6px}'
     + '.lx9-add b{font-size:12px;color:' + R + ';line-height:1.2}'
     + '.lx9-g{background:#FFF6F4;border:1.5px solid #F3D3CF;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.35}'
+    + '.lx9-g[data-sumar]{cursor:pointer}.lx9-g[data-sumar]:after{content:" ›";font-weight:700;color:' + R + '}'
     + '.lx9-g b{color:' + R + '}.lx9-g strong{display:block;color:' + V + ';font-size:15px;margin:0 0 3px}'
     + '.lx9-g.fest{background:#EEF7EE;border-color:#BFE0C0;animation:lx9pop .45s ease-out}'
     + '@keyframes lx9pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}'
@@ -107,11 +108,13 @@
     + '.lx9-sp{height:34px}'
     + '.lx9-tot{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-top:1px solid #EFE7E0;padding:10px 0 0;margin:6px 0 0;font-size:14px}'
     + '.lx9-tot b{font-size:21px}.lx9-tot s{font-size:13px;color:#A89A90}.lx9-tot em{font-style:normal;margin-left:auto;background:' + R + ';color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}'
+    + '.lx9-tot .cu{flex-basis:100%;font-size:13px;color:' + G + ';margin-top:-4px}.lx9-tot .cu b{font-size:13px;color:' + M + '}'
     + '.lx9-tot .env{flex-basis:100%;font-size:13px;font-weight:600;color:' + V + '}'
     + '.lx9-e{font-size:13px;font-weight:600;color:' + R + ';margin:8px 0 0}.lx9-e:empty{display:none}'
     + '.lx9h{position:fixed;inset:0;z-index:2147483000;font-family:Poppins,sans-serif;color:' + M + '}'
     + '.lx9h-f{position:absolute;inset:0;background:rgba(20,10,5,.45)}'
     + '.lx9h-b{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));animation:lx9up .22s ease-out;max-width:560px;margin:0 auto}'
+    + '@media(min-width:768px){.lx9h-b{top:50%;bottom:auto;transform:translateY(-50%);border-radius:20px;max-height:86vh;animation:none}}'
     + '@keyframes lx9up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}'
     + '.lx9h-hd{display:flex;align-items:center;gap:8px;margin:0 0 4px}.lx9h-hd h4{flex:1;margin:0;font-size:18px;font-weight:700}'
     + '.lx9h-hd .c{border:0;background:#F4EFEA;width:34px;height:34px;border-radius:50%;font-size:18px}'
@@ -141,7 +144,7 @@
     });
     if (k < MAX) { var dd = total(k + 1) - total(k); h += '<button type="button" class="lx9-add" data-sumar="1"><i>+</i><b>Sumá otro par</b>' + (sabe(k + 1) ? '<small>' + (dd <= 0 ? 'GRATIS' : '+ ' + plata(dd)) + '</small>' : '') + '</button>'; }
     var FEST = { '2x1': '¡Ganaste el 2x1: tu 2.º par es GRATIS!', 'Bolsa': '¡Ganaste la bolsa de regalo!', 'Envío gratis': '¡Ganaste el envío gratis!' };
-    h += '</div><div class="lx9-g' + (festejo ? ' fest' : '') + '">' + (festejo ? '<strong>🎉 ' + FEST[festejo.t] + '</strong>' : '') + gancho() + '</div>';
+    h += '</div><div class="lx9-g' + (festejo ? ' fest' : '') + '" aria-live="polite"' + (k < MAX ? ' data-sumar="1" role="button" tabindex="0"' : '') + '>' + (festejo ? '<strong>🎉 ' + FEST[festejo.t] + '</strong>' : '') + gancho() + '</div>';
     festejo = null;
     var pr = premios(), ultimo = pr[pr.length - 1].k, ancho = Math.min(100, Math.max(0, (k - 1) / (ultimo - 1) * 100));
     h += '<div class="lx9-bar"><i style="width:' + ancho + '%"></i>' + pr.map(function (x) {
@@ -149,6 +152,7 @@
     }).join('') + '</div><div class="lx9-sp"></div>';
     var t = total(k), l = lista(k);
     h += '<div class="lx9-tot">Total <b>' + plata(t) + '</b>' + (l > t ? '<s>' + plata(l) + '</s><em>Ahorrás ' + plata(l - t) + '</em>' : '')
+      + '<span class="cu">o 3 cuotas sin interés de <b>' + plata(Math.ceil(t / 3)) + '</b></span>'
       + (t >= ENVIO_GRATIS ? '<span class="env">🚚 Con envío gratis' + (k >= 3 ? ' · 🎁 bolsa de regalo' : '') + '</span>' : (k >= 3 ? '<span class="env">🎁 Con bolsa de regalo</span>' : '')) + '</div>'
       + '<p class="lx9-e">' + esc(aviso) + '</p>';
     box.innerHTML = h;
@@ -259,7 +263,8 @@
       if (e.target.closest('[data-sumar]')) { if (pares.length < MAX) { pares.push({ m: null, color: null, talle: talleComun() }); pintar(); abrirHoja(pares.length - 1); } return; }
       if ((t = e.target.closest('[data-abrir]'))) return abrirHoja(+t.getAttribute('data-abrir'));
     });
-    box.addEventListener('keydown', function (e) { var t = e.target.closest && e.target.closest('[data-abrir]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirHoja(+t.getAttribute('data-abrir')); } });
+    box.addEventListener('keydown', function (e) { if (e.target.matches && e.target.matches('.lx9-g[data-sumar]') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); return e.target.click(); }
+      var t = e.target.closest && e.target.closest('[data-abrir]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirHoja(+t.getAttribute('data-abrir')); } });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && hoja) { clearTimeout(reloj); cerrarHoja(); } });
     pintar();
     return true;
