@@ -106,12 +106,12 @@
 
 /* 16/12: textos viejos de otras etiquetas (ficha y ayuda) que decían 10% por transferencia → 20%. */
 (function () {
-  var R = [[/^\s*10% off\s*$/i, '20% off'], [/10% de descuento por transferencia/g, '20% de descuento por transferencia'], [/transferencia \(10% off\)/g, 'transferencia (20% off)'], [/\+?10% OFF en transferencia/gi, '+20% OFF en transferencia'], [/10% OFF por transferencia/gi, '20% OFF por transferencia'], [/transferencia con 10% OFF/gi, 'transferencia con 20% OFF']];
+  var R = [[/^\s*10% off\s*$/i, '20% off'], [/10% de descuento por transferencia/g, '20% de descuento por transferencia'], [/transferencia \(10% off\)/g, 'transferencia (20% off)'], [/\+?10% OFF en transferencia/gi, '+20% OFF en transferencia'], [/10% OFF por transferencia/gi, '20% OFF por transferencia'], [/transferencia con 10% OFF/gi, 'transferencia con 20% OFF'], [/10% de descuento/g, '20% de descuento'], [/2 pares por \$74\.988/g, '2 pares por $59.990'], [/\$37\.494 c\/u/g, '$29.995 c/u']];
   function arreglar(raiz) {
     var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       var p = n.parentNode; if (!p || /SCRIPT|STYLE/.test(p.nodeName)) continue;
-      var v = n.nodeValue; if (v.indexOf('10%') < 0) continue;
+      var v = n.nodeValue; if (v.indexOf('10%') < 0 && v.indexOf('74.988') < 0 && v.indexOf('37.494') < 0) continue;
       for (var i = 0; i < R.length; i++) v = v.replace(R[i][0], R[i][1]);
       if (v !== n.nodeValue) n.nodeValue = v;
     }
