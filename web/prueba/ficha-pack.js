@@ -84,7 +84,7 @@
     + '.lx9-s b{display:block;font-size:11.5px;margin-top:5px;line-height:1.2}.lx9-s span{display:block;font-size:11px;color:' + G + '}'
     + '.lx9-s .falta{color:' + R + ';font-weight:600}'
     + '.lx9-s .x{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:' + M + ';color:#fff!important;font-size:13px;line-height:22px;padding:0;z-index:2}'
-    + '.lx9-s .gratis,.lx9-s .off{position:absolute;top:10px;left:10px;color:#fff;font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:6px}'
+    + '.lx9-s .gratis,.lx9-s .off{position:absolute;top:9px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:6px}'
     + '.lx9-s .gratis{background:' + V + '}.lx9-s .off{background:' + R + '}'
     + '.lx9-add{flex:1 1 0;min-width:60px;max-width:110px;border:2px dashed ' + R + '!important;border-radius:14px;background:#FFF6F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;min-height:140px}'
     + '.lx9-add i{font-style:normal;width:34px;height:34px;border-radius:50%;background:' + R + ';color:#fff;font-size:22px;line-height:34px}'
