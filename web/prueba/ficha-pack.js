@@ -287,9 +287,9 @@
   function agregar(btn) {
     var f = primerFalta();
     if (f >= 0) { aviso = 'Falta elegir ' + (pares[f].color ? 'el talle del ' : 'el ') + ORD[f] + ' par.'; pintar(); return abrirHoja(f); }
-    var ni = idxNativo(), items = [], conExtra = false, esperado = pares.length;
+    /* bolsa de regalo «gratis con tu 3.º par»: desde 3 pares (también con 4), como promete la barra */
+    var ni = idxNativo(), items = [], conExtra = pares.length >= 3, esperado = pares.length;
     for (var i = 0; i < pares.length; i++) {
-      if (esExtra(i)) conExtra = true;
       if (i === ni) continue;
       items.push({ pid: base(pares[i].m, i).id, v: variante(pares[i], i) });
     }
