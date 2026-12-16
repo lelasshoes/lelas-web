@@ -63,7 +63,18 @@
     + '.mqF-r{display:flex;align-items:center;gap:6px;margin:0 0 6px}'
     + '.mqF-r>b{flex:0 0 38px;font-size:12px;font-weight:600;color:' + G + '}'
     + '.mqF-r .t{flex:1;aspect-ratio:1;border:1.5px solid ' + L + ';border-radius:10px;overflow:hidden;background:#F6F2EE}'
-    + '.mqF-r .t.on{border:2.5px solid ' + M + '}.mqF-r img{width:100%;height:100%;object-fit:cover;display:block}';
+    + '.mqF-r .t.on{border:2.5px solid ' + M + '}.mqF-r img{width:100%;height:100%;object-fit:cover;display:block}'
+    /* G: cada par elige modelo, color Y talle; un par abierto a la vez (se ocultan color y talle de arriba) */
+    + 'body.mqG .js-product-variants{display:none!important}'
+    + '.mqG-ok{display:flex;align-items:center;gap:10px;border:1.5px solid ' + L + ';border-radius:14px;padding:8px 12px 8px 8px;margin:0 0 8px;background:#fff}'
+    + '.mqG-ok img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#F6F2EE}'
+    + '.mqG-ok div{flex:1;line-height:1.25}.mqG-ok b{font-size:14px;display:block}.mqG-ok span{font-size:13px;color:' + G + '}'
+    + '.mqG-ok a{font-size:13px;font-weight:600;color:' + R + ';text-decoration:underline}'
+    + '.mqG-ok i{font-style:normal;color:#2E7D32;font-weight:700;margin-right:4px}'
+    + '.mqG-op{border:2.5px solid ' + M + ';border-radius:14px;padding:10px 10px 12px;margin:0 0 8px;background:#fff}'
+    + '.mqG-op .mqF-h{margin-bottom:6px}.mqG-l{font-size:12.5px;font-weight:600;color:' + G + ';margin:8px 0 5px}'
+    + '.mqG-ta{display:flex;gap:6px}.mqG-ta span{flex:1;text-align:center;border:1.5px solid ' + L + ';border-radius:10px;padding:9px 0;font-size:15px;font-weight:600}'
+    + '.mqG-ta span.on{background:' + M + ';color:#fff;border-color:' + M + '}';
   window.lxMaqueta = function (k) {
     document.querySelectorAll('.lx-pk,.mq').forEach(function (e) { e.remove(); });
     if (!document.getElementById('mq-css')) { var s = document.createElement('style'); s.id = 'mq-css'; s.textContent = css; document.head.appendChild(s); }
@@ -92,6 +103,26 @@
     }
     document.body.classList.toggle('mqE', k === 'E');
     document.body.classList.toggle('mqF', k === 'F');
+    document.body.classList.toggle('mqG', k === 'G' || k === 'G3');
+    if (k === 'G' || k === 'G3') {
+      var ng = ['Negro', 'Beige', 'Verde', 'Marrón'];
+      var nomb = function (s) { return (s < 4 ? 'Ceci ' : 'Meli ') + ng[s % 4]; };
+      var listo = function (t, s, ta) { return '<div class="mqG-ok"><img src="' + fotos[s] + '"><div><b><i>✓</i>' + t + '</b><span>' + nomb(s) + ' · Talle ' + ta + '</span></div><a>Cambiar</a></div>'; };
+      var abierto = function (t, s, ta) {
+        var r = function (mod, off) { return '<div class="mqF-r"><b>' + mod + '</b>' + [0, 1, 2, 3].map(function (i) { return '<span class="t' + (off + i === s ? ' on' : '') + '"><img src="' + fotos[off + i] + '"></span>'; }).join('') + '</div>'; };
+        return '<div class="mqG-op"><p class="mqF-h">' + t + ' <span>· ' + nomb(s) + '</span></p><p class="mqG-l">Modelo y color</p>' + r('Ceci', 0) + r('Meli', 4)
+          + '<p class="mqG-l">Talle</p><div class="mqG-ta">' + ['35/36', '37/38', '39/40'].map(function (x) { return '<span' + (x === ta ? ' class="on"' : '') + '>' + x + '</span>'; }).join('') + '</div></div>';
+      };
+      var tres = k === 'G3';
+      var op = function (n, on) {
+        var o = [['1 par', '', '$66.656', '', [0]], ['2 pares', 'Pagás solo 1', '$66.656', '$133.312', [0, 5]], ['3 pares', '+ bolsa de regalo', '$106.646', '$199.968', [0, 5, 2]]][n];
+        return '<div class="mqD-o' + (on ? ' on' : '') + '">' + (n === 1 ? '<span class="mqD-tag">LA MÁS ELEGIDA</span>' : '') + '<span class="mqD-r"></span><span class="mqD-im">' + o[4].map(function (i) { return '<img src="' + fotos[i] + '">'; }).join('') + '</span><span class="mqD-x"><b>' + o[0] + '</b>' + (o[1] ? '<small>' + o[1] + '</small>' : '') + '</span><span class="mqD-pr"><b>' + o[2] + '</b>' + (o[3] ? '<s>' + o[3] + '</s>' : '') + '</span></div>';
+      };
+      d.innerHTML = '<p class="mqD-t">1. Elegí tu promo</p>' + op(0) + op(1, !tres) + op(2, tres)
+        + '<p class="mqD-t" style="margin-top:14px">2. Elegí cada par <span style="font-weight:500;font-size:13px;color:' + G + '">(podés mezclar modelo, color y talle)</span></p>'
+        + (tres ? listo('1.er par', 0, '37/38') + listo('2.º par', 5, '39/40') + listo('3.er par', 2, '35/36')
+                : listo('1.er par', 0, '37/38') + abierto('2.º par', 5, '39/40'));
+    }
     if (k === 'F') {
       var nf = ['Negro', 'Beige', 'Verde', 'Marrón'];
       var par = function (t, sel) {
@@ -114,7 +145,7 @@
         + '<div class="mqD-col"><p>Elegí el color de cada par</p>' + fila('1.er par', 0) + fila('2.º par', 1) + '</div>';
     }
     acc.parentNode.insertBefore(d, acc);
-    var b = document.querySelector('form.js-product-form input.js-addtocart:not(.js-addtocart-placeholder)'); if (b) b.value = 'Agregar 2 pares';
+    var b = document.querySelector('form.js-product-form input.js-addtocart:not(.js-addtocart-placeholder)'); if (b) b.value = k === 'G3' ? 'Agregar 3 pares' : 'Agregar 2 pares';
     return d;
   };
 })();
