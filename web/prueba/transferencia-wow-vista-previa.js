@@ -44,7 +44,7 @@
   function pago() {
     if (!/\/checkout\/v3\/next\//.test(location.pathname)) return;
     var tot = document.querySelector('span[test-id=cart-total-price]'); if (!tot) return;
-    var tabla = tot.closest('table'); if (!tabla) return;
+    var tabla = tot.closest('.table-subtotal') || tot.closest('.summary-details') || tot.closest('table'); if (!tabla) return;
     var sub = 0, desc = 0, envio = 0, pagoSel = 0;
     [].forEach.call(tabla.querySelectorAll('tr'), function (r) {
       if (/lxw-/.test(r.className)) return;
