@@ -82,8 +82,13 @@
 
   var tm;
   function cartelito() {
-    var b = document.querySelector('#lx-sd20 span'); if (!b) return;
-    var t = '🔥 20% OFF con transferencia'; if (b.textContent !== t) b.textContent = t;
+    var v = [].filter.call(document.querySelectorAll('.lx2-two'), function (e) { return e.offsetParent !== null; })[0];
+    if (!v) return;
+    var b = document.getElementById('lx-sd20');
+    if (!b) { b = document.createElement('div'); b.id = 'lx-sd20'; b.style.margin = '0 0 8px';
+      b.innerHTML = '<span style="display:inline-block;white-space:nowrap;background:#c8102e;color:#fff;font-weight:800;font-size:13px;line-height:1.2;padding:5px 10px;border-radius:4px"></span>'; }
+    if (b.nextElementSibling !== v) v.parentNode.insertBefore(b, v);
+    var sp = b.querySelector('span'), t = '🔥 20% OFF con transferencia'; if (sp.textContent !== t) sp.textContent = t;
   }
   function correr() { try { pago(); } catch (e) {} try { cartelito(); } catch (e) {} }
   correr();
