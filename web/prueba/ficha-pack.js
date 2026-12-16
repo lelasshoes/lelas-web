@@ -50,9 +50,9 @@
     + '.lx-pk-o em{display:block;font-style:normal;font-size:10.5px;font-weight:600;margin-top:2px;color:inherit;white-space:nowrap}'
     + '.lx-pk-o.on em{color:#9F1620}'
     + '.lx-pk-res{display:block!important;background:#FAF7F4;border-radius:12px;padding:10px 12px;margin:10px 0 2px;position:relative}'
-    + '.lx-pk-x{margin:0 0 4px;font-size:13.5px;font-weight:600;color:#2B1A10;line-height:1.3;padding-right:88px}'
-    + '.lx-pk-tot{margin:0;font-size:13px;color:#6B5B50}.lx-pk-tot b{font-size:18px;color:#2B1A10}.lx-pk-tot s{color:#A3968C;font-size:12.5px}'
-    + '.lx-pk-res .lx-pk-ah{position:absolute;top:10px;right:10px;background:#9F1620;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px}'
+    + '.lx-pk-x{margin:0 0 4px;font-size:13.5px;font-weight:600;color:#2B1A10;line-height:1.3}'
+    + '.lx-pk-tot{margin:0;font-size:13px;color:#6B5B50;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.lx-pk-tot b{font-size:18px;color:#2B1A10}.lx-pk-tot s{color:#A3968C;font-size:12.5px}'
+    + '.lx-pk-res .lx-pk-ah{margin-left:auto;background:#9F1620;color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px}'
     + '.lx-pk-g{font-size:13px;font-weight:600;color:#2B1A10;margin:12px 0 4px}'
     + '.lx-pk-fl{width:auto!important;min-width:54px;line-height:1.15}.lx-pk-fl small{display:block;font-size:10.5px;font-weight:400;color:#6B5B50;text-transform:capitalize}'
     + '.lx-pk-fl i{font-style:normal;font-size:9px;font-weight:700;color:#fff;background:#9F1620;border-radius:4px;padding:1px 4px;vertical-align:1px}'
@@ -184,10 +184,9 @@
   function actual() { return precios().filter(function (o) { return o.k === n; })[0]; }
   function resumen() {
     var o = actual(), r = document.querySelector('.lx-pk-res'); if (!o || !r) return;
-    r.innerHTML = '<p class="lx-pk-x">' + o.txt + '</p><p class="lx-pk-tot">Pagás <b>' + plata(o.b) + '</b>' + (o.s ? ' <s>' + plata(o.s) + '</s>' : '') + '</p>'
-      + (o.s ? '<span class="lx-pk-ah">Ahorrás ' + plata(o.s - o.b) + '</span>' : '');
+    r.innerHTML = '<p class="lx-pk-x">' + o.txt + '</p><p class="lx-pk-tot">Pagás <b>' + plata(o.b) + '</b>' + (o.s ? ' <s>' + plata(o.s) + '</s><span class="lx-pk-ah">Ahorrás ' + plata(o.s - o.b) + '</span>' : '') + '</p>';
   }
-  function etiqueta() { var o = actual(); return 'Agregar ' + (n > 1 ? n + ' pares' : 'al carrito') + (o ? ' · ' + plata(o.b) : ''); }
+  function etiqueta() { return n > 1 ? 'Agregar ' + n + ' pares' : 'Agregar al carrito'; }
   function elegir(k) {
     n = k;
     [].forEach.call(document.querySelectorAll('.lx-pk-o'), function (o) { var on = +o.getAttribute('data-n') === k; o.classList.toggle('on', on); o.setAttribute('aria-checked', on); });
