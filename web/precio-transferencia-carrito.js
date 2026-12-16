@@ -48,7 +48,7 @@
     [].forEach.call(tabla.querySelectorAll('tr'), function (r) {
       if (/lx-ck-/.test(r.className)) return;
       var t = r.textContent.replace(/\s+/g, ' ');
-      if (/transferencia|medio de pago|descuento por pago/i.test(t)) { pago = 1; return; }
+      if (/transferencia|medio de pago|forma de pago|descuento por pago/i.test(t)) { pago = 1; return; }
       if (/^\s*Subtotal/i.test(t)) sub = num(t.replace(/^[^$]*/, ''));
       else if (/Costo de env/i.test(t)) envio = /gratis/i.test(t) ? 0 : num(t.replace(/^[^$]*/, ''));
       else if (/-\s*\$/.test(t) && !/Total/.test(t)) desc += num(t.replace(/^[^$]*/, ''));
