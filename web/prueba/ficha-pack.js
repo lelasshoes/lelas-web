@@ -153,7 +153,7 @@
     var t = total(k), l = lista(k);
     h += '<div class="lx9-tot">Total <b>' + plata(t) + '</b>' + (l > t ? '<s>' + plata(l) + '</s><em>Ahorrás ' + plata(l - t) + '</em>' : '')
       + '<span class="cu">o 3 cuotas sin interés de <b>' + plata(Math.ceil(t / 3)) + '</b></span>'
-      + (t >= ENVIO_GRATIS ? '<span class="env">🚚 Con envío gratis' + (k >= 3 ? ' · 🎁 bolsa de regalo' : '') + '</span>' : (k >= 3 ? '<span class="env">🎁 Con bolsa de regalo</span>' : '')) + '</div>'
+      + (t >= ENVIO_GRATIS ? '<span class="env">🚚 Con envío gratis</span>' : '') + '</div>'
       + '<p class="lx9-e">' + esc(aviso) + '</p>';
     box.innerHTML = h;
     boton();
