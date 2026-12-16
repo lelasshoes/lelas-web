@@ -103,3 +103,20 @@
   var n = 0;
   (function intento() { if (!poner() && ++n < 60) setTimeout(intento, 250); })();
 })();
+
+/* 16/12: textos viejos de otras etiquetas (ficha y ayuda) que decían 10% por transferencia → 20%. */
+(function () {
+  var R = [[/^\s*10% off\s*$/i, '20% off'], [/10% de descuento por transferencia/g, '20% de descuento por transferencia'], [/transferencia \(10% off\)/g, 'transferencia (20% off)']];
+  function arreglar(raiz) {
+    var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode; if (!p || /SCRIPT|STYLE/.test(p.nodeName)) continue;
+      var v = n.nodeValue; if (v.indexOf('10%') < 0) continue;
+      for (var i = 0; i < R.length; i++) v = v.replace(R[i][0], R[i][1]);
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+  var arr = function () { arreglar(document.body); };
+  if (document.body) arr(); else document.addEventListener('DOMContentLoaded', arr);
+  var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(arr, 120); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+})();
