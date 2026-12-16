@@ -36,7 +36,21 @@
     + '.mqC-o.on .mqC-r{border-color:' + R + ';box-shadow:inset 0 0 0 3px #fff;background:' + R + '}'
     + '.mqC-n{font-size:15px;font-weight:600;flex:1}.mqC-n em{font-style:normal;display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;color:' + R + ';background:#FBE9E7;padding:2px 6px;border-radius:6px}'
     + '.mqC-pr{text-align:right;line-height:1.1}.mqC-pr b{font-size:16px}.mqC-pr s{display:block;font-size:11px;color:#A89A90}'
-    + '.mqC-in{padding:0 12px 12px}';
+    + '.mqC-in{padding:0 12px 12px}'
+    /* D: mezcla simple — lista para marcar con fotos, solo 1/2/3, color grande */
+    + '.mqD-t{font-size:15px;font-weight:700;margin:0 0 8px}'
+    + '.mqD-o{display:flex;align-items:center;gap:10px;border:1.5px solid ' + L + ';border-radius:14px;padding:10px 12px;margin:0 0 8px;background:#fff;position:relative}'
+    + '.mqD-o.on{border:2.5px solid ' + R + ';background:#FFFAF8}'
+    + '.mqD-r{width:22px;height:22px;border-radius:50%;border:2px solid #CBBDB1;flex:0 0 22px}'
+    + '.mqD-o.on .mqD-r{border-color:' + R + ';background:' + R + ';box-shadow:inset 0 0 0 4px #fff}'
+    + '.mqD-im{display:flex;flex:0 0 auto}.mqD-im img{width:38px;height:38px;object-fit:cover;border-radius:8px;border:2px solid #fff;background:#F6F2EE;margin-left:-16px}.mqD-im img:first-child{margin-left:0}'
+    + '.mqD-x{flex:1;line-height:1.2}.mqD-x b{font-size:16px;display:block}.mqD-x small{font-size:12.5px;color:' + R + ';font-weight:600}'
+    + '.mqD-pr{text-align:right;line-height:1.15}.mqD-pr b{font-size:17px}.mqD-pr s{display:block;font-size:11.5px;color:#A89A90}'
+    + '.mqD-tag{position:absolute;top:-10px;right:12px;background:' + R + ';color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}'
+    + '.mqD-col{margin:4px 0 14px}.mqD-col p{font-size:14px;font-weight:600;margin:0 0 6px}'
+    + '.mqD-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}'
+    + '.mqD-g div{border:1.5px solid ' + L + ';border-radius:10px;overflow:hidden;text-align:center;font-size:11.5px;padding-bottom:4px;background:#F6F2EE}'
+    + '.mqD-g div.on{border:2.5px solid ' + M + '}.mqD-g img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:3px}';
   window.lxMaqueta = function (k) {
     document.querySelectorAll('.lx-pk,.mq').forEach(function (e) { e.remove(); });
     if (!document.getElementById('mq-css')) { var s = document.createElement('style'); s.id = 'mq-css'; s.textContent = css; document.head.appendChild(s); }
@@ -53,6 +67,16 @@
       + '<div class="mqC-o"><div class="mqC-h"><span class="mqC-r"></span><span class="mqC-n">1 par</span><span class="mqC-pr"><b>$66.656</b></span></div></div>'
       + '<div class="mqC-o on"><div class="mqC-h"><span class="mqC-r"></span><span class="mqC-n">2 pares <em>2x1</em></span><span class="mqC-pr"><b>$66.656</b><s>$133.312</s></span></div><div class="mqC-in"><p class="mq-pl" style="margin-top:0">Tu 2.º par</p>' + chips(5) + '</div></div>'
       + '<div class="mqC-o"><div class="mqC-h"><span class="mqC-r"></span><span class="mqC-n">3 pares <em>+ BOLSA</em></span><span class="mqC-pr"><b>$106.646</b><s>$199.968</s></span></div></div>';
+    if (k === 'D') {
+      var nom = ['Negro', 'Beige', 'Verde', 'Marrón'];
+      d.innerHTML = '<p class="mqD-t">Elegí tu promo</p>'
+        + '<div class="mqD-o"><span class="mqD-r"></span><span class="mqD-im"><img src="' + fotos[0] + '"></span><span class="mqD-x"><b>1 par</b></span><span class="mqD-pr"><b>$66.656</b></span></div>'
+        + '<div class="mqD-o on"><span class="mqD-tag">LA MÁS ELEGIDA</span><span class="mqD-r"></span><span class="mqD-im"><img src="' + fotos[0] + '"><img src="' + fotos[1] + '"></span><span class="mqD-x"><b>2 pares</b><small>Pagás solo 1</small></span><span class="mqD-pr"><b>$66.656</b><s>$133.312</s></span></div>'
+        + '<div class="mqD-o"><span class="mqD-r"></span><span class="mqD-im"><img src="' + fotos[0] + '"><img src="' + fotos[1] + '"><img src="' + fotos[2] + '"></span><span class="mqD-x"><b>3 pares</b><small>+ bolsa de regalo</small></span><span class="mqD-pr"><b>$106.646</b><s>$199.968</s></span></div>'
+        + '<div class="mqD-col"><p>¿De qué color querés el 2.º par?</p><div class="mqD-g">'
+        + [0, 1, 2, 3].map(function (i) { return '<div' + (i === 1 ? ' class="on"' : '') + '><img src="' + fotos[i] + '">' + nom[i] + '</div>'; }).join('')
+        + '</div></div>';
+    }
     acc.parentNode.insertBefore(d, acc);
     var b = document.querySelector('form.js-product-form input.js-addtocart:not(.js-addtocart-placeholder)'); if (b) b.value = 'Agregar 2 pares';
     return d;
