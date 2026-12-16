@@ -1,4 +1,5 @@
-/* Lelas - Ficha Ceci y Birken Meli: pack v9 «ARMÁ TU PEDIDO» (16/12, VISTA PREVIA, sin publicar).
+/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito). v9 → ficha-pack-v9-arma.js
+   Base: pack v9 «ARMÁ TU PEDIDO» (16/12, VISTA PREVIA, sin publicar).
    Concepto nuevo (dueño: «siempre la misma propuesta, quiero algo distinto y súper convincente»):
    ya no se elige una promo. La clienta va SUMANDO PARES y los premios se desbloquean solos, con una barra de premios:
      2 pares → 2x1 (el 2.º GRATIS) · 3 → 3.er par 40% OFF + bolsa de regalo · 4 → 2x1 doble · el que pase $150.000 → envío gratis.
@@ -68,6 +69,7 @@
   function base(slug, i, k) { return esExtra(i, k) ? extras[slug] : datos[slug]; }
   function variante(q, i) { var d = q.m && base(q.m, i); return d && q.color && q.talle ? d.v[q.color + '|' + q.talle] : null; }
   function completo(q, i) { var v = variante(q, i); return !!(v && v.available); }
+  function talleComun() { for (var i = 0; i < pares.length; i++) if (pares[i].talle) return pares[i].talle; return ''; }
   function primerFalta() { for (var i = 0; i < pares.length; i++) if (!completo(pares[i], i)) return i; return -1; }
 
   var M = '#2B1A10', G = '#7A6A5F', R = '#9F1620', L = '#E8DFD6', V = '#2E7D32';
@@ -86,6 +88,7 @@
     + '.lx9-s .gratis{background:' + V + '}.lx9-s .off{background:' + R + '}'
     + '.lx9-add{flex:1 1 0;min-width:60px;max-width:110px;border:2px dashed ' + R + '!important;border-radius:14px;background:#FFF6F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;min-height:140px}'
     + '.lx9-add i{font-style:normal;width:34px;height:34px;border-radius:50%;background:' + R + ';color:#fff;font-size:22px;line-height:34px}'
+    + '.lx9-add small{font-size:12px;font-weight:700;color:#fff;background:' + V + ';border-radius:6px;padding:1px 6px}'
     + '.lx9-add b{font-size:12px;color:' + R + ';line-height:1.2}'
     + '.lx9-g{background:#FFF6F4;border:1.5px solid #F3D3CF;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.35}'
     + '.lx9-g b{color:' + R + '}'
@@ -125,12 +128,12 @@
       var ok = completo(q, i), img = q.m && q.color ? foto(q.m, q.color) : foto(PAG, datos[PAG].colores[0]);
       var gratis = i % 2 === 1, off = esExtra(i);
       h += '<div class="lx9-s" data-abrir="' + i + '" role="button" tabindex="0" aria-label="' + ORD[i] + ' par">'
-        + (k > 1 ? '<button type="button" class="x" data-quitar="' + i + '" aria-label="Quitar ' + ORD[i] + ' par">×</button>' : '')
+        + (i > 0 ? '<button type="button" class="x" data-quitar="' + i + '" aria-label="Quitar ' + ORD[i] + ' par">×</button>' : '')
         + '<img src="' + img + '" alt=""' + (q.color ? '' : ' style="opacity:.35"') + '>' + (gratis ? '<span class="gratis">GRATIS</span>' : '') + (off ? '<span class="off">40% OFF</span>' : '')
         + '<b>' + (q.m && q.color ? esc(nombre(q.m) + ' ' + q.color) : ORD[i] + ' par') + '</b>'
         + (ok ? '<span>Talle ' + esc(q.talle) + '</span>' : '<span class="falta">' + (q.color ? 'Elegí talle' : 'Tocá para elegir') + '</span>') + '</div>';
     });
-    if (k < MAX) h += '<button type="button" class="lx9-add" data-sumar="1"><i>+</i><b>' + (total(k + 1) === total(k) ? 'Sumá otro par GRATIS' : 'Sumá otro par') + '</b></button>';
+    if (k < MAX) { var dd = total(k + 1) - total(k); h += '<button type="button" class="lx9-add" data-sumar="1"><i>+</i><b>Sumá otro par</b><small>' + (dd <= 0 ? 'GRATIS' : '+ ' + plata(dd)) + '</small></button>'; }
     h += '</div><div class="lx9-g">' + gancho() + '</div>';
     var pr = premios(), ultimo = pr[pr.length - 1].k, ancho = Math.min(100, Math.max(0, (k - 1) / (ultimo - 1) * 100));
     h += '<div class="lx9-bar"><i style="width:' + ancho + '%"></i>' + pr.map(function (x) {
@@ -176,7 +179,7 @@
         var v = variante(q, i); if (q.talle && !(v && v.available)) q.talle = '';
         sincro(); pintar(); return refrescarHoja(i);
       }
-      if ((t = e.target.closest('[data-t]')) && !t.disabled) { q.talle = t.getAttribute('data-t'); if (!q.m) q.m = PAG; sincro(); pintar(); return refrescarHoja(i); }
+      if ((t = e.target.closest('[data-t]')) && !t.disabled) { q.talle = t.getAttribute('data-t'); pares.forEach(function (o) { if (!o.talle) o.talle = q.talle; }); if (!q.m) q.m = PAG; sincro(); pintar(); return refrescarHoja(i); }
       if (e.target.closest('[data-listo]') && completo(q, i)) { aviso = ''; cerrarHoja(); pintar(); }
     });
   }
@@ -223,7 +226,7 @@
     box.addEventListener('click', function (e) {
       var t;
       if ((t = e.target.closest('[data-quitar]'))) { e.stopPropagation(); pares.splice(+t.getAttribute('data-quitar'), 1); aviso = ''; sincro(); return pintar(); }
-      if (e.target.closest('[data-sumar]')) { if (pares.length < MAX) { pares.push({ m: null, color: null, talle: '' }); pintar(); abrirHoja(pares.length - 1); } return; }
+      if (e.target.closest('[data-sumar]')) { if (pares.length < MAX) { pares.push({ m: null, color: null, talle: talleComun() }); pintar(); abrirHoja(pares.length - 1); } return; }
       if ((t = e.target.closest('[data-abrir]'))) return abrirHoja(+t.getAttribute('data-abrir'));
     });
     pintar();
@@ -238,10 +241,21 @@
     return fetch('/comprar/', { method: 'POST', body: fd, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
       .then(function (r) { return r.json(); }).then(function (j) { if (!j || j.success === false) throw new Error('no'); });
   }
+  function cuenta() {
+    return fetch('/comprar/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+      var d = new DOMParser().parseFromString(h, 'text/html'), c = 0;
+      [].forEach.call(d.querySelectorAll('.js-cart-item[data-item-id]'), function (e) { var q = e.querySelector('input[name^="quantity"]'); c += q ? +q.value || 1 : 1; });
+      return c;
+    }).catch(function () { return 0; });
+  }
+  /* espera a que estén todos los pares en el carrito y lo abre (máx. 8 s) */
+  function alCarrito(esperado, n) {
+    cuenta().then(function (c) { if (c >= esperado || n > 16) location.href = '/comprar/'; else setTimeout(function () { alCarrito(esperado, n + 1); }, 500); });
+  }
   function agregar(btn) {
     var f = primerFalta();
     if (f >= 0) { aviso = 'Falta elegir ' + (pares[f].color ? 'el talle del ' : 'el ') + ORD[f] + ' par.'; pintar(); return abrirHoja(f); }
-    var ni = idxNativo(), items = [], conExtra = false;
+    var ni = idxNativo(), items = [], conExtra = false, esperado = pares.length;
     for (var i = 0; i < pares.length; i++) {
       if (esExtra(i)) conExtra = true;
       if (i === ni) continue;
@@ -249,12 +263,13 @@
     }
     if (ni >= 0) nativo(pares[ni].color, pares[ni].talle);
     boton('Agregando…'); if (btn) btn.disabled = true;
-    var cadena = Promise.resolve();
+    var cadena = cuenta().then(function (c) { esperado += c; });
     items.forEach(function (it) { cadena = cadena.then(function () { return sumar(it.pid, it.v); }); });
     cadena.then(function () { return conExtra ? sumar(BOLSA).catch(function () {}) : null; }).then(function () {
       if (btn) btn.disabled = false; boton();
+      if (conExtra) esperado += 1;
       if (ni >= 0 && btn) { pasar = true; btn.click(); setTimeout(function () { pasar = false; }, 400); }
-      else location.href = '/comprar/';
+      if (pares.length > 1 || ni < 0) alCarrito(esperado, 0);
     }).catch(function () { if (btn) btn.disabled = false; boton(); aviso = 'No se pudo agregar. Probá de nuevo.'; pintar(); });
   }
   document.addEventListener('click', function (e) {
