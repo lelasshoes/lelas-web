@@ -55,7 +55,15 @@
     + 'body.mqE .js-color-variants-container{display:none!important}'
     + '.mqE-pa{display:flex;align-items:center;gap:8px;margin:0 0 8px}'
     + '.mqE-pa>b{flex:0 0 48px;font-size:13px;line-height:1.1}'
-    + '.mqE-pa .mqD-g{flex:1;gap:5px}.mqE-pa .mqD-g div{font-size:10.5px}';
+    + '.mqE-pa .mqD-g{flex:1;gap:5px}.mqE-pa .mqD-g div{font-size:10.5px}'
+    /* F: cada par elige entre las 8 fotos (Ceci arriba, Meli abajo) */
+    + 'body.mqF .js-color-variants-container{display:none!important}'
+    + '.mqF-p{border:1.5px solid ' + L + ';border-radius:14px;padding:10px 10px 6px;margin:0 0 8px;background:#fff}'
+    + '.mqF-h{font-size:14px;font-weight:700;margin:0 0 8px}.mqF-h span{font-weight:500;color:' + G + '}'
+    + '.mqF-r{display:flex;align-items:center;gap:6px;margin:0 0 6px}'
+    + '.mqF-r>b{flex:0 0 38px;font-size:12px;font-weight:600;color:' + G + '}'
+    + '.mqF-r .t{flex:1;aspect-ratio:1;border:1.5px solid ' + L + ';border-radius:10px;overflow:hidden;background:#F6F2EE}'
+    + '.mqF-r .t.on{border:2.5px solid ' + M + '}.mqF-r img{width:100%;height:100%;object-fit:cover;display:block}';
   window.lxMaqueta = function (k) {
     document.querySelectorAll('.lx-pk,.mq').forEach(function (e) { e.remove(); });
     if (!document.getElementById('mq-css')) { var s = document.createElement('style'); s.id = 'mq-css'; s.textContent = css; document.head.appendChild(s); }
@@ -83,6 +91,19 @@
         + '</div></div>';
     }
     document.body.classList.toggle('mqE', k === 'E');
+    document.body.classList.toggle('mqF', k === 'F');
+    if (k === 'F') {
+      var nf = ['Negro', 'Beige', 'Verde', 'Marrón'];
+      var par = function (t, sel) {
+        var r = function (mod, off) { return '<div class="mqF-r"><b>' + mod + '</b>' + [0, 1, 2, 3].map(function (i) { return '<span class="t' + (off + i === sel ? ' on' : '') + '"><img src="' + fotos[off + i] + '"></span>'; }).join('') + '</div>'; };
+        return '<div class="mqF-p"><p class="mqF-h">' + t + ' <span>· ' + (sel < 4 ? 'Ceci ' : 'Meli ') + nf[sel % 4] + '</span></p>' + r('Ceci', 0) + r('Meli', 4) + '</div>';
+      };
+      d.innerHTML = '<p class="mqD-t">Elegí tu promo</p>'
+        + '<div class="mqD-o"><span class="mqD-r"></span><span class="mqD-im"><img src="' + fotos[0] + '"></span><span class="mqD-x"><b>1 par</b></span><span class="mqD-pr"><b>$66.656</b></span></div>'
+        + '<div class="mqD-o on"><span class="mqD-tag">LA MÁS ELEGIDA</span><span class="mqD-r"></span><span class="mqD-im"><img src="' + fotos[0] + '"><img src="' + fotos[5] + '"></span><span class="mqD-x"><b>2 pares</b><small>Pagás solo 1 · podés combinar</small></span><span class="mqD-pr"><b>$66.656</b><s>$133.312</s></span></div>'
+        + '<div class="mqD-o"><span class="mqD-r"></span><span class="mqD-im"><img src="' + fotos[0] + '"><img src="' + fotos[5] + '"><img src="' + fotos[2] + '"></span><span class="mqD-x"><b>3 pares</b><small>+ bolsa de regalo</small></span><span class="mqD-pr"><b>$106.646</b><s>$199.968</s></span></div>'
+        + '<p class="mqD-t" style="margin-top:14px">Elegí cada par (podés mezclar modelos)</p>' + par('1.er par', 0) + par('2.º par', 5);
+    }
     if (k === 'E') {
       var nm = ['Negro', 'Beige', 'Verde', 'Marrón'];
       var fila = function (t, sel) { return '<div class="mqE-pa"><b>' + t + '</b><div class="mqD-g">' + [0, 1, 2, 3].map(function (i) { return '<div' + (i === sel ? ' class="on"' : '') + '><img src="' + fotos[i] + '">' + nm[i] + '</div>'; }).join('') + '</div></div>'; };
