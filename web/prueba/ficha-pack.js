@@ -1,11 +1,11 @@
-/* Lelas - Ficha Ceci y Birken Meli: «Elegí tu pack» v3 COMPACTA (VISTA PREVIA 16/12, sin publicar).
+/* Lelas - Ficha Ceci y Birken Meli: «Elegí tu pack» v4 COMPACTA 1 a 5 pares (VISTA PREVIA 16/12, sin publicar).
    v1 rechazada («raro y confuso») → ficha-pack-v1-rechazada.js · v2 (1/2 pares, opciones adentro) → ficha-pack-v2-simple.js
    v3 (dueño: «más bundles, más sencillo y más pequeño»): filas finitas 1 / 2 / 3 / 4 pares, abajo del talle.
    Adentro del pack elegido, una línea chica por cada par de más: Ceci|Meli + 4 fotitos de color. Todos van en tu talle
    (con «cambiar» aparece un talle por par).
    Carrito: cada par como ítem aparte (2x1 de Tiendanube igual que hoy; no cambia precios).
    3 pares = 2x1 + el 3.º con el producto «par extra» + bolsa de regalo gratis (igual que la oferta del carrito).
-   4 pares = doble 2x1 (4 pares normales). Los pares de más se agregan primero (AJAX); después sigue el botón de siempre con el par 1. */
+   4 pares = doble 2x1 (4 pares normales). 5 pares = doble 2x1 + el 5.º como par extra + bolsa (pasa $150.000: envío gratis). Los pares de más se agregan primero (AJAX); después sigue el botón de siempre con el par 1. */
 (function () {
   if (window.__lxPack) return; window.__lxPack = true;
   var ruta = location.pathname.match(/\/productos\/(ceci|birken-meli)\//);
@@ -77,7 +77,8 @@
       { k: 1, b: p },
       { k: 2, b: p, s: p * 2, sub: '<b>2x1</b>', badge: 'MÁS ELEGIDO' },
       pe ? { k: 3, b: p + pe, s: p * 3, sub: '2x1 + 3.º a <b>' + plata(pe) + '</b> + bolsa' } : null,
-      { k: 4, b: p * 2, s: p * 4, sub: '<b>Doble 2x1</b>' }
+      { k: 4, b: p * 2, s: p * 4, sub: '<b>Doble 2x1</b>' },
+      pe ? { k: 5, b: p * 2 + pe, s: p * 5, sub: 'Doble 2x1 + 5.º a <b>' + plata(pe) + '</b>', badge: 'ENVÍO GRATIS' } : null
     ].filter(Boolean);
   }
   function datosFila(f) { return f.extra ? extras[f.m] : datos[f.m]; }
@@ -87,7 +88,7 @@
     var p1 = par1(), usados = [p1.color], prev = filas; filas = [];
     for (var i = 0; i < n - 1; i++) {
       var f = prev[i] || { m: ruta[1], color: null, talle: '', tocado: false };
-      f.extra = (n === 3 && i === 1);
+      f.extra = (n % 2 === 1 && i === n - 2); /* 3.º o 5.º par = par extra */
       if (!datosFila(f)) f.m = ruta[1];
       var d = datosFila(f);
       if (!f.color || d.colores.indexOf(f.color) < 0) f.color = d.colores.filter(function (c) { return usados.indexOf(c) < 0; })[0] || d.colores[0];
