@@ -7,7 +7,8 @@
   css.textContent = '.lx-tf-hide{display:none!important}' +
     'html.lx-ck-on .summary-container .summary-total:not(.lx-ck-b){display:none!important}' +
     'html.lx-ck-on tr:has(> td > span[test-id=cart-total-price]){display:none!important}' +
-    'tr.lx-ck-total td{color:#c8102e!important;font-weight:700!important}' +
+    'tr.lx-ck-total td{color:#c8102e!important;font-weight:700!important;white-space:normal!important}' +
+    '.table-subtotal tr.lx-ck-total td{font-size:16px!important}' +
     'tr.lx-ck-det td{font-size:13px!important;font-weight:400!important;padding-top:2px!important;color:#666!important}' +
     'tr.lx-ck-card td{font-size:13px!important;font-weight:400!important;padding-top:2px!important;color:#666!important}';
   (document.head || document.documentElement).appendChild(css);
