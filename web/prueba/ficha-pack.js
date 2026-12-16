@@ -53,7 +53,7 @@
     + '.lx7-r{width:22px;height:22px;border-radius:50%;border:2px solid #CBBDB1;flex:0 0 22px}'
     + '.lx7-o.on .lx7-r{border-color:' + R + ';background:' + R + ';box-shadow:inset 0 0 0 4px #fff}'
     + '.lx7-im{display:flex;flex:0 0 auto}.lx7-im img{width:38px;height:38px;object-fit:cover;border-radius:8px;border:2px solid #fff;background:#F6F2EE;margin-left:-16px}.lx7-im img:first-child{margin-left:0}'
-    + '.lx7-x{flex:1;line-height:1.2}.lx7-x b{font-size:16px;display:block}.lx7-x small{font-size:12.5px;color:' + R + ';font-weight:600}'
+    + '.lx7-x{flex:1;line-height:1.2}.lx7-x b{font-size:16px;display:block}.lx7-x small{font-size:12px;white-space:nowrap;color:' + R + ';font-weight:600}'
     + '.lx7-pr{text-align:right;line-height:1.15}.lx7-pr b{font-size:17px}.lx7-pr s{display:block;font-size:11.5px;color:#A89A90}'
     + '.lx7-mas{width:30px;height:38px;margin-left:-10px;border-radius:8px;border:2px solid #fff;background:#EFE7E0;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}'
     + '.lx7-x small.lx7-g{display:block;color:#2E7D32}.lx7-x small{display:block}'
@@ -111,7 +111,7 @@
       var ims = ''; for (var i = 0; i < Math.min(o.k, 3); i++) ims += '<img src="' + fotoPar(i) + '" alt="">'; if (o.k > 3) ims += '<span class="lx7-mas">+' + (o.k - 3) + '</span>';
       return '<button type="button" class="lx7-o' + (o.k === n ? ' on' : '') + '" data-n="' + o.k + '" role="radio" aria-checked="' + (o.k === n) + '">'
         + (o.tag ? '<span class="lx7-tag">' + o.tag + '</span>' : '') + '<span class="lx7-r"></span><span class="lx7-im">' + ims + '</span>'
-        + '<span class="lx7-x"><b>' + o.k + (o.k === 1 ? ' par' : ' pares') + '</b>' + (o.txt ? '<small>' + o.txt + '</small>' : '') + (o.gratis ? '<small class="lx7-g">🚚 Envío gratis</small>' : '') + '</span>'
+        + '<span class="lx7-x"><b>' + o.k + (o.k === 1 ? ' par' : ' pares') + '</b>' + (o.txt ? '<small>' + o.txt + '</small>' : '') + '</span>'
         + '<span class="lx7-pr"><b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s>' : '') + '</span></button>';
     }).join('');
     h += '<p class="lx7-t" style="margin-top:14px">2. ' + (n === 1 ? 'Elegí tu par' : 'Elegí cada par <span>(podés mezclar modelo, color y talle)</span>') + '</p>';
