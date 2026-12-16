@@ -1,4 +1,4 @@
-/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito, festejo al ganar premio; v11: par completo se cierra solo, teclado). v10 → ficha-pack-v10-pulido.js · v9 → ficha-pack-v9-arma.js
+/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito, festejo al ganar premio; v11: par completo se cierra solo, teclado; v12: foto grande al color, par GRATIS vacío resaltado, arranca sin esperar). v11 → ficha-pack-v11-untoque.js · v10 → ficha-pack-v10-pulido.js · v9 → ficha-pack-v9-arma.js
    Base: pack v9 «ARMÁ TU PEDIDO» (16/12, VISTA PREVIA, sin publicar).
    Concepto nuevo (dueño: «siempre la misma propuesta, quiero algo distinto y súper convincente»):
    ya no se elige una promo. La clienta va SUMANDO PARES y los premios se desbloquean solos, con una barra de premios:
@@ -82,7 +82,8 @@
     + '.lx9-s{position:relative;flex:1 1 0;min-width:60px;max-width:110px;border:1.5px solid ' + L + ';border-radius:14px;background:#fff;padding:6px 6px 8px;text-align:center;cursor:pointer}'
     + '.lx9-s img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#F6F2EE;display:block}'
     + '.lx9-s b{display:block;font-size:11.5px;margin-top:5px;line-height:1.2}.lx9-s span{display:block;font-size:11px;color:' + G + '}'
-    + '.lx9-s .falta{color:' + R + ';font-weight:600}'
+    + '.lx9-s .falta{color:' + R + ';font-weight:600}.lx9-s.vacio{border:2px solid ' + V + ';animation:lx9lat 1.6s ease-in-out 3}'
+    + '@keyframes lx9lat{0%,100%{box-shadow:0 0 0 0 rgba(46,125,50,0)}50%{box-shadow:0 0 0 5px rgba(46,125,50,.18)}}'
     + '.lx9-s .x{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:0;background:' + M + ';color:#fff!important;font-size:13px;line-height:22px;padding:0;z-index:2}'
     + '.lx9-s .gratis,.lx9-s .off{position:absolute;top:9px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:6px}'
     + '.lx9-s .gratis{background:' + V + '}.lx9-s .off{background:' + R + '}'
@@ -129,11 +130,11 @@
     pares.forEach(function (q, i) {
       var ok = completo(q, i), img = q.m && q.color ? foto(q.m, q.color) : foto(PAG, datos[PAG].colores[0]);
       var gratis = i % 2 === 1, off = esExtra(i);
-      h += '<div class="lx9-s" data-abrir="' + i + '" role="button" tabindex="0" aria-label="' + ORD[i] + ' par">'
+      h += '<div class="lx9-s' + (gratis && !q.color ? ' vacio' : '') + '" data-abrir="' + i + '" role="button" tabindex="0" aria-label="' + ORD[i] + ' par">'
         + (i > 0 ? '<button type="button" class="x" data-quitar="' + i + '" aria-label="Quitar ' + ORD[i] + ' par">×</button>' : '')
         + '<img src="' + img + '" alt=""' + (q.color ? '' : ' style="opacity:.35"') + '>' + (gratis ? '<span class="gratis">GRATIS</span>' : '') + (off ? '<span class="off">40% OFF</span>' : '')
-        + '<b>' + (q.m && q.color ? esc(nombre(q.m) + ' ' + q.color) : ORD[i] + ' par') + '</b>'
-        + (ok ? '<span>Talle ' + esc(q.talle) + '</span>' : '<span class="falta">' + (q.color ? 'Elegí talle' : 'Tocá para elegir') + '</span>') + '</div>';
+        + '<b>' + (q.m && q.color ? esc(nombre(q.m) + ' ' + q.color) : gratis ? 'Tu par GRATIS' : ORD[i] + ' par') + '</b>'
+        + (ok ? '<span>Talle ' + esc(q.talle) + '</span>' : '<span class="falta">' + (q.color ? 'Elegí talle' : 'Tocá y elegilo') + '</span>') + '</div>';
     });
     if (k < MAX) { var dd = total(k + 1) - total(k); h += '<button type="button" class="lx9-add" data-sumar="1"><i>+</i><b>Sumá otro par</b><small>' + (dd <= 0 ? 'GRATIS' : '+ ' + plata(dd)) + '</small></button>'; }
     var FEST = { '2x1': '¡Ganaste el 2x1: tu 2.º par es GRATIS!', 'Bolsa': '¡Ganaste la bolsa de regalo!', 'Envío gratis': '¡Ganaste el envío gratis!' };
@@ -179,7 +180,7 @@
       if (e.target.closest('[data-cerrar]')) { clearTimeout(reloj); return cerrarHoja(); }
       if (e.target.closest('[data-guia]')) { var g = document.querySelector('.lx-qt'); if (g) { cerrarHoja(); g.click(); } return; }
       if ((t = e.target.closest('[data-m]'))) {
-        q.m = t.getAttribute('data-m'); q.color = t.getAttribute('data-c');
+        q.m = t.getAttribute('data-m'); q.color = t.getAttribute('data-c'); verFoto(q.m, q.color);
         var v = variante(q, i); if (q.talle && !(v && v.available)) q.talle = '';
         sincro(); pintar(); refrescarHoja(i); return solo(i);
       }
@@ -215,6 +216,14 @@
         if ([].some.call(s.options, function (o) { return o.value === val; }) && s.value !== val) { s.value = val; s.dispatchEvent(new Event('change', { bubbles: true })); }
       });
     });
+  }
+  function verFoto(slug, color) {
+    if (slug !== PAG || !datos[PAG]) return;
+    var v = datos[PAG].v[color + '|' + datos[PAG].talles[0]], sl = v && document.querySelectorAll('.js-product-slide');
+    if (!sl) return;
+    for (var j = 0; j < sl.length; j++) if (sl[j].getAttribute('data-image') == v.image) {
+      var c = sl[j].closest('.swiper-container, .swiper'); if (c && c.swiper) c.swiper.slideTo(j); return;
+    }
   }
   function idxNativo() { for (var i = 0; i < pares.length; i++) if (!esExtra(i) && pares[i].m === PAG) return i; return -1; }
   function sincro() { var i = idxNativo(); if (i >= 0) nativo(pares[i].color, pares[i].talle); }
@@ -301,10 +310,12 @@
   }, true);
 
   var otro = PRODS[0].slug === PAG ? PRODS[1].slug : PRODS[0].slug, falta = 3;
-  function uno() { if (--falta === 0) arrancar(); }
-  traer(otro).then(function (d) { datos[otro] = d; }).catch(function () {}).then(uno);
-  traer(EXTRA[otro]).then(function (d) { extras[otro] = d; }).catch(function () {}).then(uno);
-  traer(EXTRA[PAG]).then(function (d) { extras[PAG] = d; }).catch(function () {}).then(uno);
+  function uno() { --falta; }
+  function llego() { if (armado && !hoja) pintar(); }
+  traer(otro).then(function (d) { datos[otro] = d; llego(); }).catch(function () {}).then(uno);
+  traer(EXTRA[otro]).then(function (d) { extras[otro] = d; llego(); }).catch(function () {}).then(uno);
+  traer(EXTRA[PAG]).then(function (d) { extras[PAG] = d; llego(); }).catch(function () {}).then(uno);
+  arrancar();
   function arrancar() {
     var tries = 0, t = setInterval(function () {
       if (++tries > 80) return clearInterval(t);
