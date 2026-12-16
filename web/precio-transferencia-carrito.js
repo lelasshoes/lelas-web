@@ -106,7 +106,7 @@
 
 /* 16/12: textos viejos de otras etiquetas (ficha y ayuda) que decían 10% por transferencia → 20%. */
 (function () {
-  var R = [[/^\s*10% off\s*$/i, '20% off'], [/10% de descuento por transferencia/g, '20% de descuento por transferencia'], [/transferencia \(10% off\)/g, 'transferencia (20% off)']];
+  var R = [[/^\s*10% off\s*$/i, '20% off'], [/10% de descuento por transferencia/g, '20% de descuento por transferencia'], [/transferencia \(10% off\)/g, 'transferencia (20% off)'], [/\+?10% OFF en transferencia/gi, '+20% OFF en transferencia']];
   function arreglar(raiz) {
     var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
