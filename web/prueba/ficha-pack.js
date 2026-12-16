@@ -1,4 +1,4 @@
-/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito). v9 → ficha-pack-v9-arma.js
+/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito, festejo al ganar premio). v9 → ficha-pack-v9-arma.js
    Base: pack v9 «ARMÁ TU PEDIDO» (16/12, VISTA PREVIA, sin publicar).
    Concepto nuevo (dueño: «siempre la misma propuesta, quiero algo distinto y súper convincente»):
    ya no se elige una promo. La clienta va SUMANDO PARES y los premios se desbloquean solos, con una barra de premios:
@@ -19,7 +19,7 @@
   var FOTOS = 'https://cdn.jsdelivr.net/gh/lelasshoes/lelas-web@58ccf0505351b431fe4b5642f2f7fdf6a7edbb0e/web/colores/';
   var ORD = ['1.er', '2.º', '3.er', '4.º', '5.º'];
   var MAX = 5, ENVIO_GRATIS = 150000; /* envío gratis desde este total (el de Tiendanube); si cambia, cambiar acá */
-  var datos = {}, extras = {}, pares = [], hoja = null, pasar = false, armado = false, box = null, aviso = '';
+  var datos = {}, extras = {}, pares = [], hoja = null, pasar = false, armado = false, box = null, aviso = '', festejo = null;
 
   function plata(x) { return '$' + Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
   function esTalle(t) { return /^\d{2}\/\d{2}$/.test(String(t || '').trim()); }
@@ -88,10 +88,12 @@
     + '.lx9-s .gratis{background:' + V + '}.lx9-s .off{background:' + R + '}'
     + '.lx9-add{flex:1 1 0;min-width:60px;max-width:110px;border:2px dashed ' + R + '!important;border-radius:14px;background:#FFF6F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;min-height:140px}'
     + '.lx9-add i{font-style:normal;width:34px;height:34px;border-radius:50%;background:' + R + ';color:#fff;font-size:22px;line-height:34px}'
-    + '.lx9-add small{font-size:12px;font-weight:700;color:#fff;background:' + V + ';border-radius:6px;padding:1px 6px}'
+    + '.lx9-add small{font-size:11px;white-space:nowrap;font-weight:700;color:#fff;background:' + V + ';border-radius:6px;padding:1px 6px}'
     + '.lx9-add b{font-size:12px;color:' + R + ';line-height:1.2}'
     + '.lx9-g{background:#FFF6F4;border:1.5px solid #F3D3CF;border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:14px;line-height:1.35}'
-    + '.lx9-g b{color:' + R + '}'
+    + '.lx9-g b{color:' + R + '}.lx9-g strong{display:block;color:' + V + ';font-size:15px;margin:0 0 3px}'
+    + '.lx9-g.fest{background:#EEF7EE;border-color:#BFE0C0;animation:lx9pop .45s ease-out}'
+    + '@keyframes lx9pop{0%{transform:scale(.94)}60%{transform:scale(1.03)}100%{transform:none}}'
     + '.lx9-bar{position:relative;margin:18px 30px 4px;height:6px;border-radius:6px;background:#EFE7E0}'
     + '.lx9-bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:' + R + ';transition:width .35s}'
     + '.lx9-m{position:absolute;top:-10px;transform:translateX(-50%);text-align:center;width:76px}'
@@ -134,7 +136,9 @@
         + (ok ? '<span>Talle ' + esc(q.talle) + '</span>' : '<span class="falta">' + (q.color ? 'Elegí talle' : 'Tocá para elegir') + '</span>') + '</div>';
     });
     if (k < MAX) { var dd = total(k + 1) - total(k); h += '<button type="button" class="lx9-add" data-sumar="1"><i>+</i><b>Sumá otro par</b><small>' + (dd <= 0 ? 'GRATIS' : '+ ' + plata(dd)) + '</small></button>'; }
-    h += '</div><div class="lx9-g">' + gancho() + '</div>';
+    var FEST = { '2x1': '¡Ganaste el 2x1: tu 2.º par es GRATIS!', 'Bolsa': '¡Ganaste la bolsa de regalo!', 'Envío gratis': '¡Ganaste el envío gratis!' };
+    h += '</div><div class="lx9-g' + (festejo ? ' fest' : '') + '">' + (festejo ? '<strong>🎉 ' + FEST[festejo.t] + '</strong>' : '') + gancho() + '</div>';
+    festejo = null;
     var pr = premios(), ultimo = pr[pr.length - 1].k, ancho = Math.min(100, Math.max(0, (k - 1) / (ultimo - 1) * 100));
     h += '<div class="lx9-bar"><i style="width:' + ancho + '%"></i>' + pr.map(function (x) {
       return '<span class="lx9-m' + (k >= x.k ? ' on' : '') + '" style="left:' + ((x.k - 1) / (ultimo - 1) * 100) + '%"><u>' + (k >= x.k ? '✓' : x.ic) + '</u><small>' + x.k + ' pares<br>' + x.t + '</small></span>';
@@ -180,7 +184,12 @@
         sincro(); pintar(); return refrescarHoja(i);
       }
       if ((t = e.target.closest('[data-t]')) && !t.disabled) { q.talle = t.getAttribute('data-t'); pares.forEach(function (o) { if (!o.talle) o.talle = q.talle; }); if (!q.m) q.m = PAG; sincro(); pintar(); return refrescarHoja(i); }
-      if (e.target.closest('[data-listo]') && completo(q, i)) { aviso = ''; cerrarHoja(); pintar(); }
+      if (e.target.closest('[data-listo]') && completo(q, i)) {
+        aviso = ''; cerrarHoja();
+        var hit = premios().filter(function (x) { return x.k === pares.length; })[0];
+        festejo = hit && primerFalta() < 0 ? hit : null;
+        pintar();
+      }
     });
   }
   function refrescarHoja(i) { var y = hoja && hoja.querySelector('.lx9h-b').scrollTop; abrirHoja(i); var b = hoja.querySelector('.lx9h-b'); b.style.animation = 'none'; b.scrollTop = y || 0; }
