@@ -130,7 +130,8 @@
   var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(arr, 120); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 })();
 
-/* 16/12 (dueño): en el carrito TODOS los precios se muestran con transferencia (-20%):
+/* 16/12 noche: colores normales de Tiendanube (sin rojo), pidió el dueño.
+   16/12 (dueño): en el carrito TODOS los precios se muestran con transferencia (-20%):
    cada par, subtotal, 2x1, aviso «¡Agregado al carrito!» y total arriba en rojo.
    La tarjeta queda solo en chico, al lado del total. «Que siempre incite a pagar en transferencia». */
 (function () {
@@ -140,7 +141,7 @@
   var fmt = function (n) { return '$' + Math.round(n).toLocaleString('es-AR'); };
   var css = document.createElement('style');
   css.textContent = '.lx-tfh{display:none!important}' +
-    '.lx-tfm{color:' + ROJO + ';font-weight:700;white-space:nowrap}' +
+    '.lx-tfm{white-space:nowrap}' +
     '.lx-tfm small{display:block;font-size:11px;font-weight:500;color:#666;text-align:right}';
   (document.head || document.documentElement).appendChild(css);
 
@@ -175,7 +176,7 @@
       var tv = tr ? num(tr.textContent) : 0, cv = tt ? num(tt.textContent) : 0;
       var e = sc.nextElementSibling;
       if (!e || !e.classList.contains('lx-tf-top')) { e = document.createElement('div'); e.className = 'lx-tf-top'; e.style.margin = '6px 0 4px'; sc.parentNode.insertBefore(e, sc.nextSibling); }
-      var h = (tv > 0 && cv > tv) ? '<div style="display:flex;justify-content:space-between;color:' + ROJO + ';font-weight:800;font-size:17px"><span>Total con transferencia:</span><span>' + fmt(tv) + '</span></div><div style="text-align:right;font-size:13px;color:#666">O ' + fmt(cv) + ' con tarjeta</div>' : '';
+      var h = (tv > 0 && cv > tv) ? '<div style="display:flex;justify-content:space-between;font-weight:700;font-size:17px"><span>Total con transferencia:</span><span>' + fmt(tv) + '</span></div><div style="text-align:right;font-size:13px;color:#666">O ' + fmt(cv) + ' con tarjeta</div>' : '';
       if (e.innerHTML !== h) e.innerHTML = h;
     });
   }
