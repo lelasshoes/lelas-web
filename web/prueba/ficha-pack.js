@@ -170,7 +170,8 @@
     fd.append('add_to_cart', pid);
     if (v) { fd.append('variation[0]', v.option0); fd.append('variation[1]', v.option1); }
     fd.append('quantity', '1');
-    return fetch('/comprar/', { method: 'POST', body: fd, credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('carrito ' + r.status); });
+    return fetch('/comprar/', { method: 'POST', body: fd, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(function (r) { return r.json(); }).then(function (j) { if (!j || j.success === false) throw new Error('sin stock'); });
   }
   function clic(e) {
     var btn = e.target.closest && e.target.closest('form.js-product-form .js-addtocart');
@@ -186,12 +187,13 @@
     }
     err.textContent = '';
     boton('Agregando…'); btn.disabled = true;
-    var cadena = Promise.resolve();
+    var cadena = Promise.resolve(), conExtra = false;
     items.forEach(function (it) {
+      if (it.extra) conExtra = true;
       cadena = cadena.then(function () { return sumar(it.pid, it.v); });
-      if (it.extra) cadena = cadena.then(function () { return sumar(BOLSA).catch(function () {}); });
     });
     cadena.then(function () {
+      if (conExtra) sumar(BOLSA).catch(function () {}); /* la bolsa gratis va en paralelo con el par 1 */
       btn.disabled = false; boton('Agregar ' + n + ' pares');
       pasar = true; btn.click(); setTimeout(function () { pasar = false; }, 400);
     }).catch(function () {
