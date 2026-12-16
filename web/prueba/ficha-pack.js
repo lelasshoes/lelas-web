@@ -55,10 +55,13 @@
     if (ke) r.push({ k: ke, t: 'Envío gratis', ic: '🚚' });
     return r;
   }
+  /* el precio del par suelto (3.º/5.º) llega aparte: hasta tenerlo no se muestra un precio que podría estar mal */
+  function sabe(k) { return k % 2 === 0 || k === 1 || !!extras[PAG]; }
   function gancho() {
     var k = pares.length;
     if (k >= MAX) return '¡Llegaste al máximo de la promo! Tenés todos los premios.';
     var d = total(k + 1) - total(k), que = '';
+    if (!sabe(k + 1)) return 'Sumá un ' + ORD[k] + ' par con <b>40% OFF</b> + <b>bolsa de regalo</b>';
     if (k + 1 === 3) que = ' + <b>bolsa de regalo</b>';
     if (kEnvio() === k + 1) que += ' + <b>envío gratis</b>';
     return d <= 0 ? 'Sumá un ' + ORD[k] + ' par: <b>¡te sale GRATIS!</b>' + que
@@ -136,7 +139,7 @@
         + '<b>' + (q.m && q.color ? esc(nombre(q.m) + ' ' + q.color) : gratis ? 'Tu par GRATIS' : ORD[i] + ' par') + '</b>'
         + (ok ? '<span>Talle ' + esc(q.talle) + '</span>' : '<span class="falta">' + (q.color ? 'Elegí talle' : 'Tocá y elegilo') + '</span>') + '</div>';
     });
-    if (k < MAX) { var dd = total(k + 1) - total(k); h += '<button type="button" class="lx9-add" data-sumar="1"><i>+</i><b>Sumá otro par</b><small>' + (dd <= 0 ? 'GRATIS' : '+ ' + plata(dd)) + '</small></button>'; }
+    if (k < MAX) { var dd = total(k + 1) - total(k); h += '<button type="button" class="lx9-add" data-sumar="1"><i>+</i><b>Sumá otro par</b>' + (sabe(k + 1) ? '<small>' + (dd <= 0 ? 'GRATIS' : '+ ' + plata(dd)) + '</small>' : '') + '</button>'; }
     var FEST = { '2x1': '¡Ganaste el 2x1: tu 2.º par es GRATIS!', 'Bolsa': '¡Ganaste la bolsa de regalo!', 'Envío gratis': '¡Ganaste el envío gratis!' };
     h += '</div><div class="lx9-g' + (festejo ? ' fest' : '') + '">' + (festejo ? '<strong>🎉 ' + FEST[festejo.t] + '</strong>' : '') + gancho() + '</div>';
     festejo = null;
