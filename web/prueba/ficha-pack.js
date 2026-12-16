@@ -113,7 +113,7 @@
   }
   function datosFila(f) { return f.extra ? extras[f.m] : datos[f.m]; }
   function otroColor(slug, usados) {
-    var cs = datos[slug].colores;
+    var cs = (datos[slug] || datos[ruta[1]]).colores;
     for (var i = 0; i < cs.length; i++) if (usados.indexOf(cs[i]) < 0) return cs[i];
     return cs[0];
   }
@@ -140,10 +140,11 @@
     var xs = document.querySelector('.lx-pk-x'); if (!xs) return;
     var pr = precios(), ex = extras[ruta[1]] || {};
     var h = filas.map(function (f, i) {
-      var d = datosFila(f) || datos[f.m];
+      if (!datosFila(f)) { f.m = ruta[1]; }
+      var d = datosFila(f);
       var tag = f.extra ? '<span>' + plata(ex.precio) + ' + bolsa gratis</span>' : '<span>GRATIS con el 2x1</span>';
       return '<div class="lx-pk-f" data-i="' + i + '"><div class="lx-pk-fh">Par ' + (i + 2) + tag + '</div><div class="lx-pk-fs">'
-        + '<select data-k="m" aria-label="Modelo">' + opciones(PRODS.map(function (p) { return { v: p.slug, t: p.nombre }; }), f.m) + '</select>'
+        + '<select data-k="m" aria-label="Modelo">' + opciones(PRODS.filter(function (p) { return datos[p.slug] && (!f.extra || extras[p.slug]); }).map(function (p) { return { v: p.slug, t: p.nombre }; }), f.m) + '</select>'
         + '<select data-k="c" aria-label="Color">' + opciones(d.colores, f.color) + '</select>'
         + '<select data-k="t" aria-label="Talle">' + opciones(d.talles, f.talle, 'Talle') + '</select></div></div>';
     }).join('');
@@ -200,12 +201,17 @@
   }
   document.addEventListener('click', clic, true);
 
-  Promise.all(PRODS.map(function (p) {
-    var mio = p.slug === ruta[1] && document.querySelector('[data-variants]');
-    var pd = mio ? Promise.resolve(leer('data-variants="' + mio.getAttribute('data-variants').replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"')) : traer(p.slug);
-    return Promise.all([pd, traer(EXTRA[p.slug]).catch(function () { return null; })]).then(function (r) { datos[p.slug] = r[0]; extras[p.slug] = r[1]; });
-  })).then(function () {
-    if (!datos.ceci || !datos['birken-meli']) return;
-    var tries = 0, t = setInterval(function () { if (armar() || ++tries > 60) clearInterval(t); }, 250);
-  }).catch(function () {});
+  /* Arranca apenas está la ficha (datos de esta página + precio del par extra); el otro modelo se carga de fondo. */
+  var otro = PRODS[0].slug === ruta[1] ? PRODS[1].slug : PRODS[0].slug;
+  traer(otro).then(function (d) { datos[otro] = d; pintarFilas(); }).catch(function () {});
+  traer(EXTRA[otro]).then(function (d) { extras[otro] = d; pintarFilas(); }).catch(function () {});
+  var listoExtra = false;
+  traer(EXTRA[ruta[1]]).then(function (d) { extras[ruta[1]] = d; }).catch(function () {}).then(function () { listoExtra = true; });
+  var tries = 0, t = setInterval(function () {
+    if (++tries > 80) return clearInterval(t);
+    var mio = document.querySelector('[data-variants]');
+    if (!mio || !listoExtra) return;
+    if (!datos[ruta[1]]) datos[ruta[1]] = leer('data-variants="' + mio.getAttribute('data-variants').replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"');
+    if (armar()) clearInterval(t);
+  }, 150);
 })();
