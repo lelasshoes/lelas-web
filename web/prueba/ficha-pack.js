@@ -1,4 +1,5 @@
-/* Lelas - Ficha Ceci y Birken Meli: «Elegí tu pack» v4 COMPACTA 1 a 5 pares (VISTA PREVIA 16/12, sin publicar).
+/* Lelas - Ficha Ceci y Birken Meli: packs v5 EN UNA FILA estilo Bombas (VISTA PREVIA 16/12, sin publicar).
+   v5: fila «1 | 2 | 3 | 4 | 5» + resumen con ahorro + una línea por par de más; botón «Agregar N pares · $X». v4 (tarjetas en lista) → ficha-pack-v4-filas.js
    v1 rechazada («raro y confuso») → ficha-pack-v1-rechazada.js · v2 (1/2 pares, opciones adentro) → ficha-pack-v2-simple.js
    v3 (dueño: «más bundles, más sencillo y más pequeño»): filas finitas 1 / 2 / 3 / 4 pares, abajo del talle.
    Adentro del pack elegido, una línea chica por cada par de más: Ceci|Meli + 4 fotitos de color. Todos van en tu talle
@@ -36,34 +37,33 @@
   function traer(slug) { return fetch('/productos/' + slug + '/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(leer); }
 
   var css = ''
-    + '.lx-pk{margin:4px 0 12px}'
-    + '.lx-pk-t{font-size:13.5px;font-weight:700;color:#2B1A10;margin:0 0 6px}'
-    + '.lx-pk-o{position:relative;border:1.5px solid #E6DCD1;border-radius:10px;background:#fff;margin:0 0 6px}'
-    + '.lx-pk-o.on{border-color:#9F1620;background:#FFF7F5}'
-    + '.lx-pk-h{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;min-height:40px}'
-    + '.lx-pk-r{flex:0 0 15px;height:15px;border-radius:50%;border:2px solid #C9BBAE;background:#fff}'
-    + '.lx-pk-o.on .lx-pk-r{border-color:#9F1620;box-shadow:inset 0 0 0 2.5px #fff;background:#9F1620}'
-    + '.lx-pk-n{font-size:14px;font-weight:700;color:#2B1A10;white-space:nowrap}'
-    + '.lx-pk-s{flex:1;min-width:0;font-size:11.5px;color:#6B5B50;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
-    + '.lx-pk-s b{color:#9F1620}'
-    + '.lx-pk-p{text-align:right;white-space:nowrap;line-height:1.1}'
-    + '.lx-pk-p b{font-size:14.5px;font-weight:800;color:#2B1A10}'
-    + '.lx-pk-p s{display:block;font-size:10.5px;color:#9a8f88}'
-    + '.lx-pk-b{position:absolute;top:-8px;right:10px;background:#9F1620;color:#fff;font-size:9px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px}'
-    + '.lx-pk-in{display:none;padding:0 10px 8px}'
-    + '.lx-pk-o.on .lx-pk-in{display:block}'
-    + '.lx-pk-f{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px dashed #EBD9D2;padding:6px 0 0;margin:0 0 4px}'
-    + '.lx-pk-fl{font-size:11.5px;font-weight:700;color:#2B1A10;width:22px}'
-    + '.lx-pk-m{display:inline-flex;background:#F1E9E2;border-radius:999px;padding:2px}'
-    + '.lx-pk-m button{border:0;background:transparent;font:inherit;font-size:11px;font-weight:600;color:#6B5B50;padding:3px 8px;border-radius:999px;cursor:pointer;line-height:1.3}'
-    + '.lx-pk-m button.on{background:#fff;color:#2B1A10;box-shadow:0 1px 2px rgba(0,0,0,.12)}'
+    + '.lx-pk{margin:6px 0 14px}'
+    + '.lx-pk-hd{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 8px}'
+    + '.lx-pk-t{font-size:14px;font-weight:600;color:#2B1A10;margin:0}'
+    + '.lx-pk-ah{font-size:12px;font-weight:600;color:#9F1620}'
+    + '.lx-pk-row{display:flex;background:#F4EFEA;border-radius:12px;padding:3px;gap:2px}'
+    + '.lx-pk-o{flex:1;border:0;background:transparent;border-radius:9px;padding:7px 0 6px;cursor:pointer;font:inherit;color:#6B5B50;text-align:center;line-height:1.15;min-width:0}'
+    + '.lx-pk-o b{display:block;font-size:16px;font-weight:700;color:inherit}'
+    + '.lx-pk-o small{display:block;font-size:9.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}'
+    + '.lx-pk-o.on{background:#fff;color:#2B1A10;box-shadow:0 1px 3px rgba(43,26,16,.14)}'
+    + '.lx-pk-o.on small{color:#9F1620}'
+    + '.lx-pk-res{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px;font-size:13px;color:#6B5B50}'
+    + '.lx-pk-res b{font-size:17px;font-weight:700;color:#2B1A10}'
+    + '.lx-pk-res s{font-size:12px;color:#A3968C}'
+    + '.lx-pk-in{margin:6px 0 0}'
+    + '.lx-pk-in:empty{display:none}'
+    + '.lx-pk-f{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid #EFE7E0;padding:7px 0 0;margin:0 0 6px}'
+    + '.lx-pk-fl{font-size:12px;font-weight:600;color:#2B1A10;width:24px}'
+    + '.lx-pk-m{display:inline-flex;background:#F4EFEA;border-radius:999px;padding:2px}'
+    + '.lx-pk-m button{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:500;color:#6B5B50;padding:4px 10px;border-radius:999px;cursor:pointer;line-height:1.3}'
+    + '.lx-pk-m button.on{background:#fff;color:#2B1A10;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}'
     + '.lx-pk-c{display:flex;gap:4px;margin-left:auto}'
-    + '.lx-pk-c button{width:32px;height:32px;border:1.5px solid transparent;border-radius:7px;background:#F5F2EE;padding:0;cursor:pointer;overflow:hidden}'
+    + '.lx-pk-c button{width:34px;height:34px;border:1.5px solid #EFE7E0;border-radius:8px;background:#F5F2EE;padding:0;cursor:pointer;overflow:hidden}'
     + '.lx-pk-c button img{width:100%;height:100%;object-fit:cover;display:block}'
-    + '.lx-pk-c button.on{border:2px solid #9F1620}'
+    + '.lx-pk-c button.on{border:2px solid #2B1A10}'
     + '.lx-pk-c button[disabled]{opacity:.3}'
-    + '.lx-pk-f select{height:26px;border:1px solid #E2D6C8;border-radius:6px;background:#fff;font:inherit;font-size:11.5px;color:#111;padding:0 2px}'
-    + '.lx-pk-tl{font-size:11px;color:#6B5B50;margin:2px 0 0}.lx-pk-tl a{color:#9F1620;text-decoration:underline;cursor:pointer;margin-left:4px}'
+    + '.lx-pk-f select{height:28px;border:1px solid #E2D6C8;border-radius:6px;background:#fff;font:inherit;font-size:12px;color:#111;padding:0 2px}'
+    + '.lx-pk-tl{font-size:11.5px;color:#6B5B50;margin:2px 0 0}.lx-pk-tl a{color:#2B1A10;text-decoration:underline;cursor:pointer;margin-left:4px}'
     + '.lx-pk-e{font-size:12px;color:#B4121B;margin:4px 0 0}.lx-pk-e:empty{display:none}'
     + 'body.lx-pk-on .lx2-how{display:none!important}';
 
@@ -74,11 +74,11 @@
   function precios() {
     var p = datos[ruta[1]].precio, pe = (extras[ruta[1]] || {}).precio;
     return [
-      { k: 1, b: p },
-      { k: 2, b: p, s: p * 2, sub: '<b>2x1</b>', badge: 'MÁS ELEGIDO' },
-      pe ? { k: 3, b: p + pe, s: p * 3, sub: '2x1 + 3.º a <b>' + plata(pe) + '</b> + bolsa' } : null,
-      { k: 4, b: p * 2, s: p * 4, sub: '<b>Doble 2x1</b>' },
-      pe ? { k: 5, b: p * 2 + pe, s: p * 5, sub: 'Doble 2x1 + 5.º a <b>' + plata(pe) + '</b>', badge: 'ENVÍO GRATIS' } : null
+      { k: 1, b: p, cap: '' },
+      { k: 2, b: p, s: p * 2, cap: '2x1' },
+      pe ? { k: 3, b: p + pe, s: p * 3, cap: '+ bolsa' } : null,
+      { k: 4, b: p * 2, s: p * 4, cap: '2x1 doble' },
+      pe ? { k: 5, b: p * 2 + pe, s: p * 5, cap: 'envío gratis' } : null
     ].filter(Boolean);
   }
   function datosFila(f) { return f.extra ? extras[f.m] : datos[f.m]; }
@@ -98,7 +98,7 @@
   }
   function pintar() {
     [].forEach.call(document.querySelectorAll('.lx-pk-in'), function (x) { x.innerHTML = ''; });
-    var in2 = document.querySelector('.lx-pk-o.on .lx-pk-in'); if (!in2 || n < 2) return;
+    var in2 = document.querySelector('.lx-pk-in'); resumen(); if (!in2 || n < 2) return;
     var p1 = par1();
     filas.forEach(function (f) { if (!f.tocado) f.talle = p1.elegido ? p1.talle : ''; });
     var h = filas.map(function (f, i) {
@@ -123,16 +123,14 @@
     armado = true;
     var st = document.createElement('style'); st.id = 'lx-pk-css'; st.textContent = css; document.head.appendChild(st);
     var box = document.createElement('div'); box.className = 'lx-pk';
-    box.innerHTML = '<p class="lx-pk-t">Elegí tu pack</p>' + precios().map(function (o) {
-      return '<div class="lx-pk-o" data-n="' + o.k + '">' + (o.badge ? '<span class="lx-pk-b">' + o.badge + '</span>' : '')
-        + '<div class="lx-pk-h"><span class="lx-pk-r"></span><span class="lx-pk-n">' + o.k + (o.k === 1 ? ' par' : ' pares') + '</span>'
-        + '<span class="lx-pk-s">' + (o.sub || '') + '</span>'
-        + '<span class="lx-pk-p"><b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s>' : '') + '</span></div><div class="lx-pk-in"></div></div>';
-    }).join('');
+    box.innerHTML = '<div class="lx-pk-hd"><p class="lx-pk-t">¿Cuántos pares?</p><span class="lx-pk-ah"></span></div>'
+      + '<div class="lx-pk-row" role="radiogroup" aria-label="Cantidad de pares">' + precios().map(function (o) {
+        return '<button type="button" role="radio" class="lx-pk-o" data-n="' + o.k + '"><b>' + o.k + '</b><small>' + (o.cap || (o.k === 1 ? 'par' : '&nbsp;')) + '</small></button>';
+      }).join('') + '</div><div class="lx-pk-res"></div><div class="lx-pk-in"></div>';
     acc.parentNode.insertBefore(box, acc);
     box.addEventListener('click', function (e) {
       var b, f;
-      if ((b = e.target.closest('.lx-pk-h'))) return elegir(+b.parentNode.getAttribute('data-n'));
+      if ((b = e.target.closest('.lx-pk-o'))) return elegir(+b.getAttribute('data-n'));
       if (e.target.closest('[data-tl]')) { verTalles = true; return pintar(); }
       f = e.target.closest('.lx-pk-f'); if (!f) return;
       f = filas[+f.getAttribute('data-i')];
@@ -155,10 +153,16 @@
     var t = txt || b.getAttribute('data-lx-orig');
     b.value = t; b.setAttribute('data-add-to-cart-label', t);
   }
-  function etiqueta() { return n > 1 ? 'Agregar ' + n + ' pares' : null; }
+  function actual() { return precios().filter(function (o) { return o.k === n; })[0]; }
+  function resumen() {
+    var o = actual(), r = document.querySelector('.lx-pk-res'), ah = document.querySelector('.lx-pk-ah'); if (!o || !r) return;
+    r.innerHTML = '<span>' + n + (n === 1 ? ' par' : ' pares') + '</span><b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s>' : '');
+    ah.textContent = o.s ? 'Ahorrás ' + plata(o.s - o.b) : '';
+  }
+  function etiqueta() { var o = actual(); return 'Agregar ' + (n > 1 ? n + ' pares' : 'al carrito') + (o ? ' · ' + plata(o.b) : ''); }
   function elegir(k) {
     n = k;
-    [].forEach.call(document.querySelectorAll('.lx-pk-o'), function (o) { o.classList.toggle('on', +o.getAttribute('data-n') === k); });
+    [].forEach.call(document.querySelectorAll('.lx-pk-o'), function (o) { var on = +o.getAttribute('data-n') === k; o.classList.toggle('on', on); o.setAttribute('aria-checked', on); });
     crearFilas(); pintar(); boton(etiqueta());
   }
 
