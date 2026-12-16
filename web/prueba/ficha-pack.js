@@ -16,7 +16,8 @@
   var BOLSA = '386014477';
   var ORDEN = ['Negro', 'Beige', 'Verde', 'Marrón'];
   var FOTOS = 'https://cdn.jsdelivr.net/gh/lelasshoes/lelas-web@58ccf0505351b431fe4b5642f2f7fdf6a7edbb0e/web/colores/';
-  var ORD = ['1.er', '2.º', '3.er'];
+  var ORD = ['1.er', '2.º', '3.er', '4.º', '5.º'];
+  var ENVIO_GRATIS = 150000; /* envío gratis desde este total (el de Tiendanube); si cambia, cambiar acá */
   var datos = {}, extras = {}, n = 2, pares = [], abierto = 0, pasar = false, armado = false, box = null, aviso = '';
 
   function plata(x) { return '$' + Math.round(x).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
@@ -54,6 +55,8 @@
     + '.lx7-im{display:flex;flex:0 0 auto}.lx7-im img{width:38px;height:38px;object-fit:cover;border-radius:8px;border:2px solid #fff;background:#F6F2EE;margin-left:-16px}.lx7-im img:first-child{margin-left:0}'
     + '.lx7-x{flex:1;line-height:1.2}.lx7-x b{font-size:16px;display:block}.lx7-x small{font-size:12.5px;color:' + R + ';font-weight:600}'
     + '.lx7-pr{text-align:right;line-height:1.15}.lx7-pr b{font-size:17px}.lx7-pr s{display:block;font-size:11.5px;color:#A89A90}'
+    + '.lx7-mas{width:30px;height:38px;margin-left:-10px;border-radius:8px;border:2px solid #fff;background:#EFE7E0;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}'
+    + '.lx7-x small.lx7-g{display:block;color:#2E7D32}.lx7-x small{display:block}'
     + '.lx7-tag{position:absolute;top:-10px;right:12px;background:' + R + ';color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}'
     + '.lx7-ok{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid ' + L + ';border-radius:14px;padding:8px 12px 8px 8px;margin:0 0 8px;background:#fff}'
     + '.lx7-ok img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#F6F2EE;flex:0 0 48px}'
@@ -76,7 +79,7 @@
     + '.lx7-tot b{font-size:19px}.lx7-tot s{font-size:12.5px;color:#A89A90}.lx7-tot em{font-style:normal;margin-left:auto;background:' + R + ';color:#fff;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px}'
     + '.lx7-e{font-size:13px;font-weight:600;color:' + R + ';margin:8px 0 0}.lx7-e:empty{display:none}';
 
-  function esExtra(i) { return n === 3 && i === 2; }
+  function esExtra(i) { return (n === 3 || n === 5) && i === n - 1; } /* 3.º y 5.º par = «par extra» 40% OFF */
   function base(slug, i) { return esExtra(i) ? extras[slug] : datos[slug]; }
   function variante(p, i) { var d = p.m && base(p.m, i); return d && p.color && p.talle ? d.v[p.color + '|' + p.talle] : null; }
   function completo(p, i) { var v = variante(p, i); return !!(v && v.available); }
@@ -87,8 +90,14 @@
     return [
       { k: 1, b: p, txt: '' },
       { k: 2, b: p, s: p * 2, txt: 'Pagás solo 1', tag: 'LA MÁS ELEGIDA' },
-      pe ? { k: 3, b: p + pe, s: p * 3, txt: '+ bolsa de regalo' } : null
-    ].filter(Boolean);
+      pe ? { k: 3, b: p + pe, s: p * 3, txt: '+ bolsa de regalo' } : null,
+      { k: 4, b: p * 2, s: p * 4, txt: 'Pagás solo 2' },
+      pe ? { k: 5, b: p * 2 + pe, s: p * 5, txt: 'Pagás 2 + el 5.º con 40% OFF + bolsa' } : null
+    ].filter(Boolean).map(function (o) {
+      /* el envío gratis se calcula solo con el precio del momento: aparece en la primera opción que lo alcanza y las siguientes */
+      if (o.b >= ENVIO_GRATIS) { o.gratis = true; if (!o.tag) o.tag = 'ENVÍO GRATIS'; }
+      return o;
+    });
   }
   function fotoPar(i) {
     var p = pares[i] || {};
@@ -99,16 +108,16 @@
   function pintar() {
     if (!box) return;
     var h = '<p class="lx7-t">1. Elegí tu promo</p>' + opciones().map(function (o) {
-      var ims = ''; for (var i = 0; i < o.k; i++) ims += '<img src="' + fotoPar(i) + '" alt="">';
+      var ims = ''; for (var i = 0; i < Math.min(o.k, 3); i++) ims += '<img src="' + fotoPar(i) + '" alt="">'; if (o.k > 3) ims += '<span class="lx7-mas">+' + (o.k - 3) + '</span>';
       return '<button type="button" class="lx7-o' + (o.k === n ? ' on' : '') + '" data-n="' + o.k + '" role="radio" aria-checked="' + (o.k === n) + '">'
         + (o.tag ? '<span class="lx7-tag">' + o.tag + '</span>' : '') + '<span class="lx7-r"></span><span class="lx7-im">' + ims + '</span>'
-        + '<span class="lx7-x"><b>' + o.k + (o.k === 1 ? ' par' : ' pares') + '</b>' + (o.txt ? '<small>' + o.txt + '</small>' : '') + '</span>'
+        + '<span class="lx7-x"><b>' + o.k + (o.k === 1 ? ' par' : ' pares') + '</b>' + (o.txt ? '<small>' + o.txt + '</small>' : '') + (o.gratis ? '<small class="lx7-g">🚚 Envío gratis</small>' : '') + '</span>'
         + '<span class="lx7-pr"><b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s>' : '') + '</span></button>';
     }).join('');
     h += '<p class="lx7-t" style="margin-top:14px">2. ' + (n === 1 ? 'Elegí tu par' : 'Elegí cada par <span>(podés mezclar modelo, color y talle)</span>') + '</p>';
     for (var i = 0; i < n; i++) h += i === abierto ? cajaAbierta(i) : renglon(i);
     var o = opciones().filter(function (x) { return x.k === n; })[0];
-    h += '<div class="lx7-tot">Total <b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s><em>Ahorrás ' + plata(o.s - o.b) + '</em>' : '') + '</div>'
+    h += '<div class="lx7-tot">Total <b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s><em>Ahorrás ' + plata(o.s - o.b) + '</em>' : '') + (o.gratis ? '<span style="flex-basis:100%;font-size:13px;font-weight:600;color:#2E7D32">🚚 Con envío gratis</span>' : '') + '</div>'
       + '<p class="lx7-e">' + esc(aviso) + '</p>';
     box.innerHTML = h;
     boton();
