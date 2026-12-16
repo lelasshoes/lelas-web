@@ -1,4 +1,5 @@
-/* 16/12 v2: el dueño no quiere franjas rojas; solo «Total con transferencia» en el pago.
+/* 16/12 v3: total con transferencia en rojo; cartel tranqui en ficha «🔥 20% OFF con transferencia».
+   16/12 v2: el dueño no quiere franjas rojas; solo «Total con transferencia» en el pago.
    16/12 VISTA PREVIA (no publicado): 20% por transferencia «wow».
    1) Ficha Ceci/Meli: franja roja grande arriba del precio.
    2) Carrito: franja roja arriba de los totales.
@@ -17,7 +18,7 @@
     '.lxw-band .lxw-pct{float:right;background:#fff;color:' + ROJO + ';font-weight:900;font-size:18px;border-radius:8px;padding:4px 8px;margin:-2px 0 0 10px}' +
     '@keyframes lxwPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}' +
     'html.lxw-ck tr:has(> td > span[test-id=cart-total-price]){display:none!important}' +
-    'tr.lxw-tt td{font-size:inherit;font-weight:700!important;padding-top:8px!important}' +
+    'tr.lxw-tt td{font-size:inherit;font-weight:700!important;color:' + ROJO + '!important;padding-top:8px!important}' +
     'tr.lxw-tc td,tr.lxw-te td{font-size:13px!important;font-weight:400!important;color:#666!important;padding-top:2px!important}';
   (document.head || document.documentElement).appendChild(css);
 
@@ -80,7 +81,11 @@
   }
 
   var tm;
-  function correr() { try { pago(); } catch (e) {} }
+  function cartelito() {
+    var b = document.querySelector('#lx-sd20 span'); if (!b) return;
+    var t = '🔥 20% OFF con transferencia'; if (b.textContent !== t) b.textContent = t;
+  }
+  function correr() { try { pago(); } catch (e) {} try { cartelito(); } catch (e) {} }
   correr();
   new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(correr, 120); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
