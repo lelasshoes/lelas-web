@@ -1,4 +1,4 @@
-/* 16/12 (dueño): descuento por transferencia pasa de 10% a 20%. */
+/* 16/12 (dueño): descuento por transferencia pasa de 10% a 20%. 16/12 tarde: «Total con transferencia» en rojo también en el último paso del pago + cartel chico en ficha. */
 
 /* 14/12 (dueño): carrito y checkout muestran PRIMERO el total por transferencia, mismo diseño y lugar de Tiendanube. */
 (function () {
@@ -7,6 +7,8 @@
   css.textContent = '.lx-tf-hide{display:none!important}' +
     'html.lx-ck-on .summary-container .summary-total:not(.lx-ck-b){display:none!important}' +
     'html.lx-ck-on tr:has(> td > span[test-id=cart-total-price]){display:none!important}' +
+    'tr.lx-ck-total td{color:#c8102e!important;font-weight:700!important}' +
+    'tr.lx-ck-det td{font-size:13px!important;font-weight:400!important;padding-top:2px!important;color:#666!important}' +
     'tr.lx-ck-card td{font-size:13px!important;font-weight:400!important;padding-top:2px!important;color:#666!important}';
   (document.head || document.documentElement).appendChild(css);
   var num = function (t) { return +String(t || '').replace(/[^\d,]/g, '').replace(',', '.'); };
@@ -35,18 +37,19 @@
 
   function limpiarCheckout() {
     document.documentElement.classList.remove('lx-ck-on');
-    [].forEach.call(document.querySelectorAll('.lx-ck-b, .lx-ck-total, .lx-ck-card'), function (e) { e.parentNode && e.parentNode.removeChild(e); });
+    [].forEach.call(document.querySelectorAll('.lx-ck-b, .lx-ck-total, .lx-ck-det, .lx-ck-card'), function (e) { e.parentNode && e.parentNode.removeChild(e); });
   }
   function checkout() {
-    if (!/\/checkout\/v3\/start\//.test(location.pathname)) { limpiarCheckout(); return; }
+    if (!/\/checkout\/v3\/(start|next)\//.test(location.pathname)) { limpiarCheckout(); return; }
     var tot = document.querySelector('span[test-id=cart-total-price]'); if (!tot) { limpiarCheckout(); return; }
-    var tabla = tot.closest('.summary-details') || tot.closest('.summary') || tot.closest('table'); if (!tabla) return;
-    var sub = 0, desc = 0, pago = 0;
+    var tabla = tot.closest('.table-subtotal') || tot.closest('.summary-details') || tot.closest('.summary') || tot.closest('table'); if (!tabla) return;
+    var sub = 0, desc = 0, pago = 0, envio = 0;
     [].forEach.call(tabla.querySelectorAll('tr'), function (r) {
-      if (r.classList.contains('lx-ck-total') || r.classList.contains('lx-ck-card')) return;
+      if (/lx-ck-/.test(r.className)) return;
       var t = r.textContent.replace(/\s+/g, ' ');
       if (/transferencia|medio de pago|descuento por pago/i.test(t)) { pago = 1; return; }
       if (/^\s*Subtotal/i.test(t)) sub = num(t.replace(/^[^$]*/, ''));
+      else if (/Costo de env/i.test(t)) envio = /gratis/i.test(t) ? 0 : num(t.replace(/^[^$]*/, ''));
       else if (/-\s*\$/.test(t) && !/Total/.test(t)) desc += num(t.replace(/^[^$]*/, ''));
     });
     var v = num(tot.textContent), prod = sub - desc;
@@ -61,9 +64,9 @@
     });
     [].forEach.call(document.querySelectorAll('span[test-id=cart-total-price]'), function (s) {
       var row = s.closest('tr'); if (!row) return;
-      var b0 = row.previousElementSibling, a = b0 && b0.classList.contains('lx-ck-card') ? b0.previousElementSibling : null;
-      if (!a || !a.classList.contains('lx-ck-total')) {
-        [].forEach.call(row.parentNode.querySelectorAll('.lx-ck-total, .lx-ck-card'), function (e) { e.parentNode.removeChild(e); });
+      var cr0 = row.previousElementSibling, a = row.parentNode.querySelector('.lx-ck-total');
+      if (!a || !cr0 || !cr0.classList.contains('lx-ck-card')) {
+        [].forEach.call(row.parentNode.querySelectorAll('.lx-ck-total, .lx-ck-det, .lx-ck-card'), function (e) { e.parentNode.removeChild(e); });
         a = document.createElement('tr'); a.className = 'lx-ck-total';
         a.innerHTML = '<td class="p-top-half table-price">Total con transferencia</td><td class="text-right p-top-half text-semi-bold"><span></span></td>';
         row.parentNode.insertBefore(a, row);
@@ -72,7 +75,13 @@
         row.parentNode.insertBefore(b, row);
       }
       var sp = a.querySelector('span'); if (sp.textContent !== tv) sp.textContent = tv;
-      var cd = a.nextElementSibling.children[1]; if (cd.textContent !== cv) cd.textContent = cv;
+      var cr = row.previousElementSibling, cd = cr.children[1]; if (cd.textContent !== cv) cd.textContent = cv;
+      var det = row.parentNode.querySelector('.lx-ck-det');
+      if (/\/next\//.test(location.pathname)) {
+        if (!det) { det = document.createElement('tr'); det.className = 'lx-ck-det'; det.innerHTML = '<td colspan="2"></td>'; row.parentNode.insertBefore(det, cr); }
+        var f0 = function (n) { return '$' + Math.round(n).toLocaleString('es-AR'); };
+        var dt = 'Productos ' + f0(prod * 0.8) + (envio ? ' + envío ' + f0(envio) : ' · envío gratis'); if (det.firstChild.textContent !== dt) det.firstChild.textContent = dt;
+      } else if (det) det.parentNode.removeChild(det);
     });
   }
 
@@ -81,27 +90,26 @@
   function arrancar() {
     correr();
     new MutationObserver(function (m) {
-      for (var i = 0; i < m.length; i++) { var n = m[i].target; if (n && n.closest && n.closest('.lx-sw-row,.lx-sw-info,.lx-ck-b,.lx-ck-total,.lx-ck-card')) continue; clearTimeout(t); t = setTimeout(correr, 80); return; }
+      for (var i = 0; i < m.length; i++) { var n = m[i].target; if (n && n.closest && n.closest('.lx-sw-row,.lx-sw-info,.lx-ck-b,.lx-ck-total,.lx-ck-det,.lx-ck-card')) continue; clearTimeout(t); t = setTimeout(correr, 80); return; }
     }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-component-value', 'data-priceraw-without-shipping'] });
   }
   if (document.body) arrancar(); else document.addEventListener('DOMContentLoaded', arrancar);
 })();
 
-/* 16/12 (dueño, vista previa aprobada): cartel «SÚPER DESCUENTO 20% OFF» arriba del precio por transferencia en la ficha. */
+/* 16/12 (dueño): cartel chico «🔥 20% OFF con transferencia» arriba del precio VISIBLE de la ficha (antes caía en una copia oculta). */
 (function () {
   function poner() {
-    var t = document.querySelector('.lx2-two');
-    if (!t) return false;
-    if (document.getElementById('lx-sd20')) return true;
-    var b = document.createElement('div');
-    b.id = 'lx-sd20';
-    b.style.margin = '0 0 8px';
-    b.innerHTML = '<span style="display:inline-block;white-space:nowrap;background:#c8102e;color:#fff;font-weight:800;font-size:13px;line-height:1.2;padding:5px 10px;border-radius:4px">🔥 SÚPER DESCUENTO 20% OFF</span>';
-    t.parentNode.insertBefore(b, t);
-    return true;
+    var v = [].filter.call(document.querySelectorAll('.lx2-two'), function (e) { return e.offsetParent !== null; })[0];
+    if (!v) return;
+    var b = document.getElementById('lx-sd20');
+    if (!b) {
+      b = document.createElement('div'); b.id = 'lx-sd20'; b.style.margin = '0 0 8px';
+      b.innerHTML = '<span style="display:inline-block;white-space:nowrap;background:#c8102e;color:#fff;font-weight:800;font-size:13px;line-height:1.2;padding:5px 10px;border-radius:4px">🔥 20% OFF con transferencia</span>';
+    }
+    if (b.nextElementSibling !== v) v.parentNode.insertBefore(b, v);
   }
   var n = 0;
-  (function intento() { if (!poner() && ++n < 60) setTimeout(intento, 250); })();
+  (function intento() { try { poner(); } catch (e) {} if (++n < 80) setTimeout(intento, 250); })();
 })();
 
 /* 16/12: textos viejos de otras etiquetas (ficha y ayuda) que decían 10% por transferencia → 20%. */
