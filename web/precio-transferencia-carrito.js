@@ -1,3 +1,4 @@
+/* 16/12 (dueño): descuento por transferencia pasa de 10% a 20%. */
 
 /* 14/12 (dueño): carrito y checkout muestran PRIMERO el total por transferencia, mismo diseño y lugar de Tiendanube. */
 (function () {
@@ -51,7 +52,7 @@
     var v = num(tot.textContent), prod = sub - desc;
     if (pago) { limpiarCheckout(); return; }
     if (!(v > 0 && prod > 0 && prod <= v + 1)) { limpiarCheckout(); return; }
-    var tv = fmt(Math.round((v - prod * 0.1) * 100) / 100), cv = fmt(v);
+    var tv = fmt(Math.round((v - prod * 0.2) * 100) / 100), cv = fmt(v);
     document.documentElement.classList.add('lx-ck-on');
     [].forEach.call(document.querySelectorAll('.summary-container .summary-total:not(.lx-ck-b)'), function (b) {
       var n = b.nextElementSibling;
