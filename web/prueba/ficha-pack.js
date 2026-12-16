@@ -31,7 +31,7 @@
   }
 
   var css = ''
-    + '.lx-pk{margin:4px 0 18px}'
+    + '.lx-pk{margin:6px 0 14px}'
     + '.lx-pk-t{font-size:15px;font-weight:700;color:#2B1A10;margin:0 0 8px}'
     + '.lx-pk-o{position:relative;border:1.5px solid #E6DCD1;border-radius:12px;background:#fff;margin:0 0 10px;box-shadow:0 1px 3px rgba(43,26,16,.06)}'
     + '.lx-pk-o.on{border:2px solid #9F1620;background:#FFF7F5}'
@@ -86,7 +86,7 @@
   }
 
   function armar() {
-    var form = document.querySelector('form.js-product-form'), vari = form && form.querySelector('.js-product-variants');
+    var form = document.querySelector('form.js-product-form'), vari = form && form.querySelector('.product-actions');
     if (!vari || armado) return !!armado;
     armado = true;
     var st = document.createElement('style'); st.id = 'lx-pk-css'; st.textContent = css; document.head.appendChild(st);
