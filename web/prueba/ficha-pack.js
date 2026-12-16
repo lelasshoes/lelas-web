@@ -65,7 +65,7 @@
     var p = datos[ruta[1]].precio, ex = extras[ruta[1]] || {};
     var pe = ex.precio || 0, ae = ex.antes || p;
     return {
-      1: { b: p, s: null, sub: 'Un par' },
+      1: { b: p, s: null, sub: '' },
       2: { b: p, s: p * 2, sub: 'Llevás 2, <b>pagás 1</b> · combiná Ceci y Meli', badge: 'MÁS ELEGIDO' },
       3: pe ? { b: p + pe, s: p * 3, sub: '2x1 + el 3.º a <b>' + plata(pe) + '</b> · bolsa de regalo gratis', badge: 'AHORRÁS ' + plata(p * 3 - p - pe), gr: 1 } : null
     };
@@ -83,7 +83,7 @@
       var o = pr[k]; if (!o) return;
       h += '<div class="lx-pk-o' + (k === n ? ' on' : '') + '" data-n="' + k + '" role="radio" tabindex="0">'
         + (o.badge ? '<span class="lx-pk-b' + (o.gr ? ' gr' : '') + '">' + o.badge + '</span>' : '')
-        + '<span class="lx-pk-r"></span><div class="lx-pk-i"><div class="lx-pk-n">' + k + (k === 1 ? ' par' : ' pares') + '</div><div class="lx-pk-s">' + o.sub + '</div></div>'
+        + '<span class="lx-pk-r"></span><div class="lx-pk-i"><div class="lx-pk-n">' + k + (k === 1 ? ' par' : ' pares') + '</div>' + (o.sub ? '<div class="lx-pk-s">' + o.sub + '</div>' : '') + '</div>'
         + '<div class="lx-pk-p"><b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s>' : '') + '</div></div>';
     });
     box.innerHTML = h;
@@ -121,7 +121,7 @@
     var p1 = par1(), usados = [p1.color];
     var prev = filas; filas = [];
     for (var i = 0; i < n - 1; i++) {
-      var f = prev[i] || { m: ruta[1], color: null, talle: p1.talle, tocado: false };
+      var f = prev[i] || { m: ruta[1], color: null, talle: p1.elegido ? p1.talle : '', tocado: false };
       f.extra = (i === 1);
       if (!f.color || (!prev[i] && usados.indexOf(f.color) >= 0)) f.color = otroColor(f.m, usados);
       usados.push(f.color);
@@ -130,11 +130,11 @@
   }
   function sincronizar() {
     var p1 = par1();
-    filas.forEach(function (f) { if (!f.tocado) f.talle = p1.talle; });
+    filas.forEach(function (f) { if (!f.tocado) f.talle = p1.elegido ? p1.talle : ''; });
     pintarFilas();
   }
-  function opciones(lista, actual) {
-    return lista.map(function (o) { var v = o.v || o, t = o.t || o; return '<option value="' + esc(v) + '"' + (v === actual ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('');
+  function opciones(lista, actual, vacio) {
+    return (vacio && !actual ? '<option value="" selected disabled>' + vacio + '</option>' : '') + lista.map(function (o) { var v = o.v || o, t = o.t || o; return '<option value="' + esc(v) + '"' + (v === actual ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('');
   }
   function pintarFilas() {
     var xs = document.querySelector('.lx-pk-x'); if (!xs) return;
@@ -145,7 +145,7 @@
       return '<div class="lx-pk-f" data-i="' + i + '"><div class="lx-pk-fh">Par ' + (i + 2) + tag + '</div><div class="lx-pk-fs">'
         + '<select data-k="m" aria-label="Modelo">' + opciones(PRODS.map(function (p) { return { v: p.slug, t: p.nombre }; }), f.m) + '</select>'
         + '<select data-k="c" aria-label="Color">' + opciones(d.colores, f.color) + '</select>'
-        + '<select data-k="t" aria-label="Talle">' + opciones(d.talles, f.talle) + '</select></div></div>';
+        + '<select data-k="t" aria-label="Talle">' + opciones(d.talles, f.talle, 'Talle') + '</select></div></div>';
     }).join('');
     var err = xs.querySelector('.lx-pk-e'), msg = err ? err.textContent : '';
     xs.innerHTML = h + '<p class="lx-pk-e">' + esc(msg) + '</p>';
@@ -161,7 +161,7 @@
     [].forEach.call(document.querySelectorAll('.lx-pk-o'), function (o) { var on = +o.getAttribute('data-n') === k; o.classList.toggle('on', on); o.setAttribute('aria-checked', on); });
     document.body.classList.toggle('lx-pk-varios', k > 1);
     crearFilas(); pintarFilas();
-    boton(k > 1 ? 'Agregar ' + k + ' pares al carrito' : null);
+    boton(k > 1 ? 'Agregar ' + k + ' pares' : null);
   }
 
   function sumar(pid, v) {
@@ -179,6 +179,7 @@
     var err = document.querySelector('.lx-pk-e'), items = [];
     for (var i = 0; i < filas.length; i++) {
       var f = filas[i], d = datosFila(f), v = d && d.v[f.color + '|' + f.talle];
+      if (!f.talle) { err.textContent = 'Elegí el talle del par ' + (i + 2); return; }
       if (!v || !v.available) { err.textContent = 'Par ' + (i + 2) + ': no hay ' + f.talle + ' en ' + f.color + '. Probá otro color.'; return; }
       items.push({ pid: d.id, v: v, extra: f.extra });
     }
@@ -190,10 +191,10 @@
       if (it.extra) cadena = cadena.then(function () { return sumar(BOLSA).catch(function () {}); });
     });
     cadena.then(function () {
-      btn.disabled = false; boton('Agregar ' + n + ' pares al carrito');
+      btn.disabled = false; boton('Agregar ' + n + ' pares');
       pasar = true; btn.click(); setTimeout(function () { pasar = false; }, 400);
     }).catch(function () {
-      btn.disabled = false; boton('Agregar ' + n + ' pares al carrito');
+      btn.disabled = false; boton('Agregar ' + n + ' pares');
       err.textContent = 'No se pudo agregar. Probá de nuevo.';
     });
   }
