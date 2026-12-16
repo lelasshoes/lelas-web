@@ -50,7 +50,12 @@
     + '.mqD-col{margin:4px 0 14px}.mqD-col p{font-size:14px;font-weight:600;margin:0 0 6px}'
     + '.mqD-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}'
     + '.mqD-g div{border:1.5px solid ' + L + ';border-radius:10px;overflow:hidden;text-align:center;font-size:11.5px;padding-bottom:4px;background:#F6F2EE}'
-    + '.mqD-g div.on{border:2.5px solid ' + M + '}.mqD-g img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:3px}';
+    + '.mqD-g div.on{border:2.5px solid ' + M + '}.mqD-g img{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin-bottom:3px}'
+    /* E: los colores de TODOS los pares en el mismo lugar (se oculta el color de arriba) */
+    + 'body.mqE .js-color-variants-container{display:none!important}'
+    + '.mqE-pa{display:flex;align-items:center;gap:8px;margin:0 0 8px}'
+    + '.mqE-pa>b{flex:0 0 48px;font-size:13px;line-height:1.1}'
+    + '.mqE-pa .mqD-g{flex:1;gap:5px}.mqE-pa .mqD-g div{font-size:10.5px}';
   window.lxMaqueta = function (k) {
     document.querySelectorAll('.lx-pk,.mq').forEach(function (e) { e.remove(); });
     if (!document.getElementById('mq-css')) { var s = document.createElement('style'); s.id = 'mq-css'; s.textContent = css; document.head.appendChild(s); }
@@ -76,6 +81,16 @@
         + '<div class="mqD-col"><p>¿De qué color querés el 2.º par?</p><div class="mqD-g">'
         + [0, 1, 2, 3].map(function (i) { return '<div' + (i === 1 ? ' class="on"' : '') + '><img src="' + fotos[i] + '">' + nom[i] + '</div>'; }).join('')
         + '</div></div>';
+    }
+    document.body.classList.toggle('mqE', k === 'E');
+    if (k === 'E') {
+      var nm = ['Negro', 'Beige', 'Verde', 'Marrón'];
+      var fila = function (t, sel) { return '<div class="mqE-pa"><b>' + t + '</b><div class="mqD-g">' + [0, 1, 2, 3].map(function (i) { return '<div' + (i === sel ? ' class="on"' : '') + '><img src="' + fotos[i] + '">' + nm[i] + '</div>'; }).join('') + '</div></div>'; };
+      d.innerHTML = '<p class="mqD-t">Elegí tu promo</p>'
+        + '<div class="mqD-o"><span class="mqD-r"></span><span class="mqD-im"><img src="' + fotos[0] + '"></span><span class="mqD-x"><b>1 par</b></span><span class="mqD-pr"><b>$66.656</b></span></div>'
+        + '<div class="mqD-o on"><span class="mqD-tag">LA MÁS ELEGIDA</span><span class="mqD-r"></span><span class="mqD-im"><img src="' + fotos[0] + '"><img src="' + fotos[1] + '"></span><span class="mqD-x"><b>2 pares</b><small>Pagás solo 1</small></span><span class="mqD-pr"><b>$66.656</b><s>$133.312</s></span></div>'
+        + '<div class="mqD-o"><span class="mqD-r"></span><span class="mqD-im"><img src="' + fotos[0] + '"><img src="' + fotos[1] + '"><img src="' + fotos[2] + '"></span><span class="mqD-x"><b>3 pares</b><small>+ bolsa de regalo</small></span><span class="mqD-pr"><b>$106.646</b><s>$199.968</s></span></div>'
+        + '<div class="mqD-col"><p>Elegí el color de cada par</p>' + fila('1.er par', 0) + fila('2.º par', 1) + '</div>';
     }
     acc.parentNode.insertBefore(d, acc);
     var b = document.querySelector('form.js-product-form input.js-addtocart:not(.js-addtocart-placeholder)'); if (b) b.value = 'Agregar 2 pares';
