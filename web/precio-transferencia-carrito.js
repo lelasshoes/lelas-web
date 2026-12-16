@@ -86,3 +86,20 @@
   }
   if (document.body) arrancar(); else document.addEventListener('DOMContentLoaded', arrancar);
 })();
+
+/* 16/12 (dueño, vista previa aprobada): cartel «SÚPER DESCUENTO 20% OFF» arriba del precio por transferencia en la ficha. */
+(function () {
+  function poner() {
+    var t = document.querySelector('.lx2-two');
+    if (!t) return false;
+    if (document.getElementById('lx-sd20')) return true;
+    var b = document.createElement('div');
+    b.id = 'lx-sd20';
+    b.style.margin = '0 0 8px';
+    b.innerHTML = '<span style="display:inline-block;white-space:nowrap;background:#c8102e;color:#fff;font-weight:800;font-size:13px;line-height:1.2;padding:5px 10px;border-radius:4px">🔥 SÚPER DESCUENTO 20% OFF</span>';
+    t.parentNode.insertBefore(b, t);
+    return true;
+  }
+  var n = 0;
+  (function intento() { if (!poner() && ++n < 60) setTimeout(intento, 250); })();
+})();
