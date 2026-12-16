@@ -57,7 +57,9 @@
     + '.lx7-pr{flex:0 0 auto;text-align:right;line-height:1.15}.lx7-pr b{font-size:17px}.lx7-pr s{display:block;font-size:11.5px;color:#A89A90}'
     + '.lx7-mas{width:26px;height:34px;margin-left:-10px;border-radius:8px;border:2px solid #fff;background:#EFE7E0;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}'
     + '.lx7-x small.lx7-g{display:block;color:#2E7D32}.lx7-x small{display:block}'
-    + '.lx7-tag{position:absolute;top:-10px;right:12px;background:' + R + ';color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}'
+    + '.lx7-re{color:' + G + '!important;font-weight:500!important}.lx7-hi{font-size:13px;color:' + G + ';margin:-4px 0 8px}'
+    + '.lx7-l{display:flex;justify-content:space-between}.lx7-qt{color:' + R + ';text-decoration:underline;font-weight:600;cursor:pointer}'
+    + '.lx7-o{padding:12px!important}.lx7-tag{position:absolute;top:-10px;right:12px;background:' + R + ';color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}'
     + '.lx7-ok{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid ' + L + ';border-radius:14px;padding:8px 12px 8px 8px;margin:0 0 8px;background:#fff}'
     + '.lx7-ok img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:#F6F2EE;flex:0 0 48px}'
     + '.lx7-ok div{flex:1;line-height:1.25}.lx7-ok b{font-size:14px;display:block}.lx7-ok span{font-size:13px;color:' + G + '}'
@@ -108,13 +110,14 @@
   function pintar() {
     if (!box) return;
     var h = '<p class="lx7-t">1. Elegí tu promo</p>' + opciones().map(function (o) {
-      var ims = ''; for (var i = 0; i < Math.min(o.k, 3); i++) ims += '<img src="' + fotoPar(i) + '" alt="">'; if (o.k > 3) ims += '<span class="lx7-mas">+' + (o.k - 3) + '</span>';
+      /* v8: sin fotos apiladas; el precio de cada par explica la promo sin palabras raras */
+      var regalo = (o.k === 3 || o.k === 5) ? '<small class="lx7-re">+ bolsa de regalo</small>' : '';
       return '<button type="button" class="lx7-o' + (o.k === n ? ' on' : '') + '" data-n="' + o.k + '" role="radio" aria-checked="' + (o.k === n) + '">'
-        + (o.tag ? '<span class="lx7-tag">' + o.tag + '</span>' : '') + '<span class="lx7-r"></span><span class="lx7-im">' + ims + '</span>'
-        + '<span class="lx7-x"><b>' + o.k + (o.k === 1 ? ' par' : ' pares') + '</b>' + (o.txt ? '<small>' + o.txt + '</small>' : '') + '</span>'
+        + (o.tag ? '<span class="lx7-tag">' + o.tag + '</span>' : '') + '<span class="lx7-r"></span>'
+        + '<span class="lx7-x"><b>' + o.k + (o.k === 1 ? ' par' : ' pares') + '</b>' + (o.k > 1 ? '<small>' + plata(o.b / o.k) + ' cada par</small>' : '') + regalo + '</span>'
         + '<span class="lx7-pr"><b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s>' : '') + '</span></button>';
     }).join('');
-    h += '<p class="lx7-t" style="margin-top:14px">2. ' + (n === 1 ? 'Elegí tu par' : 'Elegí cada par <span>(podés mezclar modelo, color y talle)</span>') + '</p>';
+    h += '<p class="lx7-t" style="margin-top:14px">2. ' + (n === 1 ? 'Elegí tu par' : 'Elegí tus pares') + '</p>' + (n > 1 ? '<p class="lx7-hi">Podés combinar Ceci y Meli, colores y talles.</p>' : '');
     for (var i = 0; i < n; i++) h += i === abierto ? cajaAbierta(i) : renglon(i);
     var o = opciones().filter(function (x) { return x.k === n; })[0];
     h += '<div class="lx7-tot">Total <b>' + plata(o.b) + '</b>' + (o.s ? '<s>' + plata(o.s) + '</s><em>Ahorrás ' + plata(o.s - o.b) + '</em>' : '') + (o.gratis ? '<span style="flex-basis:100%;font-size:13px;font-weight:600;color:#2E7D32">🚚 Con envío gratis</span>' : '') + '</div>'
@@ -140,7 +143,7 @@
       }).join('') + '</div>';
     });
     var d = base(p.m || PAG, i);
-    h += '<p class="lx7-l">Talle</p><div class="lx7-ta">' + d.talles.map(function (t) {
+    h += '<p class="lx7-l">Talle' + (document.querySelector('.lx-qt') ? ' <a class="lx7-qt" data-guia="1">¿Qué talle soy?</a>' : '') + '</p><div class="lx7-ta">' + d.talles.map(function (t) {
       var v = p.color && d.v[p.color + '|' + t], sin = p.color && (!v || !v.available);
       return '<button type="button" data-t="' + esc(t) + '"' + (t === p.talle ? ' class="on"' : '') + (sin ? ' disabled' : '') + '>' + esc(t) + '</button>';
     }).join('') + '</div>';
@@ -199,6 +202,7 @@
     box.addEventListener('click', function (e) {
       var t;
       if ((t = e.target.closest('[data-n]'))) return elegirN(+t.getAttribute('data-n'));
+      if (e.target.closest('[data-guia]')) { var g = document.querySelector('.lx-qt'); if (g) g.click(); return; }
       if ((t = e.target.closest('[data-abrir]'))) { abierto = +t.getAttribute('data-abrir'); aviso = ''; return pintar(); }
       var caja = e.target.closest('.lx7-op'); if (!caja) return;
       var i = +caja.getAttribute('data-i'), p = pares[i];
