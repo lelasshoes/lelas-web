@@ -1,4 +1,4 @@
-/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito, festejo al ganar premio; v11: par completo se cierra solo, teclado; v13: cuotas, mensaje tocable, hoja centrada en compu; v12: foto grande al color, par GRATIS vacío resaltado, arranca sin esperar). v11 → ficha-pack-v11-untoque.js · v10 → ficha-pack-v10-pulido.js · v9 → ficha-pack-v9-arma.js
+/* Lelas - Ficha Ceci y Birken Meli: pack v10 «ARMÁ TU PEDIDO» pulido (talle se repite, 1.er par fijo, «+ $X» en sumar, al final abre el carrito, festejo al ganar premio; v11: par completo se cierra solo, teclado; v13: total con transferencia primero y tarjeta en cuotas abajo (como la ficha), mensaje tocable, hoja centrada en compu, sin línea de bolsa repetida; v12: foto grande al color, par GRATIS vacío resaltado, arranca sin esperar). v11 → ficha-pack-v11-untoque.js · v10 → ficha-pack-v10-pulido.js · v9 → ficha-pack-v9-arma.js
    Base: pack v9 «ARMÁ TU PEDIDO» (16/12, VISTA PREVIA, sin publicar).
    Concepto nuevo (dueño: «siempre la misma propuesta, quiero algo distinto y súper convincente»):
    ya no se elige una promo. La clienta va SUMANDO PARES y los premios se desbloquean solos, con una barra de premios:
@@ -109,7 +109,7 @@
     + '.lx9-m small{display:block;font-size:10.5px;font-weight:600;color:' + G + ';margin-top:3px;line-height:1.15}.lx9-m.on small{color:' + R + '}'
     + '.lx9-sp{height:34px}'
     + '.lx9-tot{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-top:1px solid #EFE7E0;padding:10px 0 0;margin:6px 0 0;font-size:14px}'
-    + '.lx9-tot b{font-size:21px}.lx9-tot s{font-size:13px;color:#A89A90}.lx9-tot em{font-style:normal;margin-left:auto;background:' + R + ';color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}'
+    + '.lx9-tot b{font-size:21px}.lx9-tot s{font-size:13px;color:#A89A90}.lx9-tot em{font-style:normal;margin-left:0;background:' + R + ';color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}'
     + '.lx9-tot .tr{font-size:13px;font-weight:600;color:' + M + '}'
     + '.lx9-tot .cu{flex-basis:100%;font-size:13px;color:' + G + ';margin-top:-4px}.lx9-tot .cu b{font-size:13px;color:' + M + '}'
     + '.lx9-tot .env{flex-basis:100%;font-size:13px;font-weight:600;color:' + V + '}'
