@@ -1,4 +1,5 @@
-/* 16/12 VISTA PREVIA (no publicado): 20% por transferencia «wow».
+/* 16/12 v2: el dueño no quiere franjas rojas; solo «Total con transferencia» en el pago.
+   16/12 VISTA PREVIA (no publicado): 20% por transferencia «wow».
    1) Ficha Ceci/Meli: franja roja grande arriba del precio.
    2) Carrito: franja roja arriba de los totales.
    3) Pago (paso 2 «next»): total grande = transferencia (con envío), tarjeta chica abajo,
@@ -16,7 +17,7 @@
     '.lxw-band .lxw-pct{float:right;background:#fff;color:' + ROJO + ';font-weight:900;font-size:18px;border-radius:8px;padding:4px 8px;margin:-2px 0 0 10px}' +
     '@keyframes lxwPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.015)}}' +
     'html.lxw-ck tr:has(> td > span[test-id=cart-total-price]){display:none!important}' +
-    'tr.lxw-tt td{font-size:20px!important;font-weight:800!important;color:' + ROJO + '!important;padding-top:10px!important}' +
+    'tr.lxw-tt td{font-size:inherit;font-weight:700!important;padding-top:8px!important}' +
     'tr.lxw-tc td,tr.lxw-te td{font-size:13px!important;font-weight:400!important;color:#666!important;padding-top:2px!important}';
   (document.head || document.documentElement).appendChild(css);
 
@@ -69,7 +70,7 @@
     tabla.querySelector('.lxw-tt td+td').textContent = fmt(tv);
     tabla.querySelector('.lxw-te td').textContent = '2 pares ' + fmt(prod * 0.8) + (envio ? ' + envío ' + fmt(envio) : ' · envío gratis');
     tabla.querySelector('.lxw-tc td+td').textContent = fmt(v);
-    if (!document.getElementById('lxw-pago')) {
+    if (false) {
       var h = [].filter.call(document.querySelectorAll('h1,h2,h3,h4,div,span,p'), function (x) { return x.childElementCount === 0 && /^\s*Medio de pago\s*$/.test(x.textContent); })[0];
       var box = h && (h.closest('.box, .panel, section, form') || h.parentNode);
       if (box) box.parentNode.insertBefore(banda('lxw-pago', '🔥 Elegí Transferencia bancaria: 20% OFF', 'Pagás ' + fmt(tv) + ' en vez de ' + fmt(v) + (envio ? ' (envío incluido)' : '')), box);
@@ -79,7 +80,7 @@
   }
 
   var tm;
-  function correr() { try { ficha(); } catch (e) {} try { carrito(); } catch (e) {} try { pago(); } catch (e) {} }
+  function correr() { try { pago(); } catch (e) {} }
   correr();
   new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(correr, 120); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
