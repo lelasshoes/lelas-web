@@ -92,7 +92,7 @@
       { k: 2, b: p, s: p * 2, txt: 'Pagás solo 1', tag: 'LA MÁS ELEGIDA' },
       pe ? { k: 3, b: p + pe, s: p * 3, txt: '+ bolsa de regalo' } : null,
       { k: 4, b: p * 2, s: p * 4, txt: 'Pagás solo 2' },
-      pe ? { k: 5, b: p * 2 + pe, s: p * 5, txt: 'Pagás 2 + el 5.º con 40% OFF + bolsa' } : null
+      pe ? { k: 5, b: p * 2 + pe, s: p * 5, txt: '+ bolsa de regalo' } : null
     ].filter(Boolean).map(function (o) {
       /* el envío gratis se calcula solo con el precio del momento: aparece en la primera opción que lo alcanza y las siguientes */
       if (o.b >= ENVIO_GRATIS) { o.gratis = true; if (!o.tag) o.tag = 'ENVÍO GRATIS'; }
