@@ -51,14 +51,18 @@
   function num(t) { var m = String(t).match(/\$\s?([\d.]+)(,\d+)?/); return m ? parseFloat(m[1].replace(/\./g, '') + (m[2] ? '.' + m[2].slice(1) : '')) : NaN; }
 
   /* carrito */
-  function carrito() {
-    var form = document.querySelector('.js-ajax-cart-list'); if (!form) return;
-    var modal = form.closest('form') || document;
-    /* sin centavos */
-    var w = document.createTreeWalker(modal, NodeFilter.SHOW_TEXT), n;
+  function sinCentavos(root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       if (/\$\s?[\d.]+,\d{2}/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/\$\s?([\d.]+),(\d{2})/g, function (m0, e, c) { return plata(parseFloat(e.replace(/\./g, '') + '.' + c)); });
     }
+  }
+  function carrito() {
+    if (esFicha) sinCentavos(document.querySelector('.product-shipping-wrapper'));
+    var form = document.querySelector('.js-ajax-cart-list'); if (!form) return;
+    var modal = form.closest('form') || document;
+    sinCentavos(modal);
     /* «-% $0,00» */
     [].forEach.call(modal.querySelectorAll('.cart-item-subtotal > *:not(.js-cart-item-subtotal)'), function (x) {
       if (/\$\s?0([.,]0+)?\s*$/.test(x.textContent.trim())) x.classList.add('lx-cero');
